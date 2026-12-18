@@ -128,6 +128,12 @@ python_file() {
   "$(python_cmd)" "$(native_path "$script_path")" "$@"
 }
 
+dev_compose() {
+  "$(docker_cmd)" compose \
+    --env-file "$(native_path "$PROJECT_ROOT/.env")" \
+    -f "$(native_path "$PROJECT_ROOT/deploy/compose.development.yml")" "$@"
+}
+
 docker_cmd() {
   if command -v docker.exe >/dev/null 2>&1; then
     command -v docker.exe

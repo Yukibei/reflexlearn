@@ -10,6 +10,6 @@ cd_root
 
 {
   log_header "start_observe"
-  "$(docker_cmd)" compose --profile observe up -d
-  "$(docker_cmd)" compose --profile observe ps
+  dev_compose --profile observe up -d
+  dev_compose --profile observe ps
 } 2>&1 | tee -a "$LOG_DIR/start_observe.log"

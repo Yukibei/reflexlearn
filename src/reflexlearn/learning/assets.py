@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from reflexlearn.learning.library.columns import RESOURCE_SELECT_COLUMNS
+
 
 Visibility = Literal["public", "private", "course"]
 
@@ -30,8 +32,21 @@ class LearningResource(BaseModel):
     embed_url: str = ""
     usage_mode: str = "personal"
     source_policy: str = "owned_or_generated"
-    estimated_minutes: int = 10
+    estimated_minutes: int | None = None
     reason: str = ""
+    source_kind: str = "internal"
+    author: str = ""
+    summary: str = ""
+    language: str = ""
+    tags: list[str] = Field(default_factory=list)
+    published_at: str = ""
+    checked_at: str = ""
+    learning_note: str = ""
+
+    def for_reader(self, user_id: str) -> LearningResource:
+        if self.user_id == user_id:
+            return self
+        return self.model_copy(update={"learning_note": ""})
 
 
 class KnowledgeDocument(BaseModel):
@@ -119,23 +134,8 @@ class LearningAssetStore:
             try:
                 async with pg_pool.acquire() as conn:
                     rows = await conn.fetch(
-                        """
-                        SELECT id::text AS resource_id, user_id, tenant_id, type,
-                               COALESCE(meta->>'title', type) AS title,
-                               LEFT(COALESCE(content, ''), 180) AS content_preview,
-                               visibility,
-                               COALESCE(meta->>'provider', '') AS provider,
-                               COALESCE(meta->>'source_label', '') AS source_label,
-                               COALESCE(meta->>'href', '') AS href,
-                               COALESCE(meta->>'embed_url', '') AS embed_url,
-                               COALESCE(meta->>'usage_mode', 'personal') AS usage_mode,
-                               COALESCE(meta->>'source_policy', 'owned_or_generated') AS source_policy,
-                               CASE
-                                   WHEN COALESCE(meta->>'estimated_minutes', '') ~ '^[0-9]+$'
-                                   THEN (meta->>'estimated_minutes')::int
-                                   ELSE 10
-                               END AS estimated_minutes,
-                               COALESCE(meta->>'reason', '') AS reason
+                        f"""
+                        SELECT {RESOURCE_SELECT_COLUMNS}
                         FROM resources
                         WHERE user_id=$1 AND tenant_id=$2
                         ORDER BY created_at DESC
@@ -158,23 +158,8 @@ class LearningAssetStore:
             try:
                 async with pg_pool.acquire() as conn:
                     row = await conn.fetchrow(
-                        """
-                        SELECT id::text AS resource_id, user_id, tenant_id, type,
-                               COALESCE(meta->>'title', type) AS title,
-                               LEFT(COALESCE(content, ''), 180) AS content_preview,
-                               visibility,
-                               COALESCE(meta->>'provider', '') AS provider,
-                               COALESCE(meta->>'source_label', '') AS source_label,
-                               COALESCE(meta->>'href', '') AS href,
-                               COALESCE(meta->>'embed_url', '') AS embed_url,
-                               COALESCE(meta->>'usage_mode', 'personal') AS usage_mode,
-                               COALESCE(meta->>'source_policy', 'owned_or_generated') AS source_policy,
-                               CASE
-                                   WHEN COALESCE(meta->>'estimated_minutes', '') ~ '^[0-9]+$'
-                                   THEN (meta->>'estimated_minutes')::int
-                                   ELSE 10
-                               END AS estimated_minutes,
-                               COALESCE(meta->>'reason', '') AS reason
+                        f"""
+                        SELECT {RESOURCE_SELECT_COLUMNS}
                         FROM resources
                         WHERE id::text=$1
                         """,
@@ -208,8 +193,16 @@ class LearningAssetStore:
             "embed_url": item.embed_url,
             "usage_mode": item.usage_mode,
             "source_policy": item.source_policy,
-            "estimated_minutes": str(item.estimated_minutes),
+            "estimated_minutes": item.estimated_minutes,
             "reason": item.reason,
+            "source_kind": item.source_kind,
+            "author": item.author,
+            "summary": item.summary,
+            "language": item.language,
+            "tags": item.tags,
+            "published_at": item.published_at,
+            "checked_at": item.checked_at,
+            "learning_note": item.learning_note,
             "origin": "discover",
             "candidate_id": candidate_id,
         }

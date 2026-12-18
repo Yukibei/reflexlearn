@@ -35,22 +35,27 @@ export async function* parseSSEStream(
   const decoder = new TextDecoder();
   let buffer = "";
 
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
 
-    const blocks = buffer.split("\n\n");
-    buffer = blocks.pop() ?? ""; // 末块可能不完整，留到下一轮拼接
+      const blocks = buffer.split("\n\n");
+      buffer = blocks.pop() ?? ""; // 末块可能不完整，留到下一轮拼接
 
-    for (const block of blocks) {
-      const msg = parseBlock(block);
-      if (msg) yield msg;
+      for (const block of blocks) {
+        const msg = parseBlock(block);
+        if (msg) yield msg;
+      }
     }
-  }
 
-  const tail = parseBlock(buffer);
-  if (tail) yield tail;
+    const tail = parseBlock(buffer);
+    if (tail) yield tail;
+  } finally {
+    await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
+  }
 }
 
 function parseBlock(block: string): SSEMessage | null {

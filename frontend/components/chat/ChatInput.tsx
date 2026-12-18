@@ -5,10 +5,12 @@ import { ArrowUp, Square } from "lucide-react";
 
 export function ChatInput({
   disabled,
+  streaming,
   onSend,
   onStop,
 }: {
   disabled: boolean;
+  streaming: boolean;
   onSend: (msg: string) => void;
   onStop?: () => void;
 }) {
@@ -22,15 +24,16 @@ export function ChatInput({
   }
 
   return (
-    <div className="flex items-end gap-2 rounded-xl border border-[#898989]/18 bg-white/72 p-1.5 shadow-[0_1px_3px_rgb(48_48_48/0.04),inset_0_1px_0_rgb(255_255_255/0.76)]">
+    <div className="flex min-h-24 items-end gap-2 rounded-[20px] border border-[#898989]/20 bg-white/85 p-2.5 shadow-[0_4px_16px_rgb(48_48_48/0.06)] transition-[border-color,box-shadow] duration-200 focus-within:border-[#77621d]/45 focus-within:shadow-[0_4px_20px_rgb(48_48_48/0.10)]">
       <textarea
-        rows={1}
-        className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-2.5 py-1.5 text-[13px] leading-6 text-[#303030] outline-none placeholder:text-[#898989] disabled:cursor-not-allowed"
-        placeholder="描述你的学习目标，或继续追问当前问题..."
+        rows={3}
+        className="field-sizing-content max-h-[min(24dvh,12rem)] min-h-[74px] min-w-0 flex-1 resize-none bg-transparent px-1.5 text-base leading-6 text-[#303030] outline-none placeholder:text-[#898989] disabled:cursor-not-allowed"
+        aria-label="向学习导师提问"
+        placeholder="有什么想问的？"
         value={value}
         onChange={(event) => setValue(event.target.value)}
         onKeyDown={(event) => {
-          if (event.key === "Enter" && !event.shiftKey) {
+          if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
             event.preventDefault();
             submit();
           }
@@ -39,13 +42,13 @@ export function ChatInput({
       />
       <button
         type="button"
-        onClick={disabled ? onStop : submit}
-        disabled={disabled ? !onStop : !value.trim()}
-        aria-label={disabled ? "停止生成" : "发送消息"}
-        title={disabled ? "停止生成" : "发送消息"}
-        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 ${disabled ? "bg-[#77621d] hover:bg-[#8b7424]" : "bg-[#303030] hover:bg-[#4a4a4a]"}`}
+        onClick={streaming ? onStop : submit}
+        disabled={streaming ? !onStop : disabled || !value.trim()}
+        aria-label={streaming ? "停止生成" : "发送消息"}
+        title={streaming ? "停止生成" : "发送消息"}
+        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 ${streaming ? "bg-[#77621d] hover:bg-[#8b7424]" : "bg-[#303030] hover:bg-[#4a4a4a]"}`}
       >
-        {disabled ? <Square size={11} fill="currentColor" aria-hidden /> : <ArrowUp size={17} aria-hidden />}
+        {streaming ? <Square size={11} fill="currentColor" aria-hidden /> : <ArrowUp size={17} aria-hidden />}
       </button>
     </div>
   );

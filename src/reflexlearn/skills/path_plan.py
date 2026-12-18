@@ -85,7 +85,7 @@ class PathPlanSkill:
                 duration_ms=int((time.time() - start) * 1000),
             )
 
-        plan = await self._plan_with_llm(resources, profile, goal)
+        plan = await self._plan_with_llm(resources, profile, goal, inp.get("resource_recommendations") or "")
         mode = "llm"
         if plan is None:
             plan = self._rule_based_order(resources, profile, goal, graph)
@@ -103,7 +103,7 @@ class PathPlanSkill:
         )
 
     # —— LLM 排序（智能，失败即降级） ——
-    async def _plan_with_llm(self, resources: list[dict], profile: dict, goal: str) -> Optional[dict]:
+    async def _plan_with_llm(self, resources: list[dict], profile: dict, goal: str, resource_recommendations: str = "") -> Optional[dict]:
         brief = [
             {
                 "task_id": r.get("task_id", ""),
@@ -121,16 +121,21 @@ class PathPlanSkill:
                     "把它们排成一条个性化、由浅入深的学习路径。"
                     "排序原则：先建立概念认知，再构建框架，再动手实践与检验，最后拓展；"
                     "优先照顾学习者薄弱点；难度由低到高。"
+                    "优先遵循 learner_profile.confirmed_context 中用户确认的基础、偏好和每周时间，"
+                    "在 summary 与 rationale 中解释据此采用的学习节奏和阶段检查点；"
+                    "自评等级不是测验成绩，信息不足时说明待澄清之处。"
                     "只输出 JSON：{\"steps\":[{\"sequence\",\"task_id\",\"resource_type\","
                     "\"concept\",\"objective\",\"rationale\",\"difficulty\",\"depends_on\"}],"
                     "\"summary\",\"strategy\"}。objective=这一步的学习目标；rationale=为什么排在这个位置"
                     "（要可解释）。task_id 必须来自给定资源，不要新增或编造。"
+                    "resource_recommendations 仅供节奏和选材参考，不表示已绑定到路线，也不是原文知识证据。"
                 ),
             },
             {
                 "role": "user",
                 "content": json.dumps(
-                    {"learning_goal": goal, "learner_profile": profile, "resources": brief},
+                    {"learning_goal": goal, "learner_profile": profile, "resources": brief,
+                     "resource_recommendations": resource_recommendations},
                     ensure_ascii=False,
                 ),
             },

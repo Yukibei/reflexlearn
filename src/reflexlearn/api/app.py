@@ -11,6 +11,10 @@ from reflexlearn.api.routes import (
     chat,
     health,
     knowledge,
+    knowledge_workspace,
+    library,
+    learner,
+    management,
     mistakes,
     plan,
     profile,
@@ -43,7 +47,10 @@ async def lifespan(app: FastAPI):
             from reflexlearn.llm_gateway.http_client import aclose_async_client
             from reflexlearn.orchestration.graph import drain_persist_tasks
 
+            from reflexlearn.learning.library.acquisition.sites.sync.jobs import stop_jobs
+
             warm_task.cancel()
+            await stop_jobs()
             await drain_persist_tasks()
             await aclose_async_client()
 
@@ -79,11 +86,15 @@ def create_app() -> FastAPI:
     app.include_router(health.router, prefix="/api", tags=["health"])
     app.include_router(chat.router, prefix="/api", tags=["chat"])
     app.include_router(knowledge.router, prefix="/api", tags=["knowledge"])
+    app.include_router(knowledge_workspace.router, prefix="/api", tags=["knowledge"])
+    app.include_router(library.router, prefix="/api", tags=["library"])
     app.include_router(workspace.router, prefix="/api", tags=["workspace"])
     app.include_router(mistakes.router, prefix="/api", tags=["mistakes"])
     app.include_router(traces.router, prefix="/api", tags=["collaboration"])
     app.include_router(video.router, prefix="/api", tags=["video"])
     app.include_router(profile.router, prefix="/api", tags=["profile"])
+    app.include_router(learner.router, prefix="/api", tags=["learner"])
+    app.include_router(management.router, prefix="/api", tags=["management"])
     app.include_router(today.router, prefix="/api", tags=["today"])
     app.include_router(plan.router, prefix="/api", tags=["plan"])
     app.include_router(tutor.router, prefix="/api", tags=["tutor"])

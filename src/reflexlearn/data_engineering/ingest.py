@@ -17,7 +17,10 @@ from uuid import NAMESPACE_URL, uuid5
 
 from reflexlearn.common.config import get_settings
 from reflexlearn.data_engineering.chunking import Chunk, chunk_sections
-from reflexlearn.data_engineering.parsing import ParserUnavailable, detect_format, parse_document
+from reflexlearn.data_engineering.parsing import detect_format, parse_document
+from reflexlearn.learning.knowledge.identity import document_id
+from reflexlearn.learning.knowledge.models import DocumentBody, DocumentSection, DocumentStatus
+from reflexlearn.learning.knowledge.processing import store_document
 
 logger = logging.getLogger(__name__)
 
@@ -41,11 +44,6 @@ class IngestResult(BaseModel):
     status: str = "ok"  # ok | degraded | empty
 
 
-def _doc_id(tenant_id: str, course_id: str, filename: str) -> str:
-    """确定性文档 ID：同租户 + 同课程 + 同文件名 → 同 doc_id，重传幂等覆盖。"""
-    return str(uuid5(NAMESPACE_URL, f"{tenant_id}::{course_id}::{filename}"))
-
-
 def _point_id(doc_id: str, idx: int) -> str:
     """确定性 chunk point ID，保证重跑幂等覆盖而非堆积。"""
     return str(uuid5(NAMESPACE_URL, f"{doc_id}::{idx}"))
@@ -58,7 +56,7 @@ async def ingest_document(
     course_id: str = "",
     user_id: str = "",
     tenant_id: str = "default",
-    visibility: str = "public",
+    visibility: str = "private",
     title: str | None = None,
     qdrant=None,
     pg_pool=None,
@@ -67,26 +65,42 @@ async def ingest_document(
     enable_graph_build: bool | None = None,
 ) -> IngestResult:
     settings = get_settings()
-    doc_id = _doc_id(tenant_id, course_id, filename)
+    doc_id = document_id(tenant_id, user_id, course_id, filename, raw, visibility)
     degraded: list[str] = []
+
+    async def persist(state: DocumentStatus, body: DocumentBody | None = None,
+                      indexed: int = 0, message: str = "") -> bool:
+        return await store_document(
+            pg_pool, doc_id=doc_id, title=title or filename, filename=filename, user_id=user_id,
+            tenant_id=tenant_id, course_id=course_id, visibility=visibility, status=state,
+            body=body, indexed_chunks=indexed, message=message,
+        )
+
+    await persist("processing")
 
     # 1) 解析（缺库 / 不支持 / 打开失败 → 降级早退，链路仍成功）
     try:
         parsed = parse_document(filename, raw)
-    except ParserUnavailable as e:
+    except Exception as e:
         logger.warning("parse degraded for %s: %s", filename, e)
+        pg_written = await persist("failed", message="文件解析未完成，请检查格式、文件内容或解析依赖后重新上传。")
         return IngestResult(
             doc_id=doc_id, title=title or filename, format=detect_format(filename),
-            degraded=[f"parse:{e}"], status="degraded",
+            pg_written=pg_written, degraded=[f"parse:{type(e).__name__}"], status="degraded",
         )
     doc_title = title or parsed.title or filename
+    title = doc_title
+    body = DocumentBody(sections=[DocumentSection(heading=s.heading or f"第{i + 1}节", text=s.text)
+                                  for i, s in enumerate(parsed.sections) if s.text.strip()])
+    await persist("processing", body)
 
     # 2) 结构感知分块
     chunks = chunk_sections(parsed.sections)
     if not chunks:
+        pg_written = await persist("partial" if body.sections else "failed", body, message="未提取到可索引段落，请检查正文是否为空或为扫描图片。")
         return IngestResult(
             doc_id=doc_id, title=doc_title, format=parsed.format,
-            degraded=["empty:no_chunks"], status="empty",
+            pg_written=pg_written, degraded=["empty:no_chunks"], status="empty",
         )
 
     # 3) contextual 摘要（默认关；显式入参覆盖 settings）
@@ -145,33 +159,6 @@ async def ingest_document(
     elif vectors and qdrant is None:
         degraded.append("qdrant:unavailable")
 
-    # 6) documents 表登记（幂等 upsert）
-    pg_written = False
-    if pg_pool is not None:
-        try:
-            async with pg_pool.acquire() as conn:
-                await conn.execute(
-                    """
-                    INSERT INTO documents (
-                        doc_id, title, format, user_id, tenant_id, course_id,
-                        visibility, section_count
-                    )
-                    VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-                    ON CONFLICT (doc_id) DO UPDATE SET
-                        title = EXCLUDED.title,
-                        format = EXCLUDED.format,
-                        section_count = EXCLUDED.section_count
-                    """,
-                    doc_id, doc_title, parsed.format, user_id, tenant_id, course_id,
-                    visibility, len(chunks),
-                )
-            pg_written = True
-        except Exception as e:
-            logger.warning("documents pg write degraded: %s", e)
-            degraded.append(f"pg:{type(e).__name__}")
-    else:
-        degraded.append("pg:unavailable")
-
     # 6.5) 图谱构建（M4-B）：LLM 抽取概念/关系 MERGE 入 Neo4j（schema 对齐 graph_retrieval 读侧 ACL）。
     #      独立降级：无开关→disabled，无 neo4j/LLM/抽不出→skipped，MERGE 异常→degraded，均不中断主链路。
     use_graph = settings.enable_graph_build if enable_graph_build is None else enable_graph_build
@@ -194,7 +181,12 @@ async def ingest_document(
         except Exception:
             pass
 
-    status = "ok" if (qdrant_written or pg_written) else "degraded"
+    indexed = qdrant_written == len(chunks) and qdrant_written > 0
+    pg_written = await persist("ready" if indexed else "partial", body, qdrant_written,
+                               "" if indexed else "正文可阅读；检索索引未全部完成，不影响本页章节问答。")
+    if not pg_written:
+        degraded.append("pg:unavailable")
+    status = "ok" if pg_written and not degraded else "degraded"
     return IngestResult(
         doc_id=doc_id, title=doc_title, format=parsed.format,
         chunks=len(chunks), embedded=embedded, qdrant_written=qdrant_written,

@@ -7,7 +7,10 @@ export type StudyStatus = "unread" | "in_progress" | "done" | "reviewed";
 
 export interface ResourceDetail {
   resource: LearningResource;
+  can_edit: boolean;
+  knowledge_doc_id: string;
   content: string;
+  concept: string;
   study_status: StudyStatus;
   status_updated_at: number | null;
   goal_id: string;
@@ -23,21 +26,24 @@ export interface StudyStatusResult {
   degraded: string[];
 }
 
-export function getResourceDetail(token: string, resourceId: string): Promise<ResourceDetail> {
+export function getResourceDetail(token: string, resourceId: string, signal?: AbortSignal): Promise<ResourceDetail> {
   return apiJson<ResourceDetail>(
     `${API_BASE}/resources/${encodeURIComponent(resourceId)}/detail`,
     token,
+    { signal, cache: "no-store" },
   );
 }
 
-export function updateResourceStatus(
+export async function updateResourceStatus(
   token: string,
   resourceId: string,
   status: StudyStatus,
 ): Promise<StudyStatusResult> {
-  return apiJson<StudyStatusResult>(
+  const result = await apiJson<StudyStatusResult>(
     `${API_BASE}/resources/${encodeURIComponent(resourceId)}/status`,
     token,
     { method: "PATCH", body: JSON.stringify({ status }) },
   );
+  if (result.degraded.length) throw new Error("资源状态未保存，请稍后重试。");
+  return result;
 }

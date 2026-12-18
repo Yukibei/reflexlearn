@@ -95,8 +95,10 @@ export interface IngestResult {
   graph_concepts: number;
   graph_relations: number;
   degraded: string[];
-  status: string;
+  status: "ok" | "degraded" | "empty";
 }
+
+export type KnowledgeUploadResult = IngestResult | { status: "queued"; doc_id: string; event_type: string };
 
 export interface VideoJob {
   job_id: string;
@@ -109,51 +111,7 @@ export interface VideoJob {
   created_at: number;
 }
 
-export interface MistakeItem {
-  mistake_id: string;
-  question: string;
-  answer: string;
-  expected: string;
-  concept: string;
-  status: string;
-  analysis?: Record<string, unknown>;
-  created_at: number;
-  degraded: string[];
-}
-
-export interface MistakeReflection {
-  mistake_id: string;
-  category: string;
-  cause: string;
-  evidence: string[];
-  remedial_goal: string;
-  difficulty: number;
-}
-
-export interface MistakeReview {
-  mistake_id: string;
-  cause: string;
-  weakness_tags: string[];
-  review_plan: string[];
-  refine_hint: string;
-  recommended_resource_types: string[];
-}
-
-export interface MistakePlan {
-  mistake_id: string;
-  remedial_goal: string;
-  steps: LearningPathStep[];
-  summary: string;
-  strategy: string;
-}
-
-export interface MistakeResource {
-  resource_id: string;
-  mistake_id: string;
-  type: string;
-  title: string;
-  content: string;
-}
+export type { MistakeItem, MistakeReflection, MistakePlan, MistakeResource } from "./mistakes/types";
 
 export interface CollaborationTraceEvent {
   trace_id: string;
@@ -201,46 +159,7 @@ export interface LoraExportResult {
   items: LoraSftSample[];
 }
 
-export interface LearningSpace {
-  space_id: string;
-  title: string;
-  status: string;
-}
-
-export interface SpacePathStep {
-  sequence: number;
-  task_ref: string;
-  resource_type: string;
-  concept: string;
-  objective: string;
-  rationale: string;
-  difficulty: number;
-  mastery_status: string;
-}
-
-export interface SpaceResource {
-  resource_id: string;
-  type: string;
-  title: string;
-  concept: string;
-  content: string;
-  quality_score?: number | null;
-}
-
-export interface SpaceDetail {
-  space_id: string;
-  user_id: string;
-  tenant_id: string;
-  title: string;
-  course: string;
-  status: string;
-  progress: number;
-  path_summary: string;
-  path_strategy: string;
-  steps: SpacePathStep[];
-  resources: SpaceResource[];
-  degraded: string[];
-}
+export type { LearningSpace, SpacePathStep, SpaceResource, SpaceDetail, SpacePathResource } from "./goals/types";
 
 export interface MistakeStats {
   total: number;
@@ -322,5 +241,6 @@ export type {
   TodayTask,
   TodayTaskView,
 } from "./todayTypes";
+export type { TodayOverview, TodayNodeStatus } from "./todayTypes";
 
 export type { LearningResource, LearningResourceKind } from "./resourceTypes";

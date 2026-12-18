@@ -14,7 +14,7 @@ def _hermetic_guard(monkeypatch):
     - qdrant：拦 get_qdrant（三处绑定：db 给 rag.retrieval semantic/keyword 的函数内 import；manager / critic
       为顶层 import，须各自命名空间拦）。否则单测会连本机真实 qdrant，且 AsyncQdrantClient 单例
       跨 pytest-asyncio 事件循环会卡死。manager.recall / critic._persist_reflection 对 get_qdrant
-      抛已 try/except 降级，故拦后 e2e 优雅退化为空召回 / 跳过写 / retrieve 退 mock，零回归。
+      抛已 try/except 降级，故拦后返回空召回或跳过写；retrieve 不构造占位依据。
     - bilibili：拦 BiliSearchClient.search_videos（返回 None = 走静态候选），否则 discover 路由
       测试会真连 B 站外站。需要测真实合并逻辑的测试自行 monkeypatch 覆盖。
     需要真实行为的测试自行 monkeypatch 覆盖（embed_query / _get_reranker / db.get_qdrant 等）。

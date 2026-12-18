@@ -1,188 +1,57 @@
 from __future__ import annotations
 
-from typing import Literal
-from uuid import uuid4
-
-from pydantic import BaseModel, Field
+import hashlib
 
 from reflexlearn.learning.mistakes import MistakeItem
-from reflexlearn.skills.base import SkillContext
-from reflexlearn.skills.code_gen import CodeGenSkill
-from reflexlearn.skills.doc_gen import DocGenSkill
-from reflexlearn.skills.path_plan import PathPlanSkill
-from reflexlearn.skills.quiz_gen import QuizGenSkill
-
-MistakeCategory = Literal["概念不清", "步骤遗漏", "公式/代码错误", "审题偏差", "记忆遗忘"]
-
-
-class MistakeReflection(BaseModel):
-    mistake_id: str
-    category: MistakeCategory
-    cause: str
-    evidence: list[str] = Field(default_factory=list)
-    remedial_goal: str
-    difficulty: float = 0.5
-
-
-class MistakePlan(BaseModel):
-    mistake_id: str
-    remedial_goal: str
-    steps: list[dict] = Field(default_factory=list)
-    summary: str = ""
-    strategy: str = ""
-
-
-class MistakeResource(BaseModel):
-    resource_id: str
-    mistake_id: str
-    type: str
-    title: str
-    content: str
-
-
-class MistakeResourcePack(BaseModel):
-    mistake_id: str
-    resources: list[MistakeResource] = Field(default_factory=list)
-
-
-class ReviewPatch(BaseModel):
-    review_status: Literal["open", "reviewing", "reviewed"] = "reviewed"
-
-
-class OfflineLLM:
-    async def complete(self, messages, *, task_type="generation", schema=None, temperature=0.7):
-        raise RuntimeError("no_api_key")
+from reflexlearn.learning.review.models import MistakePlan, MistakeReflection, RemedialStep
 
 
 def reflect_mistake(item: MistakeItem) -> MistakeReflection:
-    text = f"{item.question}\n{item.answer}\n{item.expected}".lower()
-    concept = _concept(item)
-    if any(key in text for key in ["代码", "python", "梯度", "公式", "损失", "报错"]):
-        category: MistakeCategory = "公式/代码错误"
-    elif any(key in text for key in ["忘", "记不住", "混淆"]):
-        category = "记忆遗忘"
-    elif any(key in text for key in ["为什么", "原理", "概念", "定义"]):
-        category = "概念不清"
-    elif len(item.answer.strip()) < max(8, len(item.expected.strip()) // 3):
-        category = "步骤遗漏"
-    else:
-        category = "审题偏差"
-    cause = _cause_for(category, concept)
+    if item.analysis.reflection and item.analysis.reflection.confirmed:
+        return item.analysis.reflection
+    concept = item.concept.replace("【演示】", "").strip() or "本题知识点"
+    evidence = [f"原作答：{item.answer[:280]}"]
+    if item.expected:
+        evidence.append(f"参考要点（来源尚需核对）：{item.expected[:280]}")
     return MistakeReflection(
         mistake_id=item.mistake_id,
-        category=category,
-        cause=cause,
-        evidence=[
-            f"你的答案：{item.answer[:120]}",
-            f"参考要点：{item.expected[:120]}",
-        ],
-        remedial_goal=f"围绕「{concept}」补齐 {category} 对应的理解与练习。",
-        difficulty=_difficulty_for(category),
+        category="待确认",
+        cause="请对照题目要求、原作答和参考要点，确认最关键的差异。仅凭题目关键词无法判断真实错因。",
+        evidence=evidence,
+        remedial_goal=f"能独立说明「{concept}」的解题依据，并重新完成本题。",
     )
 
 
-async def build_remedial_plan(item: MistakeItem, reflection: MistakeReflection | None = None) -> MistakePlan:
+async def build_remedial_plan(
+    item: MistakeItem, reflection: MistakeReflection | None = None,
+) -> MistakePlan:
     reflection = reflection or reflect_mistake(item)
-    concept = _concept(item)
-    resources = [
-        _plan_resource("review-doc", "doc", concept, reflection.difficulty),
-        _plan_resource("worked-example", "mindmap", concept, min(1.0, reflection.difficulty + 0.05)),
-        _plan_resource("target-quiz", "quiz", concept, min(1.0, reflection.difficulty + 0.1)),
-        _plan_resource("spaced-review", "reading", concept, min(1.0, reflection.difficulty + 0.15)),
-    ]
-    if _needs_code(item, reflection):
-        resources.insert(2, _plan_resource("repair-code", "code", concept, min(1.0, reflection.difficulty + 0.1)))
-    skill = PathPlanSkill(OfflineLLM())
-    result = await skill.run(
-        {"resources": resources[:5], "profile": {"weak_points": [concept]}, "goal": reflection.remedial_goal},
-        _ctx(item, "mistake-plan"),
-    )
-    data = result.data or {}
+    if not reflection.confirmed:
+        raise ValueError("请先确认错因，再安排补救步骤")
+    concept = item.concept.replace("【演示】", "").strip() or "本题知识点"
+    emphasis = {
+        "概念不清": ("校准概念边界", "写出定义、适用条件，再举一个反例。"),
+        "步骤遗漏": ("补全解题步骤", "逐步解释每一步为什么成立，标出原来跳过的位置。"),
+        "公式/代码错误": ("核对推导与实现", "用一个最小算例核对符号、维度和中间结果；实践代码需要实际运行。"),
+        "审题偏差": ("重新拆解题目", "圈出输入、要求和约束，用自己的话重新表述任务。"),
+        "记忆遗忘": ("练习主动提取", "合上资料先回忆关键步骤，再与参考资料核对。"),
+        "其他原因": ("验证自己的错因", reflection.cause),
+        "待确认": ("找到关键差异", "先对照原作答与参考资料，确认错因再调整复盘计划。"),
+    }
+    title, instruction = emphasis[reflection.category]
+    revision = hashlib.sha256(f"{reflection.confirmed_at}|{reflection.category}|{reflection.cause}".encode()).hexdigest()[:12]
     return MistakePlan(
-        mistake_id=item.mistake_id,
-        remedial_goal=reflection.remedial_goal,
-        steps=(data.get("path") or [])[:5],
-        summary=data.get("summary") or "",
-        strategy=data.get("strategy") or "规则补救计划",
+        mistake_id=item.mistake_id, remedial_goal=reflection.remedial_goal,
+        summary="按自己的错因调整步骤；完成步骤不等于已经掌握。",
+        steps=[
+            RemedialStep(task_id=f"compare-{revision}", resource_type="reading", objective=f"对照「{concept}」原作答",
+                         rationale="区分题目要求、作答内容与参考依据，避免只记住答案。", estimated_minutes=5),
+            RemedialStep(task_id=f"repair-{revision}", resource_type="doc", objective=f"{title}：{concept}",
+                         rationale=instruction, estimated_minutes=10),
+            RemedialStep(task_id=f"retry-{revision}", resource_type="quiz", objective="独立重新作答",
+                         rationale="先收起参考解析，写下完整解题过程，再记录差异与自评。", estimated_minutes=10),
+            RemedialStep(task_id=f"recall-{revision}", resource_type="reading", objective="隔一段时间再回顾",
+                         rationale="自行安排回顾时间，检查能否脱离答案解释关键步骤；当前未自动设置提醒。",
+                         estimated_minutes=5),
+        ],
     )
-
-
-async def generate_targeted_resources(
-    item: MistakeItem,
-    reflection: MistakeReflection | None = None,
-) -> MistakeResourcePack:
-    reflection = reflection or reflect_mistake(item)
-    concept = _concept(item)
-    spec = {
-        "concept_ids": [concept],
-        "difficulty": reflection.difficulty,
-        "previous_issues": [reflection.category, reflection.cause],
-        "style_hint": "错题补救，先解释错因，再给反例和练习。",
-    }
-    skills: list[tuple[str, object]] = [
-        ("doc", DocGenSkill(OfflineLLM())),
-        ("quiz", QuizGenSkill(OfflineLLM())),
-    ]
-    if _needs_code(item, reflection):
-        skills.append(("code", CodeGenSkill(OfflineLLM())))
-
-    resources: list[MistakeResource] = []
-    for kind, skill in skills:
-        result = await skill.run({"spec": spec, "context": reflection.cause}, _ctx(item, f"mistake-{kind}"))
-        content = (result.data or {}).get("content", "") if result.ok else f"{concept} 针对性资源生成降级。"
-        resources.append(
-            MistakeResource(
-                resource_id=f"mistake:{item.mistake_id}:{kind}:{uuid4().hex[:8]}",
-                mistake_id=item.mistake_id,
-                type=kind,
-                title=f"{concept} · {kind} 补救资源",
-                content=content,
-            )
-        )
-    return MistakeResourcePack(mistake_id=item.mistake_id, resources=resources)
-
-
-def _ctx(item: MistakeItem, task_id: str) -> SkillContext:
-    return SkillContext(
-        user_id=item.user_id,
-        acl={"user_id": item.user_id, "tenant_id": item.tenant_id, "visibility": ["private"]},
-        task_id=task_id,
-    )
-
-
-def _plan_resource(task_id: str, rtype: str, concept: str, difficulty: float) -> dict:
-    return {
-        "task_id": task_id,
-        "resource_type": rtype,
-        "concept": concept,
-        "difficulty": difficulty,
-    }
-
-
-def _needs_code(item: MistakeItem, reflection: MistakeReflection) -> bool:
-    text = f"{item.question}\n{item.answer}\n{item.expected}".lower()
-    return reflection.category == "公式/代码错误" and any(key in text for key in ["代码", "python", "梯度"])
-
-
-def _concept(item: MistakeItem) -> str:
-    return item.concept.strip() or "错题相关概念"
-
-
-def _difficulty_for(category: MistakeCategory) -> float:
-    return {
-        "概念不清": 0.35,
-        "步骤遗漏": 0.45,
-        "公式/代码错误": 0.6,
-        "审题偏差": 0.4,
-        "记忆遗忘": 0.3,
-    }[category]
-
-
-def _cause_for(category: MistakeCategory, concept: str) -> str:
-    return {
-        "概念不清": f"对「{concept}」的定义、适用条件或核心直觉掌握不稳。",
-        "步骤遗漏": f"解题链路中缺少关键步骤，导致「{concept}」应用不完整。",
-        "公式/代码错误": f"在「{concept}」的公式推导、符号方向或代码实现上出现偏差。",
-        "审题偏差": f"题目要求与作答重点不一致，需要先校准「{concept}」的考查点。",
-        "记忆遗忘": f"相关知识曾学过但提取失败，需要对「{concept}」做间隔复习。",
-    }[category]

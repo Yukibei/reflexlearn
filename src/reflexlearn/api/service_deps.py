@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import AsyncIterator
+
+import asyncpg
+from fastapi import HTTPException, Response
 
 from reflexlearn.common import db
 
@@ -21,6 +25,18 @@ async def safe_pg_pool():
     except Exception as exc:
         logger.info("pg unavailable: %s", exc)
         return None
+
+
+async def require_pg_pool(response: Response) -> AsyncIterator[asyncpg.Pool]:
+    response.headers["Cache-Control"] = "no-store"
+    pool = await safe_pg_pool()
+    if pool is None:
+        raise HTTPException(503, "数据服务暂时不可用")
+    try:
+        yield pool
+    except asyncpg.PostgresError:
+        logger.exception("数据库操作失败")
+        raise HTTPException(503, "数据未能读取或保存，请稍后重试") from None
 
 
 async def safe_redis():

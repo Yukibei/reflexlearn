@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import {
   ClipboardList,
@@ -14,9 +14,8 @@ import {
 } from "lucide-react";
 
 import type { QuickAction } from "./types";
+import { FOCUS_SECONDS, useFocusTimer } from "./overview/useFocusTimer";
 
-const INITIAL_SECONDS = 155;
-const TOTAL_SECONDS = 221;
 const RADIUS = 64;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const ACTION_ICONS: Record<QuickAction["icon"], LucideIcon> = {
@@ -28,6 +27,7 @@ const ACTION_ICONS: Record<QuickAction["icon"], LucideIcon> = {
 
 type QuickActionsProps = {
   actions: QuickAction[];
+  contextKey: string;
 };
 
 function formatTime(seconds: number): string {
@@ -36,40 +36,20 @@ function formatTime(seconds: number): string {
   return `${String(minutes).padStart(2, "0")}:${String(rest).padStart(2, "0")}`;
 }
 
-export function QuickActions({ actions }: QuickActionsProps) {
-  const [seconds, setSeconds] = useState(INITIAL_SECONDS);
-  const [running, setRunning] = useState(false);
-  const progress = seconds / TOTAL_SECONDS;
+export function QuickActions({ actions, contextKey }: QuickActionsProps) {
+  const { seconds, running, ready, status, start, pause, reset } = useFocusTimer(contextKey);
+  const progress = seconds / FOCUS_SECONDS;
   const ticks = useMemo(() => Array.from({ length: 60 }, (_, index) => index), []);
 
-  useEffect(() => {
-    if (!running) return;
-    const timer = window.setInterval(() => {
-      setSeconds((current) => {
-        if (current <= 1) {
-          setRunning(false);
-          return 0;
-        }
-        return current - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [running]);
-
-  function reset(): void {
-    setRunning(false);
-    setSeconds(INITIAL_SECONDS);
-  }
-
   return (
-    <section className="ws-dashboard-card flex min-h-[390px] flex-col p-5 lg:h-full lg:min-h-0">
+    <section className="ws-dashboard-card flex h-[390px] min-h-0 flex-col overflow-hidden p-5 lg:h-full">
       <header className="flex items-center justify-between gap-3">
         <div>
           <p className="text-xs text-[#747474]">专注计时</p>
           <h2 className="mt-1 text-lg font-medium text-[#303030]">Deep focus</h2>
         </div>
-        <span className="rounded-full bg-[#ffd85f] px-3 py-1 text-xs text-[#303030]">
-          今日任务
+        <span title="每轮25分钟；同一标签页刷新或返回后继续计时，暂不写入学习时长统计" className="shrink-0 rounded-full bg-[#ffd85f] px-3 py-1 text-xs text-[#303030]">
+          本地计时
         </span>
       </header>
 
@@ -111,7 +91,7 @@ export function QuickActions({ actions }: QuickActionsProps) {
             {formatTime(seconds)}
           </text>
           <text x="90" y="106" textAnchor="middle" fill="#747474" fontSize="10">
-            {running ? "专注中" : seconds === 0 ? "已完成" : "准备开始"}
+            {status}
           </text>
         </svg>
       </div>
@@ -119,8 +99,8 @@ export function QuickActions({ actions }: QuickActionsProps) {
       <div className="flex items-center justify-center gap-5">
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setRunning(true)}
-            disabled={running || seconds === 0}
+            onClick={start}
+            disabled={!ready || running || seconds === 0}
             aria-label="开始计时"
             title="开始计时"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#303030] shadow-sm transition-transform hover:scale-105 active:scale-95 disabled:opacity-40"
@@ -128,7 +108,7 @@ export function QuickActions({ actions }: QuickActionsProps) {
             <Play size={14} fill="currentColor" aria-hidden />
           </button>
           <button
-            onClick={() => setRunning(false)}
+            onClick={pause}
             disabled={!running}
             aria-label="暂停计时"
             title="暂停计时"
@@ -139,6 +119,7 @@ export function QuickActions({ actions }: QuickActionsProps) {
         </div>
         <button
           onClick={reset}
+          disabled={!ready}
           aria-label="重置计时"
           title="重置计时"
           className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#303030] text-white transition-transform hover:scale-105 active:scale-95"

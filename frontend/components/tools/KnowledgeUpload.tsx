@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import type { DragEvent, ReactNode } from "react";
 import { FileUp } from "lucide-react";
 import { apiForm, getErrorMessage } from "@/lib/apiClient";
-import type { IngestResult } from "@/lib/types";
+import type { KnowledgeUploadResult } from "@/lib/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "/api";
 
@@ -19,10 +19,10 @@ export function KnowledgeUpload({ token }: KnowledgeUploadProps) {
   const [file, setFile] = useState<File | null>(null);
   const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
-  const [result, setResult] = useState<IngestResult | null>(null);
+  const [result, setResult] = useState<KnowledgeUploadResult | null>(null);
   const [error, setError] = useState("");
   const [courseId, setCourseId] = useState("");
-  const [visibility, setVisibility] = useState("public");
+  const [visibility, setVisibility] = useState("private");
   const [graphBuild, setGraphBuild] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -37,7 +37,7 @@ export function KnowledgeUpload({ token }: KnowledgeUploadProps) {
       fd.append("course_id", courseId);
       fd.append("visibility", visibility);
       fd.append("enable_graph_build", String(graphBuild));
-      const data = await apiForm<IngestResult>(`${API_BASE}/knowledge/upload`, token, fd);
+      const data = await apiForm<KnowledgeUploadResult>(`${API_BASE}/knowledge/upload`, token, fd);
       setResult(data);
       setStatus("done");
     } catch (e: unknown) {
@@ -131,7 +131,7 @@ export function KnowledgeUpload({ token }: KnowledgeUploadProps) {
   );
 }
 
-function IngestResultPanel({ result }: { result: IngestResult }) {
+function IngestResultPanel({ result }: { result: KnowledgeUploadResult }) {
   if (result.status === "queued") {
     return (
       <div className="rounded-2xl border border-[#ffd85f]/70 bg-[#fff4c8]/70 p-3 text-sm text-[#746016]">

@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 
 class LearnerProfile(BaseModel):
+    confirmed_context: str = ""
     knowledge_base: dict[str, float] = Field(default_factory=dict)
     cognitive_style: Literal["visual", "verbal", "active", "reflective"] = "active"
     goal: str = ""

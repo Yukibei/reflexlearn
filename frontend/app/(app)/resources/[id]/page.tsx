@@ -5,8 +5,10 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink, FileQuestion, FolderOpen, NotebookPen } from "lucide-react";
 
 import { ResourceStudyActions } from "@/components/resource/ResourceStudyActions";
-import { PinToPathPanel } from "@/components/resource/PinToPathPanel";
+import { ResourceNote } from "@/components/resource/library/ResourceNote";
+import { PinToPathPanel } from "@/components/resource/library/PinToPathPanel";
 import { ResourceEmbed } from "@/components/resource/ResourceEmbed";
+import { LessonContent } from "@/components/resource/curriculum/LessonContent";
 import { isExternalHref, viewForResource } from "@/components/resource/resourceView";
 import { EmptyState, Tag } from "@/components/workspace";
 import { getErrorMessage } from "@/lib/apiClient";
@@ -38,6 +40,7 @@ export default function ResourceDetailPage({
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setDetail(null);
     setError("");
     getResourceDetail(auth.access_token, id)
       .then((data) => {
@@ -52,7 +55,7 @@ export default function ResourceDetailPage({
     return () => {
       cancelled = true;
     };
-  }, [id, auth.access_token]);
+  }, [id, auth.access_token, auth.user.user_id]);
 
   if (loading) {
     return (
@@ -84,15 +87,15 @@ export default function ResourceDetailPage({
 
   return (
     <section className="ws-page mx-auto max-w-4xl">
-      <BackLink />
+      <div className="flex flex-wrap items-center justify-between gap-3"><BackLink /><Link className="inline-flex items-center gap-2 text-xs text-[var(--ws-ink)]" href={`/mistakes?create=1&resource=${encodeURIComponent(id)}&topic=${encodeURIComponent(detail.concept || resource.title)}`}><NotebookPen size={14} aria-hidden />记录学习中的错题</Link></div>
 
       <header className="ws-card ws-rise p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <span className={`ws-stamp ${stamp.className}`}>{stamp.label}</span>
           <div className="text-right">
-            <p className="ws-eyebrow">Resource Nº</p>
-            <p className="ws-serif mt-0.5 text-lg tracking-[0.18em] text-[var(--ws-ink)]">
-              {resource.resource_id.slice(0, 8).toUpperCase()}
+            <p className="ws-eyebrow">学习资料</p>
+            <p className="mt-0.5 text-base font-medium text-[var(--ws-ink)]">
+              {view.label}
             </p>
           </div>
         </div>
@@ -105,7 +108,9 @@ export default function ResourceDetailPage({
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
               <span>{resource.source_label || view.label}</span>
               {resource.provider ? <span>{resource.provider}</span> : null}
-              <span>{resource.estimated_minutes} 分钟</span>
+              <span>{resource.estimated_minutes ? `${resource.estimated_minutes} 分钟` : "时长待估"}</span>
+              {resource.author ? <span>{resource.author}</span> : null}
+              {resource.language ? <span>{resource.language}</span> : null}
             </div>
             <h1 className="ws-serif mt-2 text-3xl leading-tight text-[var(--ws-ink)]">
               {resource.title || view.label}
@@ -113,14 +118,23 @@ export default function ResourceDetailPage({
           </div>
         </div>
 
-        {resource.reason ? (
+        {resource.reason || resource.summary ? (
           <p className="mt-5 border-t border-dashed border-[var(--ws-line-strong)] pt-4 text-sm leading-6 text-slate-600">
-            <span className="ws-eyebrow mr-2">Why</span>
-            {resource.reason}
+            <span className="mr-2 text-xs text-[#898989]">{resource.reason ? "推荐说明" : "资料简介"}</span>
+            {resource.reason || resource.summary}
           </p>
         ) : null}
 
-        <div className="mt-5">
+        {isExternalHref(resource.href) ? (
+          <div className="mt-5">
+            <a href={resource.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#303030] px-5 py-3 text-sm font-medium text-white transition duration-200 hover:bg-[#454545]">
+              {resource.type === "external_video" ? "前往原平台观看" : "前往原平台阅读"} <ExternalLink size={14} aria-hidden />
+            </a>
+            <p className="mt-2 text-xs leading-6 text-[#747474]">保留原作者出处。学习后可在本站记录笔记和反馈。</p>
+          </div>
+        ) : null}
+
+        {detail.can_edit ? <><div className="mt-5">
           <ResourceStudyActions
             token={auth.access_token}
             resourceId={resource.resource_id}
@@ -129,8 +143,8 @@ export default function ResourceDetailPage({
           />
         </div>
         <div className="mt-4">
-          <PinToPathPanel token={auth.access_token} resourceId={resource.resource_id} />
-        </div>
+          <PinToPathPanel key={resource.resource_id} token={auth.access_token} resourceId={resource.resource_id} />
+        </div></> : <p className="mt-4 text-sm text-[#747474]">这是共享资料，当前可阅读原始内容。</p>}
         {detail.degraded.length > 0 ? (
           <div className="mt-4">
             <Tag tone="warning">部分记录同步中</Tag>
@@ -138,13 +152,15 @@ export default function ResourceDetailPage({
         ) : null}
       </header>
 
+      {detail.knowledge_doc_id ? <Link href={`/knowledge?document=${encodeURIComponent(detail.knowledge_doc_id)}`} className="inline-flex items-center gap-2 text-sm text-[#747474] hover:text-[#303030]"><ArrowLeft size={14} aria-hidden />返回知识库源资料与笔记</Link> : null}
+
       <ResourceEmbed type={resource.type} embedUrl={resource.embed_url} title={resource.title} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <RelatedCard
           icon={FolderOpen}
-          label="所属学习目标"
-          value={detail.goal_title || "未关联目标"}
+          label="资料创建目标"
+          value={detail.goal_title || "资源库独立资料，可关联多个节点"}
           href={detail.goal_id ? `/spaces/${detail.goal_id}` : undefined}
         />
         <RelatedCard
@@ -152,33 +168,22 @@ export default function ResourceDetailPage({
           label="同概念待复盘错题"
           value={
             detail.related_open_mistakes > 0
-              ? `${detail.related_open_mistakes} 条与「${resource.title ? resource.title.slice(0, 12) : "该概念"}」相关`
+              ? `${detail.related_open_mistakes} 条同知识点错题待复盘`
               : "暂无相关错题"
           }
-          href={detail.related_open_mistakes > 0 ? "/mistakes" : undefined}
+          href={detail.related_open_mistakes > 0 ? `/mistakes?topic=${encodeURIComponent(detail.concept || "")}` : undefined}
         />
       </div>
 
       {detail.content ? (
         <article className="ws-card ws-rise p-6" style={{ animationDelay: "120ms" }}>
-          <p className="ws-eyebrow">Content</p>
-          <div className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-700">
-            {detail.content}
-          </div>
+          <h2 className="text-xl font-medium text-[#303030]">学习正文</h2>
+          <div className="mt-3"><LessonContent content={detail.content} /></div>
         </article>
       ) : null}
 
-      {isExternalHref(resource.href) ? (
-        <a
-          href={resource.href}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-[var(--ws-accent)] hover:text-[var(--ws-ink)]"
-        >
-          打开外部来源
-          <ExternalLink size={14} aria-hidden />
-        </a>
-      ) : null}
+      {detail.can_edit ? <ResourceNote key={`${resource.resource_id}:${auth.user.user_id}`} token={auth.access_token} resourceId={resource.resource_id} initialNote={resource.learning_note || ""} /> : null}
+
     </section>
   );
 }
@@ -186,7 +191,7 @@ export default function ResourceDetailPage({
 function BackLink() {
   return (
     <Link
-      href="/resources"
+      href="/resources?view=mine"
       className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-[var(--ws-ink)]"
     >
       <ArrowLeft size={14} aria-hidden /> 返回资源库

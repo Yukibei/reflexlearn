@@ -24,6 +24,7 @@ class _S:
         self.summary_model = kw.get("summary_model", "")
         self.llm_request_timeout_s = kw.get("llm_request_timeout_s", 30.0)
         self.llm_connect_timeout_s = kw.get("llm_connect_timeout_s", 5.0)
+        self.llm_proxy_url = kw.get("llm_proxy_url", "")
         self.enable_llm_generation = kw.get("enable_llm_generation", True)
 
 
@@ -56,7 +57,7 @@ async def test_openai_compat_complete_uses_direct_http(monkeypatch):
             }
 
     class FakeClient:
-        def __init__(self, *, timeout):
+        def __init__(self, *, timeout, proxy=None):
             calls.append({"timeout": timeout})
 
         async def __aenter__(self):
@@ -103,7 +104,7 @@ async def test_shared_client_reused_across_calls(monkeypatch):
             return {"choices": [{"message": {"content": "{}"}}], "usage": {}}
 
     class FakeClient:
-        def __init__(self, *, timeout):
+        def __init__(self, *, timeout, proxy=None):
             inits["n"] += 1
 
         async def post(self, url, *, headers, json):
@@ -140,7 +141,7 @@ async def test_openai_compat_responses_uses_direct_http(monkeypatch):
             }
 
     class FakeClient:
-        def __init__(self, *, timeout):
+        def __init__(self, *, timeout, proxy=None):
             calls.append({"timeout": timeout})
 
         async def __aenter__(self):
@@ -203,7 +204,7 @@ async def test_openai_compat_responses_parses_nested_output(monkeypatch):
             }
 
     class FakeClient:
-        def __init__(self, *, timeout):
+        def __init__(self, *, timeout, proxy=None):
             pass
 
         async def __aenter__(self):

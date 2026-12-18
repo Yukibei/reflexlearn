@@ -36,6 +36,11 @@ async def generate_resource(state: AgentState) -> dict:
     settings = get_settings()
     _log_diag("task_start", task=task, status="start")
     context_text = await _retrieve_context(task, retrieve_skill, ctx)
+    if state.get("resource_recommendations"):
+        context_text += "\n\n" + state["resource_recommendations"]
+    confirmed = state.get("learner_profile", {}).get("confirmed_context", "")
+    if confirmed:
+        context_text = confirmed + "\n\n参考资料：\n" + context_text
     issues: list[str] = []
     max_steps = max(1, settings.max_react_steps)
     # PERF-A：在 LangGraph 流式 run 上下文内取 writer，逐 token 增量经 custom 通道上抛；

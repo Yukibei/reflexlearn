@@ -97,7 +97,7 @@ export function ThinkingReasoning({
           </span>
         ) : (
           <span className={`${styles.trLabel} ${styles.trShimmer}`}>
-            正在思考…
+            正在处理 · {elapsedSeconds} 秒
           </span>
         )}
         {done ? (

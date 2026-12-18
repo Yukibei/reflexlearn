@@ -10,6 +10,17 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+export type ResourceKindFilter = "all" | "blog" | "course" | "document" | "video" | "practice";
+
+export function matchesResourceKind(type: string, kind: ResourceKindFilter): boolean {
+  if (kind === "all") return true;
+  if (kind === "blog") return type === "blog";
+  if (kind === "course") return type === "oer";
+  if (kind === "video") return ["video", "external_video"].includes(type);
+  if (kind === "practice") return ["quiz", "code"].includes(type);
+  return ["doc", "reading", "official_doc", "ai_document", "user_upload"].includes(type);
+}
+
 export type ResourceView = {
   label: string;
   action: string;
@@ -29,6 +40,12 @@ const RESOURCE_VIEW: Record<string, ResourceView> = {
     action: "打开来源",
     icon: BookOpenText,
     tone: "rounded-xl bg-[#303030]/[0.07] text-[#303030]",
+  },
+  blog: {
+    label: "博客与帖子",
+    action: "阅读原文",
+    icon: FileText,
+    tone: "rounded-xl bg-white/75 text-[#303030]",
   },
   oer: {
     label: "开放课程",
@@ -75,4 +92,17 @@ export function viewForResource(type: string): ResourceView {
 
 export function isExternalHref(href: string): boolean {
   return href.startsWith("http://") || href.startsWith("https://");
+}
+
+export function isSearchHref(href: string): boolean {
+  try {
+    const url = new URL(href);
+    return url.hostname.startsWith("search.") || url.pathname.toLowerCase().split("/").some((part) => ["search", "results"].includes(part));
+  } catch { return true; }
+}
+
+export function sourceAction(type: string): string {
+  if (type === "external_video" || type === "video") return "前往观看";
+  if (type === "oer") return "查看课程";
+  return "阅读原文";
 }

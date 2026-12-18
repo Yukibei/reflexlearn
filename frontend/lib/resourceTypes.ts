@@ -1,4 +1,5 @@
 export type LearningResourceKind =
+  | "blog"
   | "external_video"
   | "official_doc"
   | "oer"
@@ -12,6 +13,8 @@ export type LearningResourceKind =
   | "mindmap"
   | "debate";
 
+export type ResourceSourceKind = "internal" | "public_course" | "blog" | "official" | "external";
+
 export interface LearningResource {
   resource_id: string;
   type: LearningResourceKind | string;
@@ -24,6 +27,14 @@ export interface LearningResource {
   embed_url: string;
   usage_mode: string;
   source_policy: string;
-  estimated_minutes: number;
+  estimated_minutes: number | null;
   reason: string;
+  source_kind?: ResourceSourceKind | string;
+  author?: string;
+  summary?: string;
+  language?: string;
+  tags?: string[];
+  published_at?: string;
+  checked_at?: string;
+  learning_note?: string;
 }

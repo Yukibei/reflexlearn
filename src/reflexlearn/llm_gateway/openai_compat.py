@@ -53,6 +53,8 @@ def payload(
     body: dict = {"model": name, "temperature": temperature}
     if api == "responses":
         body["input"] = messages
+        if name == model_name(settings) and settings.openai_compat_reasoning_effort:
+            body["reasoning"] = {"effort": settings.openai_compat_reasoning_effort}
         if schema:
             body["text"] = {"format": {"type": "json_object"}}
         return body

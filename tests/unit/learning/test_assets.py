@@ -39,7 +39,7 @@ def test_learning_resource_defaults_metadata_when_missing():
     assert resource.embed_url == ""
     assert resource.usage_mode == "personal"
     assert resource.source_policy == "owned_or_generated"
-    assert resource.estimated_minutes == 10
+    assert resource.estimated_minutes is None
     assert resource.reason == ""
 
 

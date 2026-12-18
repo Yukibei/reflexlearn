@@ -44,7 +44,7 @@ def test_plan_item_status_rejects_unknown_value(monkeypatch):
 def test_plan_item_status_degrades_without_pg(monkeypatch):
     client = _client(monkeypatch)
 
-    response = client.patch("/api/plan/items/1/status", json={"status": "done"})
+    response = client.patch("/api/plan/items/1/status", json={"status": "done", "note": "已完成本节学习"})
 
     assert response.status_code == 200
     data = response.json()
@@ -74,3 +74,13 @@ def test_plan_insert_degrades_without_pg(monkeypatch):
     data = response.json()
     assert data["ok"] is False
     assert "pg:unavailable" in data["degraded"]
+
+
+def test_generate_path_requires_persistent_storage(monkeypatch):
+    client = _client(monkeypatch)
+    assert client.post("/api/plan/generate", json={"space_id": 1}).status_code == 503
+
+
+def test_generate_path_requires_authenticated_user():
+    client = TestClient(create_app())
+    assert client.post("/api/plan/generate", json={"space_id": 1}).status_code in {401, 403}

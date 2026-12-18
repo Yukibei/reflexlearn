@@ -13,44 +13,41 @@ import {
 
 import { CompanionAvatar } from "@/components/companion";
 import type { PetMood } from "@/components/companion/sprites";
-import type { ProfileSummary, TodaySummaryView } from "@/lib/types";
+import type { TodaySummaryView } from "@/lib/types";
+import type { TutorMemory } from "@/lib/chat/tutorApi";
+import { TutorMemoryList } from "./memory/TutorMemoryList";
 import type { TutorRuntimeStatus, WorkspaceRuntimeState } from "./tutorRuntime";
 
 const STATUS_META: Record<
   TutorRuntimeStatus,
   { label: string; detail: string; mood: PetMood }
 > = {
-  idle: { label: "等待你的目标", detail: "把当前问题交给我", mood: "study" },
+  idle: { label: "准备开始带学", detail: "从当前主线或你的问题开始", mood: "study" },
   thinking: { label: "正在理解问题", detail: "先读取学习上下文", mood: "think" },
-  running: { label: "智能体协作中", detail: "正在组织路径与资源", mood: "work" },
+  running: { label: "正在推进学习任务", detail: "读取上下文并组织学习建议", mood: "work" },
   success: { label: "本轮建议已生成", detail: "可以继续追问或保存产物", mood: "celebrate" },
   failed: { label: "本轮生成遇到问题", detail: "可以调整问题后重试", mood: "stumble" },
 };
 
 interface TutorMentorPanelProps {
   today: TodaySummaryView;
-  profile: ProfileSummary | null;
+  memories: TutorMemory[];
+  token: string;
+  onMemoryChange: () => void;
   runtime: WorkspaceRuntimeState;
 }
 
-export function TutorMentorPanel({ today, profile, runtime }: TutorMentorPanelProps) {
+export function TutorMentorPanel({ today, memories, token, onMemoryChange, runtime }: TutorMentorPanelProps) {
   const status = STATUS_META[runtime.status];
   const currentNode =
     today.pathNodes.find((node) => node.status === "current")?.title ||
     today.mainTask.pathNode ||
-    "等待生成学习路径";
-  const weakPoints = profile?.weak_points.length
-    ? profile.weak_points.slice(0, 3)
-    : today.profileSignals
-        .filter((signal) => signal.label.includes("薄弱") || signal.label.includes("卡点"))
-        .flatMap((signal) => signal.value.split("、"))
-        .filter(Boolean)
-        .slice(0, 3);
-  const progress = Math.round((profile?.progress ?? today.progress) * 100);
+    (today.overview.state === "completed" ? "路线节点均已完成" : "尚无学习节点");
+  const progress = Math.round(today.progress * 100);
 
   return (
-    <aside className="flex min-h-[520px] flex-col overflow-hidden rounded-3xl bg-[#303030] text-white shadow-[0_16px_44px_rgb(48_48_48/0.16)] xl:h-[calc(100dvh-176px)] xl:max-h-[680px] xl:min-h-[520px]">
-      <div className="border-b border-white/10 px-5 pb-4 pt-4">
+    <aside className="flex min-h-0 flex-col overflow-hidden rounded-3xl bg-[#303030] text-white shadow-[0_16px_44px_rgb(48_48_48/0.16)]">
+      <div className="border-b border-white/10 px-5 py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-[#ffd85f]">
             <Sparkles size={16} aria-hidden />
@@ -60,11 +57,11 @@ export function TutorMentorPanel({ today, profile, runtime }: TutorMentorPanelPr
             <span
               className={`h-2 w-2 rounded-full bg-[#ffd85f] ${runtime.streaming ? "animate-pulse" : ""}`}
             />
-            在线
+            {runtime.streaming ? "进行中" : runtime.status === "failed" ? "需重试" : "待命"}
           </span>
         </div>
 
-        <div className="relative mt-1 flex min-h-32 items-center justify-center">
+        <div className="relative flex min-h-28 items-center justify-center">
           <span className="absolute bottom-3 h-2.5 w-20 rounded-full bg-black/[0.38] blur-md" aria-hidden />
           <CompanionAvatar mood={status.mood} size={112} />
         </div>
@@ -76,41 +73,35 @@ export function TutorMentorPanel({ today, profile, runtime }: TutorMentorPanelPr
       </div>
 
       <div className="ws-scroll min-h-0 flex-1">
-        <section className="border-b border-white/10 px-5 py-4">
+        <section className="border-b border-white/10 px-5 py-3">
           <p className="text-[11px] text-white/42">当前学习上下文</p>
-          <h3 className="mt-2 line-clamp-2 text-base font-medium leading-6">{today.currentGoal}</h3>
-          <div className="mt-3 flex items-center justify-between text-xs text-white/48">
+          <h3 className="mt-1 line-clamp-2 text-base font-medium leading-6">{today.currentGoal || "尚未设置学习目标"}</h3>
+          <div className="mt-2 flex items-center justify-between text-xs text-white/48">
             <span>当前节点</span>
             <span className="max-w-[65%] truncate text-right text-white/78" title={currentNode}>
               {currentNode}
             </span>
           </div>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-[#ffd85f]" style={{ width: `${progress}%` }} />
           </div>
           <div className="mt-2 flex justify-between text-[11px] text-white/38">
-            <span>主线进度</span>
+            <span title="已标记完成的节点比例，不代表知识掌握程度">路线完成比例</span>
             <span>{progress}%</span>
           </div>
         </section>
 
-        <section className="border-b border-white/10 px-5 py-4">
+        <section className="border-b border-white/10 px-5 py-3">
           <div className="flex items-center gap-2 text-white/70">
             <BrainCircuit size={15} aria-hidden />
-            <h3 className="text-sm font-medium">导师正在关注</h3>
+            <h3 className="text-sm font-medium">学习记忆与待确认线索</h3>
           </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {(weakPoints.length ? weakPoints : ["等待本轮诊断"]).map((point) => (
-              <span key={point} className="max-w-full truncate rounded-full border border-white/12 px-2.5 py-1 text-xs text-white/58" title={point}>
-                {point}
-              </span>
-            ))}
-          </div>
+          <TutorMemoryList token={token} memories={memories} onChange={onMemoryChange} />
         </section>
 
-        <section className="px-5 py-4">
-          <p className="text-[11px] text-white/42">本轮产物</p>
-          <div className="mt-3 divide-y divide-white/10 border-y border-white/10">
+        <section className="px-5 py-2">
+          <p className="text-[11px] text-white/42">本次会话产物</p>
+          <div className="mt-2 divide-y divide-white/10 border-y border-white/10">
             <OutputLink href="/plan" icon={Route} label="学习路径" value={runtime.pathCount} />
             <OutputLink href="/resources" icon={Library} label="学习资源" value={runtime.resourceCount} />
             <OutputLink
@@ -143,7 +134,7 @@ function OutputLink({
   value: number;
 }) {
   return (
-    <Link href={href} className="group flex items-center gap-3 py-3 text-sm transition-colors hover:text-[#ffd85f]">
+    <Link href={href} className="group flex items-center gap-3 py-2 text-sm transition-colors hover:text-[#ffd85f]">
       <Icon size={15} className="text-white/45 group-hover:text-[#ffd85f]" aria-hidden />
       <span className="flex-1">{label}</span>
       <span className="tabular-nums text-white/42">{value}</span>

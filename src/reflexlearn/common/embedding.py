@@ -3,7 +3,7 @@
 为 RAG 检索与知识入库提供统一 embedding 接口。模型较大（1024 维），
 采用懒加载：首次调用 embed_* 时才加载，避免后端启动卡顿。
 当依赖未安装 / 模型下载失败 / 加载异常时抛 EmbeddingUnavailable，
-由上层（RetrieveSkill）捕获后降级回 mock，保证离线 / 受限环境下系统不破坏。
+由上层标记语义检索不可用，保留其他召回路线，不构造占位知识片段。
 """
 from __future__ import annotations
 

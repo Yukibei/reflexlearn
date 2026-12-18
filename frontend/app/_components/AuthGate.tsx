@@ -28,7 +28,7 @@ export function AuthGate({ children }: AuthGateProps) {
   const [mode, setMode] = useState<AuthMode>("login");
   const [status, setStatus] = useState<LoginStatus>("checking");
   const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("reflexlearn-admin");
+  const [password, setPassword] = useState("");
   const [registerAccount, setRegisterAccount] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
@@ -62,8 +62,8 @@ export function AuthGate({ children }: AuthGateProps) {
       } else {
         next = await login(username, password);
       }
-      setAuth(next);
-      router.replace("/today");
+      setAuth(next); setPassword("");
+      router.replace(next.user.role === "admin" ? "/admin" : "/today");
       setStatus("idle");
     } catch (err: unknown) {
       setError(getErrorMessage(err));
@@ -76,8 +76,8 @@ export function AuthGate({ children }: AuthGateProps) {
     setError("");
     try {
       const next = await socialLogin(provider);
-      setAuth(next);
-      router.replace("/today");
+      setAuth(next); setPassword("");
+      router.replace(next.user.role === "admin" ? "/admin" : "/today");
       setStatus("idle");
     } catch (err: unknown) {
       setError(getErrorMessage(err));
@@ -88,7 +88,7 @@ export function AuthGate({ children }: AuthGateProps) {
   async function logout() {
     await apiLogout();
     clearStoredChatSession();
-    setAuth(null);
+    setAuth(null); setPassword("");
     setStatus("idle");
   }
 

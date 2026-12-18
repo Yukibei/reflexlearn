@@ -4,7 +4,7 @@ import json
 import logging
 import uuid
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
@@ -13,6 +13,10 @@ from reflexlearn.api.service_deps import safe_pg_pool
 from reflexlearn.collaboration.traces import get_default_trace_store
 from reflexlearn.common.auth import CurrentUser
 from reflexlearn.learning.spaces import SessionOutcome, get_space_store
+from reflexlearn.learning.dossier.models import Dossier
+from reflexlearn.learning.dossier.repository import agent_context, load_dossier
+from reflexlearn.learning.coaching.persistence import load_memories
+from reflexlearn.learning.coaching.models import TutorMemory
 from reflexlearn.learning.tutoring import answer_question, answer_with_workspace
 from reflexlearn.llm_gateway.gateway import LLMGateway
 from reflexlearn.orchestration.graph import run_session
@@ -77,6 +81,8 @@ async def event_stream(
     session_id: str,
     pg_pool=None,
     space_id: str = "",
+    dossier: Dossier | None = None,
+    memories: list[TutorMemory] | None = None,
 ):
     # 首帧回传原始 session_id：前端仅在当前浏览器会话内保存，服务端存储另做用户/租户隔离。
     yield sse_event("session", {"session_id": session_id})
@@ -146,8 +152,21 @@ async def event_stream(
     # 收集本次会话的可沉淀产出（assemble 资源全文 + path_plan 路径），done 前落空间。
     final_resources: list[dict] = []
     final_path: dict = {}
+    run_id = uuid.uuid4().hex
     try:
-        async for event in run_session(message, user_id, session_id, tenant_id):
+        confirmed_context = agent_context(dossier, memories or ()) if dossier else ""
+        if dossier and dossier.version:
+            await _record_trace(pg_pool, user_id, tenant_id, session_id, "profile_context", {
+                "goal_id": dossier.goal_id, "profile_version": dossier.version, "run_id": run_id,
+            })
+            yield sse_event("agent_step", {
+                "step": "profile_context", "detail": f"已读取当前目标的已确认画像 v{dossier.version}",
+            })
+        planning_message = f"当前学习目标：{dossier.goal}\n用户本轮请求：{message}" if dossier else message
+        async for event in run_session(
+            planning_message, user_id, session_id, tenant_id, confirmed_context=confirmed_context,
+            goal_id=int(dossier.goal_id) if dossier else None,
+        ):
             # PERF-A 增量帧：generator 经 custom 通道上抛的 token 增量，转 resource_delta SSE。
             if "__stream__" in event:
                 delta = event["__stream__"]
@@ -162,7 +181,7 @@ async def event_stream(
                         tenant_id,
                         session_id,
                         node_name,
-                        _trace_payload(node_name, node_output),
+                        {**_trace_payload(node_name, node_output), "run_id": run_id},
                     )
                 if node_name == "profile":
                     yield sse_event("agent_step", {"step": "profile", "detail": "画像构建完成"})
@@ -377,6 +396,15 @@ async def chat(req: ChatRequest, user: CurrentUser = Depends(get_current_user)):
     # session_id 缺省由后端生成（uuid hex）；前端首轮不带、后续带回延续会话
     session_id = req.session_id or uuid.uuid4().hex
     pg_pool = await safe_pg_pool()
+    dossier = None
+    memories: list[TutorMemory] = []
+    if req.space_id:
+        if not req.space_id.isdecimal() or len(req.space_id) > 9:
+            raise HTTPException(400, "学习目标标识无效")
+        if pg_pool is None:
+            raise HTTPException(503, "当前目标与画像暂时无法读取")
+        dossier = await load_dossier(pg_pool, user, int(req.space_id))
+        memories = await load_memories(pg_pool, user, int(req.space_id))
     return StreamingResponse(
         event_stream(
             req.message,
@@ -385,10 +413,12 @@ async def chat(req: ChatRequest, user: CurrentUser = Depends(get_current_user)):
             session_id,
             pg_pool=pg_pool,
             space_id=req.space_id,
+            dossier=dossier,
+            memories=memories,
         ),
         media_type="text/event-stream",
         headers={
-            "Cache-Control": "no-cache",
+            "Cache-Control": "no-cache, no-transform",
             "X-Accel-Buffering": "no",
             "Content-Type": "text/event-stream; charset=utf-8",
         },

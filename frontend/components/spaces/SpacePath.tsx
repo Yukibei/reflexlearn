@@ -1,69 +1,93 @@
-import { Check, CircleDot, MoveRight } from "lucide-react";
+"use client";
 
-import type { SpacePathStep } from "@/lib/types";
+import dynamic from "next/dynamic";
+import { Check, ChevronDown } from "lucide-react";
+import { Tag } from "@/components/workspace";
+import type { SpacePathStep, SpaceResource } from "@/lib/types";
+import { nextStep, stepRequirements } from "./spaceView";
+import { NodeLearning } from "./nodes/NodeLearning";
 
-function stepState(step: SpacePathStep): "done" | "current" | "next" {
-  if (step.mastery_status === "done") return "done";
-  if (step.mastery_status === "in_progress") return "current";
-  return "next";
+const SpaceMarkdown = dynamic(() => import("./detail/SpaceMarkdown"));
+
+interface Props {
+  steps: SpacePathStep[];
+  summary: string;
+  resources: SpaceResource[];
+  goal: string;
+  token: string;
+  onChanged: () => void;
 }
 
-const STATE_LABEL = {
-  done: "已完成",
-  current: "当前节点",
-  next: "待推进",
-} as const;
-
-export function SpacePath({ steps }: { steps: SpacePathStep[] }) {
-  if (steps.length === 0) {
-    return (
-      <section className="space-y-3">
-        <h2 className="text-xl font-medium text-[var(--ws-ink)]">学习路径</h2>
-        <div className="ws-dashboard-card px-5 py-6 text-sm leading-6 text-[#747474]">
-          这个目标还没有生成路径。你可以先从一次目标拆解开始，让系统沉淀第一组节点。
+function StepRequirements({ objective }: { objective: string }) {
+  return (
+    <dl className="space-y-2.5 text-sm leading-6">
+      {stepRequirements(objective).map(({ label, content }, index) => (
+        <div key={index} className="grid gap-x-4 sm:grid-cols-[5rem_minmax(0,1fr)]">
+          <dt className="text-[#747474]">{label}</dt>
+          <dd className="whitespace-pre-wrap [overflow-wrap:anywhere]">{content}</dd>
         </div>
-      </section>
-    );
-  }
+      ))}
+    </dl>
+  );
+}
+
+export function SpacePath({ steps, summary, resources, goal, token, onChanged }: Props) {
+  const current = nextStep(steps);
 
   return (
-    <section className="space-y-5">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ws-accent)]">
-          Path
-        </p>
-        <h2 className="mt-2 text-xl font-medium text-[var(--ws-ink)]">按顺序推进的学习路径</h2>
+    <section className="ws-dashboard-card min-w-0 px-4 py-5 sm:px-6 sm:py-6" aria-label="学习路径">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-medium">学习路径</h2>
+        {summary && (
+          <details className="group/summary min-w-0 open:w-full">
+            <summary className="ml-auto flex w-fit cursor-pointer list-none items-center gap-1.5 text-sm text-[#626262] hover:text-[#303030]">
+              规划说明 <ChevronDown size={15} aria-hidden className="transition-transform group-open/summary:rotate-180" />
+            </summary>
+            <div className="mt-3 min-w-0 rounded-2xl bg-white/50 p-4 [overflow-wrap:anywhere]"><SpaceMarkdown content={summary} /></div>
+          </details>
+        )}
       </div>
-
-      <ol className="space-y-3 pr-1">
-        {steps.map((step) => {
-          const state = stepState(step);
-          const Icon = state === "done" ? Check : state === "current" ? CircleDot : MoveRight;
-          return (
-            <li key={`${step.sequence}-${step.task_ref}`} className="ws-dashboard-card grid gap-3 rounded-3xl p-4 sm:grid-cols-[42px_1fr]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#303030] text-white">
-                <Icon size={17} aria-hidden />
-              </span>
-              <div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
-                  <span>{String(step.sequence).padStart(2, "0")}</span>
-                  <span>{STATE_LABEL[state]}</span>
-                  {step.resource_type ? <span>{step.resource_type}</span> : null}
-                </div>
-                <h3 className="mt-2 text-base font-medium text-[var(--ws-ink)]">
-                  {step.concept || step.task_ref || "学习节点"}
-                </h3>
-                {step.objective ? (
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{step.objective}</p>
-                ) : null}
-                {step.rationale ? (
-                  <p className="mt-1 text-xs leading-5 text-slate-500">{step.rationale}</p>
-                ) : null}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+      {!steps.length ? (
+        <p className="py-12 text-center text-sm text-[#626262]">暂无学习路径</p>
+      ) : (
+        <ol className="mt-4 divide-y divide-[var(--ws-line)] border-t border-[var(--ws-line)]" aria-label="学习路径节点">
+          {steps.map((step) => {
+            const done = step.mastery_status === "done";
+            const selected = step === current;
+            const status = done ? "已完成" : step.mastery_status === "in_progress" ? "学习中" : selected ? "下一步" : "未开始";
+            const title = step.concept || step.objective.split("\n")[0] || "学习节点";
+            return (
+              <li key={step.item_id ?? `${step.sequence}-${step.task_ref}`}>
+                <details open={selected} id={step.item_id ? `path-item-${step.item_id}` : undefined} className="group/step scroll-mt-20">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 py-5 sm:gap-4 [&::-webkit-details-marker]:hidden">
+                    <span aria-hidden className={`flex size-9 shrink-0 items-center justify-center rounded-xl text-sm font-medium tabular-nums ${selected ? "bg-[#ffd85f]" : done ? "bg-[#303030] text-white" : "bg-[#303030]/6"}`}>
+                      {done ? <Check size={17} /> : String(step.sequence).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0 flex-1 font-medium leading-6 [overflow-wrap:anywhere]">{title}</span>
+                    {selected ? <Tag tone="warning">{status}</Tag> : <span className="text-xs text-[#626262]">{status}</span>}
+                    <ChevronDown size={17} aria-hidden className="shrink-0 text-[#626262] transition-transform group-open/step:rotate-180" />
+                  </summary>
+                  <div className="min-w-0 pb-5 sm:pl-[52px]">
+                    {step.knowledge_points.length > 0 && (
+                      <ul className="mb-4 flex flex-wrap gap-2" aria-label="知识点">
+                        {step.knowledge_points.map((point) => <li key={point} className="rounded-lg bg-white/70 px-2.5 py-1 text-sm [overflow-wrap:anywhere]">{point}</li>)}
+                      </ul>
+                    )}
+                    {step.objective && step.objective !== title && <StepRequirements objective={step.objective} />}
+                    {step.rationale && (
+                      <details className="mt-3 text-sm text-[#626262]">
+                        <summary className="cursor-pointer">安排依据</summary>
+                        <p className="mt-2 whitespace-pre-wrap leading-6 [overflow-wrap:anywhere]">{step.rationale}</p>
+                      </details>
+                    )}
+                    <NodeLearning step={step} resources={resources} goal={goal} token={token} onChanged={onChanged} />
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </section>
   );
 }

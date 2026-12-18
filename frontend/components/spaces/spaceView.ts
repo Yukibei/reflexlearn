@@ -15,11 +15,17 @@ export function nextStep(steps: SpacePathStep[]): SpacePathStep | null {
   return (
     steps.find((step) => step.mastery_status === "in_progress") ??
     steps.find((step) => step.mastery_status !== "done") ??
-    steps[0] ??
     null
   );
 }
 
 export function doneStepCount(steps: SpacePathStep[]): number {
   return steps.filter((step) => step.mastery_status === "done").length;
+}
+
+export function stepRequirements(objective: string) {
+  return objective.split(/\r?\n(?=(?:检查点|先修要求)[：:])/).filter(Boolean).map((row) => {
+    const label = row.match(/^(检查点|先修要求)[：:]\s*/);
+    return { label: label?.[1] ?? "完成要求", content: row.slice(label?.[0].length ?? 0) };
+  });
 }

@@ -10,5 +10,5 @@ cd_root
 
 {
   log_header "stop_observe"
-  "$(docker_cmd)" compose --profile observe down
+  dev_compose stop prometheus grafana
 } 2>&1 | tee -a "$LOG_DIR/stop_observe.log"

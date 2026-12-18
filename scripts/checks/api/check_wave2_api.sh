@@ -49,32 +49,8 @@ async def wait_api(client: httpx.AsyncClient) -> None:
 
 
 async def check_mistakes(client: httpx.AsyncClient) -> str:
-    resp = await client.post(
-        f"{API}/mistakes",
-        json={
-            "question": "为什么过拟合模型泛化差？",
-            "answer": "训练集太少",
-            "expected": "模型复杂度过高，需要正则化和验证集约束。",
-            "concept": "过拟合",
-        },
-        headers=headers("wave2-u1"),
-    )
-    resp.raise_for_status()
-    mistake_id = resp.json()["mistake_id"]
-
-    denied = await client.get(f"{API}/mistakes/{mistake_id}", headers=headers("wave2-u2"))
-    if denied.status_code != 403:
-        raise RuntimeError(f"mistake cross-user expected 403, got {denied.status_code}")
-
-    review = await client.post(
-        f"{API}/mistakes/{mistake_id}/review",
-        headers=headers("wave2-u1"),
-    )
-    review.raise_for_status()
-    if not review.json().get("review_plan"):
-        raise RuntimeError("mistake review missing review_plan")
-    print(f"[OK] mistakes create/review/acl mistake_id={mistake_id}")
-    return mistake_id
+    from scripts.jobs.learning.check_mistake_workflow import check_mistake_workflow
+    return await check_mistake_workflow(client, API)
 
 
 async def check_video_acl(client: httpx.AsyncClient) -> None:

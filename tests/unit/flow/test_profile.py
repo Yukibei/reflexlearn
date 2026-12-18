@@ -65,7 +65,9 @@ async def test_profile_falls_back_when_llm_fails():
     result = await profile_node(base_state(FakeLLM(should_fail=True)))
 
     assert result["learner_profile"]["goal"] == "学习线性回归"
-    assert "数学推导" in result["learner_profile"]["weak_points"]
+    assert result["learner_profile"]["weak_points"] == []
+    assert result["learner_profile"]["knowledge_base"] == {}
+    assert result["learner_profile"]["preferences"] == {}
 
 
 @pytest.mark.asyncio

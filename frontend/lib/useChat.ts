@@ -1,200 +1,89 @@
 "use client";
 
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { parseSSEStream } from "./sse";
-import type {
-  AgentStep,
-  DebateRound,
-  JudgeVerdict,
-  LearningPath,
-  ResourceCard,
-  ResourceDelta,
-} from "./types";
+import type { AgentStep, DebateRound, JudgeVerdict, LearningPath, ResourceCard, ResourceDelta } from "./types";
+import { chatReducer } from "./chat/turns";
+import { clearAllChatSessions, clearSession, getStoredSession, storeSession } from "./chat/session";
+import { getTutorHistory, type TutorActionSkill } from "./chat/tutorApi";
 
-export type ChatStatus = "idle" | "streaming" | "done" | "error";
-
-const SID_KEY = "reflexlearn_sid";
-
-export interface Turn {
-  id: number;
-  userMessage: string;
-  status: ChatStatus;
-  startedAt: number;
-  durationMs: number | null;
-  steps: AgentStep[];
-  cards: Map<string, ResourceCard>;
-  debateRounds: DebateRound[];
-  verdict: JudgeVerdict | null;
-  path: LearningPath | null;
-  assistantMessage: string;
-  error: string | null;
-}
-
-type Action =
-  | { type: "start"; message: string; displayMessage?: string }
-  | { type: "agent_step"; payload: AgentStep }
-  | { type: "resource_card"; payload: ResourceCard }
-  | { type: "resource_delta"; payload: ResourceDelta }
-  | { type: "debate_round"; payload: DebateRound }
-  | { type: "judge_verdict"; payload: JudgeVerdict }
-  | { type: "learning_path"; payload: LearningPath }
-  | { type: "assistant_message"; payload: string }
-  | { type: "done" }
-  | { type: "error"; payload: string }
-  | { type: "reset" };
-
-function newTurn(id: number, message: string, displayMessage?: string): Turn {
-  return {
-    id,
-    userMessage: displayMessage || message,
-    status: "streaming",
-    startedAt: Date.now(),
-    durationMs: null,
-    steps: [],
-    cards: new Map(),
-    debateRounds: [],
-    verdict: null,
-    path: null,
-    assistantMessage: "",
-    error: null,
-  };
-}
-
-// 多轮累积：每次仅更新最后一个 turn（当前进行中的轮次），历史 turn 不可变保留
-function updateLast(turns: Turn[], fn: (t: Turn) => Turn): Turn[] {
-  if (turns.length === 0) return turns;
-  const copy = turns.slice();
-  copy[copy.length - 1] = fn(copy[copy.length - 1]);
-  return copy;
-}
-
-function reducer(turns: Turn[], action: Action): Turn[] {
-  switch (action.type) {
-    case "start":
-      return [...turns, newTurn(turns.length, action.message, action.displayMessage)];
-    case "agent_step":
-      return updateLast(turns, (t) => ({ ...t, steps: [...t.steps, action.payload] }));
-    case "resource_card":
-      return updateLast(turns, (t) => {
-        const cards = new Map(t.cards);
-        // 生成阶段与 assemble 阶段会重复 emit 同一卡片，按 task_id 去重（后到的更完整、覆盖前者）
-        const key = action.payload.task_id || `card-${cards.size}`;
-        cards.set(key, { ...action.payload, streaming: false });
-        return { ...t, cards };
-      });
-    case "resource_delta":
-      return updateLast(turns, (t) => {
-        const cards = new Map(t.cards);
-        // 逐 token 增量累积成「流式卡片」，末帧 resource_card 落定后覆盖为完整内容。
-        const key = action.payload.task_id || `card-${cards.size}`;
-        const prev = cards.get(key);
-        const base = action.payload.reset || !prev ? "" : prev.content;
-        cards.set(key, {
-          type: action.payload.type || prev?.type || "doc",
-          task_id: action.payload.task_id,
-          content: base + action.payload.delta,
-          streaming: true,
-        });
-        return { ...t, cards };
-      });
-    case "debate_round":
-      return updateLast(turns, (t) => ({
-        ...t,
-        debateRounds: [...t.debateRounds, action.payload],
-      }));
-    case "judge_verdict":
-      return updateLast(turns, (t) => ({ ...t, verdict: action.payload }));
-    case "learning_path":
-      return updateLast(turns, (t) => ({ ...t, path: action.payload }));
-    case "assistant_message":
-      return updateLast(turns, (t) => ({ ...t, assistantMessage: action.payload }));
-    case "done":
-      return updateLast(turns, (t) =>
-        t.status === "streaming"
-          ? { ...t, status: "done", durationMs: Date.now() - t.startedAt }
-          : t,
-      );
-    case "error":
-      return updateLast(turns, (t) => ({
-        ...t,
-        status: "error",
-        error: action.payload,
-        durationMs: Date.now() - t.startedAt,
-      }));
-    case "reset":
-      return [];
-    default:
-      return turns;
-  }
-}
-
-function getErrorMessage(e: unknown): string {
-  return e instanceof Error ? e.message : "连接出错";
-}
-
-function isAbortError(e: unknown): boolean {
-  return e instanceof DOMException
-    ? e.name === "AbortError"
-    : e instanceof Error && e.name === "AbortError";
-}
+export type { Turn, ChatStatus } from "./chat/turns";
+export const clearStoredChatSession = clearAllChatSessions;
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
 }
-
 function asString(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
-
-function getStoredChatSession(): string {
-  if (typeof window === "undefined") return "";
-  window.localStorage.removeItem(SID_KEY);
-  return window.sessionStorage.getItem(SID_KEY) || "";
+function isAbortError(error: unknown): boolean {
+  return error instanceof Error && error.name === "AbortError";
 }
 
-function storeChatSession(sessionId: string): void {
-  if (typeof window === "undefined" || !sessionId) return;
-  window.sessionStorage.setItem(SID_KEY, sessionId);
-}
-
-export function clearStoredChatSession(): void {
-  if (typeof window === "undefined") return;
-  window.sessionStorage.removeItem(SID_KEY);
-  window.localStorage.removeItem(SID_KEY);
-}
-
-export function useChat(token: string) {
-  const [turns, dispatch] = useReducer(reducer, []);
+export function useChat(token: string, tutorGoalId?: string, tutorGoalTitle?: string) {
+  const [turns, dispatch] = useReducer(chatReducer, []);
+  const [restoring, setRestoring] = useState(tutorGoalId !== undefined);
+  const [restoreError, setRestoreError] = useState("");
   const abortRef = useRef<AbortController | null>(null);
-  const sessionRef = useRef<string>("");
+  const sessionRef = useRef("");
+  const tutor = tutorGoalId !== undefined;
 
-  // 初始化：只从当前浏览器会话恢复 sid，避免登出/换号后跨账号沿用。
   useEffect(() => {
-    sessionRef.current = getStoredChatSession();
-  }, []);
+    const ctrl = new AbortController();
+    abortRef.current?.abort();
+    abortRef.current = ctrl;
+    sessionRef.current = getStoredSession(tutor);
+    dispatch({ type: "reset" });
+    setRestoreError("");
+    if (!tutor || !sessionRef.current) {
+      setRestoring(false);
+      return () => ctrl.abort();
+    }
+    setRestoring(true);
+    void getTutorHistory(token, sessionRef.current, tutorGoalId, ctrl.signal)
+      .then((history) => {
+        if (!ctrl.signal.aborted) dispatch({ type: "restore", payload: history });
+      })
+      .catch((error: unknown) => {
+        if (!ctrl.signal.aborted && !isAbortError(error)) setRestoreError("会话未能恢复。可以刷新重试，或开启新会话。");
+      })
+      .finally(() => {
+        if (!ctrl.signal.aborted) setRestoring(false);
+      });
+    return () => ctrl.abort();
+  }, [token, tutor, tutorGoalId]);
 
-  const send = useCallback(async (message: string, displayMessage?: string) => {
-    if (!message.trim()) return;
-    abortRef.current?.abort(); // 取消上一次未完成的流，避免事件串台
+  const send = useCallback(async (
+    message: string, displayMessage?: string, skill: TutorActionSkill = "auto",
+  ) => {
+    if (!message.trim() || restoring || restoreError) return;
+    abortRef.current?.abort();
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     dispatch({ type: "start", message, displayMessage });
-
     const base = process.env.NEXT_PUBLIC_API_BASE || "/api";
-    let errored = false;
+    const coached = tutor && skill !== "generate";
+    const planning = tutor && skill === "generate" && Boolean(tutorGoalId);
+    const body = coached
+      ? { message, session_id: sessionRef.current, goal_id: tutorGoalId, skill }
+      : { message: tutorGoalTitle ? `当前学习目标：${tutorGoalTitle}\n${message}` : message,
+          session_id: sessionRef.current, space_id: tutorGoalId ?? "" };
+    let receivedDone = false;
+    const timeout = window.setTimeout(() => {
+      if (abortRef.current !== ctrl || ctrl.signal.aborted) return;
+      dispatch({ type: "error", payload: "本轮等待已超时。已保存的画像会保留，请查看当前路径后重试。" });
+      ctrl.abort();
+    }, planning ? 95000 : 240000);
     try {
       for await (const msg of parseSSEStream(
-        `${base}/chat`,
-        { message, session_id: sessionRef.current },
-        ctrl.signal,
-        token,
+        `${base}/${planning ? "plan/generate" : coached ? "tutor/chat" : "chat"}`, body, ctrl.signal, token,
       )) {
+        if (ctrl.signal.aborted || abortRef.current !== ctrl) return;
         switch (msg.event) {
           case "session": {
-            // 首帧回传 session_id：存 ref + sessionStorage，下一轮带回延续多轮
             const data = asRecord(msg.data);
             sessionRef.current = asString(data.session_id) || sessionRef.current;
-            storeChatSession(sessionRef.current);
+            storeSession(sessionRef.current, tutor);
             break;
           }
           case "agent_step":
@@ -215,45 +104,53 @@ export function useChat(token: string) {
           case "learning_path":
             dispatch({ type: "learning_path", payload: msg.data as LearningPath });
             break;
-          case "assistant_message": {
+          case "assistant_message":
+            dispatch({ type: "assistant_message", payload: asString(asRecord(msg.data).content) });
+            break;
+          case "space_saved": {
             const data = asRecord(msg.data);
-            dispatch({ type: "assistant_message", payload: asString(data.content) });
+            dispatch({ type: "agent_step", payload: { step: "space_saved", detail:
+              Array.isArray(data.degraded) && data.degraded.length
+                ? "本轮产出尚未持久保存，请稍后重试。"
+                : "本轮产出已保存到学习目标。" } });
             break;
           }
-          case "error": {
-            const data = asRecord(msg.data);
-            errored = true;
-            dispatch({ type: "error", payload: asString(data.error) || "服务端出错" });
+          case "error":
+            dispatch({ type: "error", payload: asString(asRecord(msg.data).error) || "服务端出错" });
             break;
-          }
           case "done":
+            receivedDone = true;
             dispatch({ type: "done" });
             break;
         }
+        if (receivedDone) break;
       }
-      if (!errored) dispatch({ type: "done" }); // 流自然结束但未显式 done 时兜底
-    } catch (e: unknown) {
-      if (!isAbortError(e)) {
-        dispatch({ type: "error", payload: getErrorMessage(e) });
+      if (!receivedDone && !ctrl.signal.aborted) {
+        dispatch({ type: "error", payload: "连接中断，保存情况未确认，请刷新后查看。" });
       }
+    } catch (error: unknown) {
+      if (!isAbortError(error) && abortRef.current === ctrl) {
+        const detail = error instanceof Error ? error.message : "连接出错";
+        dispatch({ type: "error", payload: detail.includes("409")
+          ? "学习主线已变化，请刷新后再继续。" : detail });
+      }
+    } finally {
+      window.clearTimeout(timeout);
     }
-  }, [token]);
+  }, [token, tutor, tutorGoalId, tutorGoalTitle, restoring, restoreError]);
 
   const stop = useCallback(() => {
     abortRef.current?.abort();
-    dispatch({ type: "done" });
+    dispatch({ type: "error", payload: "本轮已停止，保存情况可刷新后查看。" });
   }, []);
-
-  // 新会话：中断当前流、清空历史 turns、丢弃 session_id（后端下次生成新 sid）
   const resetSession = useCallback(() => {
     abortRef.current?.abort();
     sessionRef.current = "";
-    clearStoredChatSession();
+    clearSession(tutor);
+    setRestoring(false);
+    setRestoreError("");
     dispatch({ type: "reset" });
-  }, []);
-
-  const streaming =
-    turns.length > 0 && turns[turns.length - 1].status === "streaming";
-
-  return { turns, send, stop, resetSession, streaming };
+  }, [tutor]);
+  const streaming = turns.length > 0 && turns[turns.length - 1].status === "streaming";
+  return { turns, send, stop, resetSession, streaming, restoring, restoreError };
 }

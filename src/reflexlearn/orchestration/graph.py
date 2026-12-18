@@ -77,7 +77,23 @@ def build_graph(llm: LLMGateway | None = None):
 
     async def planner_with_llm(state: AgentState) -> dict:
         state_with_llm = {**state, "_llm": llm}
-        return await planner_node(state_with_llm)
+        brief = state.get("resource_recommendations", "")
+        if state.get("goal_id") and not brief:
+            from reflexlearn.common.auth import CurrentUser
+            from reflexlearn.common.db import get_pg_pool
+            from reflexlearn.learning.recommendation.agent import recommendation_brief
+
+            try:
+                pool = await get_pg_pool()
+                user = CurrentUser(user_id=state["user_id"], tenant_id=state["acl"]["tenant_id"])
+                brief = await recommendation_brief(pool, user, state["goal_id"])
+            except Exception:
+                logger.warning("规划时公共资料推荐不可用", exc_info=True)
+                brief = "公共资料推荐暂不可用；不要编造推荐来源。"
+        state_with_llm["resource_recommendations"] = brief
+        result = await planner_node(state_with_llm)
+        result["resource_recommendations"] = brief
+        return result
 
     async def generator_with_skills(state: AgentState) -> dict:
         state_with_skills = {**state, "_skills": skills}
@@ -181,6 +197,7 @@ async def run_session(
     session_id: str = "",
     tenant_id: str = "default",
     resource_type_hints: list[str] | None = None,
+    *, confirmed_context: str = "", goal_id: int | None = None,
 ):
     settings = get_settings()
     multi_turn = getattr(settings, "enable_multi_turn", True)
@@ -203,10 +220,13 @@ async def run_session(
         summary_layers = hist["summary_layers"]
         prior_profile = await session_store.load_profile(user_id, tenant_id=tenant_id)
 
+    prior_profile["confirmed_context"] = confirmed_context
     llm = LLMGateway()
     graph = build_graph(llm)
     initial_state: AgentState = {
         "user_id": user_id,
+        "goal_id": goal_id,
+        "resource_recommendations": "",
         "session_id": session_id,
         "acl": {"user_id": user_id, "tenant_id": tenant_id, "visibility": ["public"]},
         "messages": prior_messages + [{"role": "user", "content": message}],

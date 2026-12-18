@@ -19,12 +19,14 @@ class ResourceTask(TypedDict):
 
 class AgentState(TypedDict):
     user_id: str
+    goal_id: int | None
     session_id: str
     acl: dict
     messages: Annotated[list, add_messages]
     summary_layers: list[str]
 
     learner_profile: dict
+    resource_recommendations: str
     learning_goal: str
     collab_mode: Optional[str]
     resource_type_hints: list[str]

@@ -5,6 +5,7 @@ import { ArrowDown } from "lucide-react";
 import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom";
 import type { CurrentUser } from "@/lib/types";
 import { useChat } from "@/lib/useChat";
+import type { TutorActionSkill } from "@/lib/chat/tutorApi";
 import { cn } from "@/lib/utils";
 import type { TutorRuntimeStatus, WorkspaceRuntimeState } from "@/components/chat/tutorRuntime";
 import { ChatInput } from "@/components/chat/ChatInput";
@@ -18,7 +19,7 @@ import { VideoJobCard } from "@/components/tools/VideoJobCard";
 
 interface WorkspaceActionContext {
   disabled: boolean;
-  onSelect: (message: string, displayMessage?: string) => void;
+  onSelect: (message: string, displayMessage?: string, skill?: TutorActionSkill) => void;
 }
 
 interface WorkspaceProps {
@@ -30,6 +31,10 @@ interface WorkspaceProps {
   showTools?: boolean;
   initialMessage?: string;
   initialDisplayMessage?: string;
+  initialSkill?: TutorActionSkill;
+  tutorGoalId?: string;
+  tutorGoalTitle?: string;
+  disabled?: boolean;
   actionBar?: (context: WorkspaceActionContext) => ReactNode;
   className?: string;
   onStateChange?: (state: WorkspaceRuntimeState) => void;
@@ -47,21 +52,26 @@ export function Workspace({
   showTools = true,
   initialMessage,
   initialDisplayMessage,
+  initialSkill,
+  tutorGoalId,
+  tutorGoalTitle,
+  disabled = false,
   className,
   onStateChange,
   conversationAddon,
   onReset,
 }: WorkspaceProps) {
-  const { turns, send, stop, resetSession, streaming } = useChat(token);
+  const { turns, send, stop, resetSession, streaming, restoring, restoreError } = useChat(token, tutorGoalId, tutorGoalTitle);
   const sentInitialRequest = useRef("");
 
   useEffect(() => {
-    if (!initialMessage) return;
+    if (!initialMessage || restoring || restoreError || disabled) return;
+    if (turns[turns.length - 1]?.userMessage === initialMessage) return;
     const requestKey = `${initialDisplayMessage ?? ""}\n${initialMessage}`;
     if (sentInitialRequest.current === requestKey) return;
     sentInitialRequest.current = requestKey;
-    void send(initialMessage, initialDisplayMessage);
-  }, [initialDisplayMessage, initialMessage, send]);
+    void send(initialMessage, initialDisplayMessage, initialSkill);
+  }, [initialDisplayMessage, initialMessage, initialSkill, restoring, restoreError, disabled, send, turns]);
 
   const runtimeState = useMemo<WorkspaceRuntimeState>(() => {
     const latest = turns[turns.length - 1];
@@ -84,7 +94,7 @@ export function Workspace({
   }, [onStateChange, runtimeState]);
 
   const actionContext: WorkspaceActionContext = {
-    disabled: streaming,
+    disabled: disabled || streaming || restoring || Boolean(restoreError),
     onSelect: send,
   };
   const renderedEmptyState =
@@ -94,27 +104,23 @@ export function Workspace({
     <section
       className={cn(
         embedded
-          ? "ws-dashboard-card flex min-h-[520px] flex-col gap-3 p-4"
+          ? "ws-dashboard-card flex min-h-0 min-w-0 flex-col gap-3 p-4"
           : "ws-dashboard-card mx-auto flex min-h-[calc(100dvh-4rem)] max-w-4xl flex-col gap-4 p-4 sm:p-6",
         className,
       )}
       id={embedded ? "tutor-conversation" : undefined}
       aria-label="AI 导师对话工作区"
     >
-      <header className="flex items-center justify-between gap-4 border-b border-[#898989]/15 pb-3">
-        {embedded ? (
-          <div>
-            <p className="ws-eyebrow">当前对话</p>
-            <h2 className="mt-1 text-lg font-medium text-[#303030]">AI 学习导师</h2>
-          </div>
-        ) : (
+      <header className={cn("flex flex-none items-center justify-between gap-3", !embedded && "border-b border-[#898989]/15 pb-3")}>
+        {!embedded && (
           <div>
             <p className="text-lg font-medium text-[#303030]">ReflexLearn</p>
             <p className="mt-1 text-sm text-[#747474]">{user.user_id} 的学习对话</p>
           </div>
         )}
-        <div className="flex items-center gap-2">
-          {turns.length > 0 ? (
+        {actionBar && <div className="min-w-0 flex-1">{actionBar(actionContext)}</div>}
+        <div className="flex shrink-0 items-center gap-2 empty:hidden">
+          {turns.length > 0 || restoreError ? (
             <button
               type="button"
               onClick={() => {
@@ -138,6 +144,8 @@ export function Workspace({
         </div>
       </header>
 
+      {restoring && <p role="status" className="text-xs text-[#747474]">正在恢复当前主线的带学会话…</p>}
+      {restoreError && <p role="alert" className="text-xs text-rose-700">{restoreError}</p>}
       {showTools ? (
         <details className="rounded-2xl border border-[#898989]/15 bg-white/42">
           <summary className="cursor-pointer select-none px-4 py-3 text-sm text-[#303030]">
@@ -150,16 +158,12 @@ export function Workspace({
         </details>
       ) : null}
 
-      {actionBar ? (
-        <div className="flex-none">{actionBar(actionContext)}</div>
-      ) : null}
-
       <StickToBottom
         className="ws-chat-scroll relative min-h-0 flex-1 overflow-y-auto pr-1"
         resize="smooth"
         initial="smooth"
       >
-        <StickToBottom.Content className="min-h-full space-y-5 pb-2">
+        <StickToBottom.Content className={cn("min-h-full space-y-5 pb-2", turns.length === 0 && "flex flex-col justify-center")}>
           {turns.length === 0 ? (
             renderedEmptyState ?? (
               <div className="flex min-h-56 items-center justify-center px-6 text-center text-sm leading-6 text-[#747474]">
@@ -216,8 +220,8 @@ export function Workspace({
         <ScrollToLatest />
       </StickToBottom>
 
-      <footer className="flex-none border-t border-[#898989]/15 pt-3">
-        <ChatInput disabled={streaming} onSend={send} onStop={stop} />
+      <footer className="flex-none">
+        <ChatInput disabled={actionContext.disabled} streaming={streaming} onSend={send} onStop={stop} />
       </footer>
     </section>
   );

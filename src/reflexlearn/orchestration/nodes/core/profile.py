@@ -21,6 +21,7 @@ async def profile_node(state: AgentState) -> dict:
     if profile is None:
         profile = _fallback_profile(goal, state.get("learner_profile", {}))
 
+    profile.confirmed_context = state.get("learner_profile", {}).get("confirmed_context", "")
     return {"learner_profile": profile.model_dump(), "iteration": state.get("iteration", 0) + 1}
 
 
@@ -39,7 +40,10 @@ async def _extract_with_llm(llm, state: AgentState) -> LearnerProfile | None:
             "content": (
                 "你是学习者画像抽取 Agent。"
                 "请根据对话历史抽取 LearnerProfile。"
-                "knowledge_base 的值必须是 0 到 1 的掌握度；"
+                "knowledge_base 只有在对话包含明确的练习、测评结果及其评分依据时才能填写，缺乏依据则为空；"
+                "weak_points 仅保留学习者明确表达的困难或有作答依据的问题，不把目标、先修内容直接当成薄弱点；"
+                "preferences 仅记录对话中有依据的偏好，不能凭空推断，缺失则留空；"
+                "当前目标与旧画像目标不同时，不沿用旧目标的困难和进度；"
                 "cognitive_style 只能是 visual、verbal、active、reflective。"
                 "只输出 JSON。"
             ),
@@ -72,29 +76,14 @@ async def _extract_with_llm(llm, state: AgentState) -> LearnerProfile | None:
 
 
 def _fallback_profile(goal: str, existing: dict | None = None) -> LearnerProfile:
-    fallback = LearnerProfile(
-        knowledge_base={"python": 0.7, "statistics": 0.4, "machine_learning": 0.3},
-        cognitive_style="active",
-        goal=goal,
-        weak_points=["数学推导", "概率论基础"],
-        preferences={"language": "zh", "prefer_code_examples": True},
-        progress=0.0,
-    )
     if not existing:
-        return fallback
+        return LearnerProfile(goal=goal)
     try:
-        old = LearnerProfile.model_validate(existing)
+        previous = LearnerProfile.model_validate(existing)
     except ValidationError:
-        return fallback
+        return LearnerProfile(goal=goal)
 
-    knowledge_base = {**fallback.knowledge_base, **old.knowledge_base}
-    weak_points = list(dict.fromkeys([*old.weak_points, *fallback.weak_points]))
-    preferences = {**fallback.preferences, **old.preferences}
-    return LearnerProfile(
-        knowledge_base=knowledge_base,
-        cognitive_style=old.cognitive_style or fallback.cognitive_style,
-        goal=goal or old.goal,
-        weak_points=weak_points,
-        preferences=preferences,
-        progress=max(old.progress, fallback.progress),
-    )
+    # 新目标不能继承上一目标的困难和进度；缺数据时也不补造能力与偏好。
+    if goal and goal.strip() != previous.goal.strip():
+        return LearnerProfile(goal=goal, confirmed_context=previous.confirmed_context)
+    return previous.model_copy(update={"goal": goal or previous.goal})

@@ -1,21 +1,29 @@
 from __future__ import annotations
 
 import hashlib
-from typing import Literal
-from urllib.parse import quote
+from typing import Annotated, Literal
+from reflexlearn.learning.bilibili_search import BiliVideo
+from reflexlearn.learning.mdn_search import MdnDoc
+from reflexlearn.learning.library.models import ResourceKind
+from reflexlearn.learning.library.sources import SOURCE_NAMES, SourceKey, source_for_link
+from reflexlearn.learning.recommendation.models import (
+    RankedResource, RecallTrace, RecommendationEvidence,
+)
+from reflexlearn.learning.recommendation.ranking import recommendation_reason
 
-from pydantic import BaseModel, Field, field_validator
-
-
-ProviderKey = Literal["bilibili", "official_doc", "oer"]
-ResourceKind = Literal["external_video", "official_doc", "oer"]
-DEFAULT_PROVIDERS: list[ProviderKey] = ["bilibili", "official_doc", "oer"]
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, computed_field, field_validator
 
 
 class DiscoverResourceRequest(BaseModel):
-    goal: str = Field(min_length=1, max_length=120)
-    weak_points: list[str] = Field(default_factory=list)
-    providers: list[ProviderKey] = Field(default_factory=list)
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    goal: str = Field(default="", max_length=120)
+    goal_id: int | None = Field(default=None, ge=1)
+    item_id: int | None = Field(default=None, ge=1)
+    use_current_goal: bool = False
+    weak_points: list[Annotated[str, StringConstraints(max_length=240)]] = Field(default_factory=list, max_length=8)
+    kinds: list[ResourceKind] = Field(default_factory=list, max_length=8)
+    sources: list[SourceKey] = Field(default_factory=list, max_length=len(SOURCE_NAMES))
     limit: int = Field(default=9, ge=1, le=24)
 
     @field_validator("weak_points")
@@ -26,12 +34,24 @@ class DiscoverResourceRequest(BaseModel):
 
 
 class ResourceDiscoveryQuery(BaseModel):
+    search_terms: list[str] = Field(default_factory=list)
     goal: str
     weak_points: list[str] = Field(default_factory=list)
-    providers: list[ProviderKey] = Field(default_factory=list)
+    kinds: list[ResourceKind] = Field(default_factory=list)
+    sources: list[SourceKey] = Field(default_factory=list)
 
 
 class ResourceCandidate(BaseModel):
+    catalog_id: str = ""
+    discovery_source: Literal["catalog", "live"] = "live"
+    author: str = ""
+    course_title: str = ""
+    chapter_title: str = ""
+    chapter_count: int = 0
+    course_id: str = ""
+    language: str = ""
+    published_at: str = ""
+    access_note: str = ""
     resource_id: str
     type: ResourceKind
     title: str
@@ -42,119 +62,57 @@ class ResourceCandidate(BaseModel):
     embed_url: str = ""
     usage_mode: str = "metadata_only"
     source_policy: str = "embed_or_redirect_only"
-    estimated_minutes: int
+    estimated_minutes: int | None
     reason: str
     matched_goal: str
     matched_weak_points: list[str] = Field(default_factory=list)
     rank_score: float
+    evidence: RecommendationEvidence = Field(default_factory=RecommendationEvidence)
+
+    @computed_field
+    @property
+    def source_key(self) -> SourceKey:
+        return source_for_link(self.href)
 
 
 class ResourceDiscoveryResult(BaseModel):
     items: list[ResourceCandidate]
     query: ResourceDiscoveryQuery
     degraded: list[str] = Field(default_factory=list)
+    traces: list[RecallTrace] = Field(default_factory=list)
+    goal_id: str = ""
+    profile_version: int = 0
+    context_note: str = ""
 
 
-def build_resource_discovery(req: DiscoverResourceRequest) -> ResourceDiscoveryResult:
-    providers = req.providers or DEFAULT_PROVIDERS
-    weak_points = req.weak_points[:4]
+def build_resource_discovery(
+    req: DiscoverResourceRequest, ranked: list[RankedResource],
+    *, retain_all: bool = False,
+) -> ResourceDiscoveryResult:
     candidates: list[ResourceCandidate] = []
-    for provider in providers:
-        candidates.extend(_provider_candidates(provider, req.goal, weak_points))
-
-    ranked = sorted(candidates, key=lambda item: item.rank_score, reverse=True)[: req.limit]
+    for hit in ranked:
+        item = hit.resource
+        if (req.kinds and item.type not in req.kinds) or (req.sources and item.source_key not in req.sources):
+            continue
+        candidates.append(ResourceCandidate(
+            catalog_id=item.catalog_id, discovery_source="catalog", resource_id=item.resource_id,
+            type=item.type, title=item.title, author=item.author, content_preview=item.summary,
+            provider=item.provider, source_label=item.source_label,
+            href=item.href or f"/resources/catalog/{item.resource_id}", embed_url=item.embed_url,
+            usage_mode=item.usage_mode, source_policy=item.source_policy,
+            language=item.language, published_at=item.published_at, access_note=item.access_note,
+            course_id=item.course_id, course_title=item.course_title,
+            chapter_title=item.chapter_title, chapter_count=item.chapter_count,
+            estimated_minutes=item.estimated_minutes, reason=recommendation_reason(hit.evidence),
+            matched_goal=req.goal, matched_weak_points=[
+                point for point in req.weak_points if point.casefold() in
+                (item.title + " " + item.summary + " " + " ".join(item.tags)).casefold()
+            ], rank_score=hit.score, evidence=hit.evidence,
+        ))
     return ResourceDiscoveryResult(
-        items=ranked,
-        query=ResourceDiscoveryQuery(
-            goal=req.goal,
-            weak_points=weak_points,
-            providers=providers,
+        items=candidates if retain_all else candidates[:req.limit], query=ResourceDiscoveryQuery(
+            goal=req.goal, weak_points=req.weak_points, kinds=req.kinds, sources=req.sources,
         ),
-    )
-
-
-def _provider_candidates(
-    provider: ProviderKey,
-    goal: str,
-    weak_points: list[str],
-) -> list[ResourceCandidate]:
-    topic = _topic(goal, weak_points)
-    if provider == "bilibili":
-        return [_bilibili_candidate(goal, weak_points, topic)]
-    if provider == "official_doc":
-        return [
-            _official_candidate(goal, weak_points, topic, "scikit-learn", 0.86),
-            _official_candidate(goal, weak_points, topic, "PyTorch", 0.78),
-        ]
-    return [_oer_candidate(goal, weak_points, topic)]
-
-
-def _bilibili_candidate(
-    goal: str,
-    weak_points: list[str],
-    topic: str,
-) -> ResourceCandidate:
-    query = quote(f"{goal} {topic} 可视化讲解")
-    return ResourceCandidate(
-        resource_id=f"candidate-bilibili-{_slug(goal, topic)}",
-        type="external_video",
-        title=f"{topic} 可视化讲解",
-        content_preview="来自 B 站搜索的候选视频方向，适合先建立直观理解。",
-        provider="Bilibili",
-        source_label="B 站视频",
-        href=f"https://search.bilibili.com/all?keyword={query}",
-        estimated_minutes=16,
-        reason=f"围绕「{topic}」寻找直观讲解，先补感性理解，再回到练习和文档。",
-        matched_goal=goal,
-        matched_weak_points=weak_points,
-        rank_score=0.92,
-    )
-
-
-def _official_candidate(
-    goal: str,
-    weak_points: list[str],
-    topic: str,
-    provider: str,
-    score: float,
-) -> ResourceCandidate:
-    if provider == "scikit-learn":
-        href = "https://scikit-learn.org/stable/modules/linear_model.html"
-        title = "Linear Models 用户指南"
-    else:
-        href = "https://pytorch.org/tutorials/"
-        title = f"{topic} 官方教程索引"
-    return ResourceCandidate(
-        resource_id=f"candidate-{provider.lower()}-{_slug(goal, topic)}",
-        type="official_doc",
-        title=title,
-        content_preview="官方资料适合校准概念边界、API 用法和代码实践。",
-        provider=provider,
-        source_label="官方文档",
-        href=href,
-        estimated_minutes=22,
-        reason=f"用官方文档确认「{topic}」的概念边界，避免把工具用法和模型原理混在一起。",
-        matched_goal=goal,
-        matched_weak_points=weak_points,
-        rank_score=score,
-    )
-
-
-def _oer_candidate(goal: str, weak_points: list[str], topic: str) -> ResourceCandidate:
-    query = quote(f"{goal} {topic}")
-    return ResourceCandidate(
-        resource_id=f"candidate-coursera-{_slug(goal, topic)}",
-        type="oer",
-        title=f"{topic} 公开课程检索",
-        content_preview="公开课程适合补齐系统章节和先修顺序。",
-        provider="Coursera",
-        source_label="公开课程",
-        href=f"https://www.coursera.org/search?query={query}",
-        estimated_minutes=35,
-        reason=f"当「{topic}」牵涉多个先修点时，用公开课程补齐章节顺序更稳。",
-        matched_goal=goal,
-        matched_weak_points=weak_points,
-        rank_score=0.74,
     )
 
 
@@ -163,7 +121,7 @@ def _topic(goal: str, weak_points: list[str]) -> str:
 
 
 def discovery_topic(req: DiscoverResourceRequest) -> str:
-    """对外暴露选题口径：优先第一个薄弱点，否则目标本身（与静态候选一致）。"""
+    """在线发现优先围绕当前节点的薄弱点选题。"""
     return _topic(req.goal, req.weak_points[:4])
 
 
@@ -177,70 +135,77 @@ def discovery_query(req: DiscoverResourceRequest) -> str:
 
 def merge_live_videos(
     result: ResourceDiscoveryResult,
-    videos: list,
+    videos: list[BiliVideo],
     req: DiscoverResourceRequest,
+    *, retain_all: bool = False, search_terms: list[str] | None = None,
 ) -> ResourceDiscoveryResult:
-    """用真实 B 站搜索条目替换静态 bilibili 候选；其他 provider 候选保留。
-
-    videos: list[BiliVideo]（鸭子类型：title/bvid/author/duration_minutes）。
-    纯函数，无 IO——真实搜索失败时调用方直接跳过本函数走静态候选。
-    """
+    """合并具体视频与精选目录，视频搜索不产生平台入口或虚构教程。"""
     if not videos:
         return result
     topic = discovery_topic(req)
     weak_points = req.weak_points[:4]
-    kept = [item for item in result.items if not item.resource_id.startswith("candidate-bilibili-")]
+    existing = {item.href for item in result.items}
+    kept = result.items
     live: list[ResourceCandidate] = []
     for index, video in enumerate(videos):
+        href = f"https://www.bilibili.com/video/{video.bvid}"
+        if video.chapter_title or video.page > 1:
+            href += f"?p={video.page}"
+        if href in existing:
+            continue
+        existing.add(href)
+        embed_url = f"https://player.bilibili.com/player.html?bvid={video.bvid}&page={video.page}"
+        if video.cid:
+            embed_url += f"&cid={video.cid}"
         author = f"UP 主 {video.author} · " if video.author else ""
         live.append(
             ResourceCandidate(
-                resource_id=f"candidate-bilibili-{video.bvid}",
+                resource_id=f"candidate-bilibili-{video.bvid}-p{video.page}",
+                course_id=video.course_id, published_at=video.published_at,
+                course_title=video.course_title, chapter_title=video.chapter_title, chapter_count=video.chapter_count,
                 type="external_video",
                 title=video.title,
+                author=video.author,
                 content_preview=(video.description or f"{author}来自 B 站的真实搜索结果。")[:160],
                 provider="Bilibili",
                 source_label="B 站视频",
-                href=f"https://www.bilibili.com/video/{video.bvid}",
-                embed_url=f"https://player.bilibili.com/player.html?bvid={video.bvid}",
+                href=href, embed_url=embed_url,
                 estimated_minutes=video.duration_minutes,
-                reason=f"{author}围绕「{topic}」的真实检索结果，先建立直观理解再回到练习。",
+                reason=(f"课程目录中与本节相关的章节：{video.chapter_title}。可先观看，再结合阅读与练习核对理解。"
+                        if video.chapter_title else f"{author}围绕「{topic}」的视频候选，建议结合阅读与练习学习。"),
                 matched_goal=req.goal,
                 matched_weak_points=weak_points,
-                rank_score=round(0.95 - index * 0.03, 4),
+                rank_score=1 / (61 + index),
+                evidence=RecommendationEvidence(routes=["live"], matched_terms=[
+                    f"视频来源检索：{query}" for query in (search_terms or [discovery_query(req)])
+                ] + ([f"课程章节：{video.chapter_title}"] if video.chapter_title else [])),
             )
         )
     ranked = sorted([*live, *kept], key=lambda item: item.rank_score, reverse=True)
     return ResourceDiscoveryResult(
-        items=ranked[: req.limit],
-        query=result.query,
-        degraded=[*result.degraded, "bilibili:live"],
+        **result.model_dump(exclude={"items"}), items=ranked if retain_all else ranked[:req.limit],
     )
 
 
 def merge_live_docs(
     result: ResourceDiscoveryResult,
-    docs: list,
+    docs: list[MdnDoc],
     req: DiscoverResourceRequest,
+    *, retain_all: bool = False,
 ) -> ResourceDiscoveryResult:
-    """用真实 MDN 文档替换静态 official_doc 候选（scikit-learn/PyTorch）；其他保留。
-
-    docs: list[MdnDoc]（鸭子类型：title/url/summary）。纯函数，无 IO。
-    """
+    """合并具体MDN文档与精选目录，按来源链接去重。"""
     if not docs:
         return result
     topic = discovery_topic(req)
     weak_points = req.weak_points[:4]
-    kept = [
-        item
-        for item in result.items
-        if not item.resource_id.startswith("candidate-scikit-learn-")
-        and not item.resource_id.startswith("candidate-pytorch-")
-    ]
+    existing = {item.href for item in result.items}
+    kept = result.items
     live: list[ResourceCandidate] = []
     for index, doc in enumerate(docs):
-        # candidate_id 用 url 的稳定短 hash：不同 MDN 页可能同尾段，
-        # 用尾段做 id 会让保存幂等误判重复（审查反馈 #1）。
+        if doc.url in existing:
+            continue
+        existing.add(doc.url)
+        # 完整来源链接参与标识，避免不同文档的相同尾段导致保存冲突。
         doc_hash = hashlib.sha1(doc.url.encode("utf-8")).hexdigest()[:12]
         live.append(
             ResourceCandidate(
@@ -251,23 +216,15 @@ def merge_live_docs(
                 provider="MDN",
                 source_label="官方文档",
                 href=doc.url,
-                estimated_minutes=18,
+                estimated_minutes=None,
                 reason=f"MDN 关于「{topic}」的权威文档，用来校准概念边界和标准用法。",
                 matched_goal=req.goal,
                 matched_weak_points=weak_points,
-                rank_score=round(0.88 - index * 0.03, 4),
+                rank_score=1 / (61 + index),
+                evidence=RecommendationEvidence(routes=["live"], matched_terms=[f"文档来源检索：{discovery_query(req)}"]),
             )
         )
     ranked = sorted([*live, *kept], key=lambda item: item.rank_score, reverse=True)
     return ResourceDiscoveryResult(
-        items=ranked[: req.limit],
-        query=result.query,
-        degraded=[*result.degraded, "mdn:live"],
+        **result.model_dump(exclude={"items"}), items=ranked if retain_all else ranked[:req.limit],
     )
-
-
-def _slug(*parts: str) -> str:
-    raw = "-".join(parts).lower()
-    chars = [char if char.isalnum() else "-" for char in raw]
-    slug = "".join(chars).strip("-")
-    return "-".join(part for part in slug.split("-") if part)[:80] or "resource"

@@ -12,8 +12,8 @@ use_python_defaults
 {
   log_header "test_unit"
   if [[ "$#" -gt 0 ]]; then
-    "$(python_cmd)" -m pytest "$@" -q
+    "$(uv_cmd)" run --no-sync python -m pytest "$@" -q
   else
-    "$(python_cmd)" -m pytest tests/unit -q
+    "$(uv_cmd)" run --no-sync python -m pytest tests/unit -q
   fi
 } 2>&1 | tee -a "$LOG_DIR/test_unit.log"

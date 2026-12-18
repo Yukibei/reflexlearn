@@ -10,6 +10,6 @@ cd_root
 
 {
   log_header "start_graph"
-  "$(docker_cmd)" compose --profile core --profile graph up -d
-  "$(docker_cmd)" compose --profile core --profile graph ps
+  dev_compose --profile core --profile graph up -d
+  dev_compose --profile core --profile graph ps
 } 2>&1 | tee -a "$LOG_DIR/start_graph.log"

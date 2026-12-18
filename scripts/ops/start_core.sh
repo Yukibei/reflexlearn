@@ -10,6 +10,6 @@ cd_root
 
 {
   log_header "start_core"
-  "$(docker_cmd)" compose --profile core up -d
-  "$(docker_cmd)" compose --profile core ps
+  dev_compose --profile core up -d --wait --wait-timeout 120
+  dev_compose --profile core ps
 } 2>&1 | tee -a "$LOG_DIR/start_core.log"

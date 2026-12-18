@@ -19,6 +19,7 @@ def get_async_client(settings):
         import httpx
 
         _async_client = httpx.AsyncClient(
+            proxy=settings.llm_proxy_url or None,
             timeout=httpx.Timeout(
                 settings.llm_request_timeout_s,
                 connect=settings.llm_connect_timeout_s,

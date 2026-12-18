@@ -14,5 +14,5 @@ API_PORT="${1:-${API_PORT:-$(env_port API_PORT 28000)}}"
 
 {
   log_header "start_api :$API_PORT"
-  "$(python_cmd)" -m uvicorn reflexlearn.main:app --host 127.0.0.1 --port "$API_PORT"
+  "$(uv_cmd)" run --no-sync python -m uvicorn reflexlearn.main:app --host 127.0.0.1 --port "$API_PORT"
 } 2>&1 | tee -a "$LOG_DIR/start_api.log"

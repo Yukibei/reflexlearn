@@ -2,20 +2,26 @@
 
 import "./workspace.css";
 
-import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { AuthGate } from "../_components/AuthGate";
-import { AuthSessionProvider } from "@/lib/authContext";
+import { AuthSessionProvider, useAuthSession } from "@/lib/authContext";
 import { LearningCompanion } from "@/components/companion";
 import { RouteProgress, SideNav } from "@/components/workspace";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  return <AuthGate>{(session) => <AuthSessionProvider session={session}><LearningWorkspace>{children}</LearningWorkspace></AuthSessionProvider>}</AuthGate>;
+}
 
-  return (
-    <AuthGate>
-      {(session) => (
-        <AuthSessionProvider session={session}>
-          <div className="ws-root min-h-screen">
+function LearningWorkspace({ children }: { children: React.ReactNode }) {
+  const session = useAuthSession();
+  const pathname = usePathname();
+  const isChat = pathname === "/chat";
+  const router = useRouter();
+  const isAdmin = session.auth.user.role === "admin";
+  useEffect(() => { if (isAdmin) router.replace("/admin"); }, [isAdmin, router]);
+  if (isAdmin) return <main className="grid min-h-screen place-items-center bg-[#e3e5e6] text-sm text-[#898989]">正在进入管理工作台…</main>;
+  return <div className="ws-root min-h-screen">
             <RouteProgress />
             <svg
               aria-hidden="true"
@@ -45,20 +51,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               />
             </svg>
 
-            <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6">
+            <div className={`relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 ${isChat ? "lg:flex lg:h-dvh lg:min-h-[480px] lg:flex-col" : ""}`}>
               <SideNav
                 pathname={pathname}
                 user={session.auth.user}
                 onLogout={session.onLogout}
               />
-              <main id="workspace-main" className="min-w-0 pb-8">
+              <main id="workspace-main" className={isChat ? "min-w-0 pb-6 lg:min-h-0 lg:flex-1" : "min-w-0 pb-8"}>
                 {children}
               </main>
             </div>
             <LearningCompanion />
-          </div>
-        </AuthSessionProvider>
-      )}
-    </AuthGate>
-  );
+          </div>;
 }

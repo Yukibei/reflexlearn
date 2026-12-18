@@ -1,4 +1,6 @@
 import pytest
+from unittest.mock import AsyncMock
+from reflexlearn.learning.space_models import SpaceList, SpaceSummary, SpaceDetail, SpacePathStep, SpacePathResource
 
 from reflexlearn.learning.path_ops import (
     PathOwnershipError,
@@ -47,9 +49,14 @@ class _FakeConn:
         return None
 
     async def fetch(self, query, *args):
+        if "SELECT resource_id::text FROM (" in query:
+            return self.resource_rows
         if "FROM resources" in query:
             return self.resource_rows
         return self.items
+
+    def transaction(self):
+        return _AcquireCtx(self)
 
     async def execute(self, query, *args):
         self.executes.append((query.strip().split()[0].lower(), args))
@@ -75,20 +82,30 @@ class _FakePool:
         return _AcquireCtx(self.conn)
 
 
-async def test_load_active_path_items_maps_rows():
+def _mock_selected_goal(monkeypatch) -> None:
+    summary = SpaceList(items=[SpaceSummary(space_id='5', title='当前目标', status='active', is_current=True)])
+    detail = SpaceDetail(space_id='5', user_id='u', tenant_id='t', title='当前目标', steps=[
+        SpacePathStep(item_id=1, sequence=1, mastery_status='done'),
+        SpacePathStep(item_id=2, sequence=2, resources=[SpacePathResource(resource_id=str(value), title='节点资料') for value in (11, 12, 13)]),
+    ])
+    monkeypatch.setattr('reflexlearn.learning.path_ops.list_goal_summaries', AsyncMock(return_value=summary))
+    monkeypatch.setattr('reflexlearn.learning.path_ops.read_goal_detail', AsyncMock(return_value=detail))
+
+
+async def test_load_active_path_items_maps_rows(monkeypatch):
+    _mock_selected_goal(monkeypatch)
     items = await load_active_path_items(user_id="u", tenant_id="t", pg_pool=_FakePool())
 
     assert [i.item_id for i in items] == [1, 2]
     assert items[0].mastery_status == "done"
 
 
-async def test_load_active_path_items_attaches_resources_by_concept():
+async def test_load_active_path_items_keeps_resources_of_selected_goal(monkeypatch):
+    _mock_selected_goal(monkeypatch)
     items = await load_active_path_items(user_id="u", tenant_id="t", pg_pool=_FakePool())
 
-    # 「建立直觉」无匹配资源；「数学推导」匹配 3 个但每节点最多 2 个
     assert items[0].resources == []
-    assert [r.resource_id for r in items[1].resources] == ["11", "12"]
-    assert items[1].resources[0].title == "推导讲解"
+    assert [r.resource_id for r in items[1].resources] == ["11", "12", "13"]
 
 
 async def test_load_active_path_items_empty_without_pg():
@@ -99,7 +116,8 @@ async def test_update_item_status_recalcs_goal_progress():
     pool = _FakePool()
 
     result = await update_item_status(
-        2, "done", user_id="student-a", tenant_id="demo", pg_pool=pool
+        2, "done", user_id="student-a", tenant_id="demo", pg_pool=pool,
+        note="已完成文档与练习", resource_ids=["11"],
     )
 
     assert result.ok is True

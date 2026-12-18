@@ -1,0 +1,21 @@
+.directory { padding:16px; background:rgb(255 255 255 / .65); color:#303030; }
+.directory header,.directory header>div { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.directory header { justify-content:space-between; gap:12px; font-size:14px; }
+.directory header b { padding:3px 8px; border-radius:999px; background:#e3e5e6; font-size:12px; font-weight:500; }
+.directory input { width:min(100%,230px); min-width:0; border-radius:999px; padding:9px 13px; background:white; color:#303030; font-size:13px; }
+.courseTitle { margin-top:12px; color:#606060; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.current { margin-top:7px; color:#747474; font-size:12px; line-height:1.6; }
+.chapters { display:grid; gap:6px; max-height:240px; margin-top:12px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; font-variant-numeric:tabular-nums; }
+.chapters button { display:flex; align-items:center; gap:10px; width:100%; padding:11px 12px; border-radius:14px; background:rgb(255 255 255 / .65); text-align:left; font-size:13px; line-height:1.6; cursor:pointer; transition:background 200ms,color 200ms; }
+.chapters button:hover { background:white; }
+.chapters button[aria-current] { background:#303030; color:white; }
+.number { display:grid; place-items:center; flex-shrink:0; width:26px; color:#898989; font-size:12px; }
+.chapters button[aria-current] .number { color:#ffd85f; }
+.chapters button>span:nth-child(2) { min-width:0; flex:1; overflow-wrap:anywhere; }
+.chapters small { flex-shrink:0; font-size:11px; opacity:.7; }
+.notice { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:12px 16px; color:#747474; font-size:12px; line-height:1.7; }
+.directory>.notice { padding:12px 0 0; }
+.notice a { display:inline-flex; align-items:center; gap:5px; color:#303030; }
+.notice button { color:#303030; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+:is(.directory,.notice) :is(button,input,a):focus-visible { outline:2px solid #898989; outline-offset:2px; }
+@media(prefers-reduced-motion:reduce) { .chapters button{transition:none} }

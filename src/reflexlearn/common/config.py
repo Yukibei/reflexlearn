@@ -17,10 +17,12 @@ class Settings(BaseSettings):
     openai_compat_api_key: str = ""      # OpenAI-compatible 中转站 key（如 timicc）
     openai_compat_base_url: str = ""     # 中转站 base URL；按服务要求填 https://... 或 https://.../v1
     openai_compat_model: str = ""        # 中转站模型名，如 gpt-5.5；网关会规范化为 openai/{model}
+    openai_compat_reasoning_effort: str = ""
     openai_compat_cheap_model: str = ""  # 中转站「便宜档」模型名（PERF-B）：评判类任务(质检/judge/反思)走它降时延；空=全用主模型(零回归)
     openai_compat_wire_api: str = "chat_completions"  # chat_completions 或 responses（timicc 走 /responses）
     llm_request_timeout_s: float = 30.0  # 单次 LLM 外呼总超时（read/write）；中转站无响应时快速降级
     llm_connect_timeout_s: float = 5.0   # 连接超时单独设短：中转站 SYN 黑洞时 5s 快速降级，不等满总超时（PERF-C）
+    llm_proxy_url: str = ""
 
     kafka_bootstrap_servers: str = "127.0.0.1:29092"
 
@@ -50,6 +52,7 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-large-zh-v1.5"
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
     knowledge_collection: str = "knowledge_chunks"
+    resource_collection: str = "learning_resources"
     retrieve_top_k: int = 5
     qdrant_timeout_s: float = 3.0       # Qdrant 单次请求超时；评测环境不可用时快速降级
     rag_route_timeout_s: float = 3.0    # RAG 单路召回超时；避免真实评测被外部依赖拖死
@@ -107,7 +110,9 @@ class Settings(BaseSettings):
     auth_demo_username: str = "admin"
     auth_demo_password: str = "reflexlearn-admin"
     auth_demo_tenant_id: str = "default"
-    auth_demo_role: str = "admin"
+    auth_demo_role: str = "student"
+    admin_username: str = "manager"
+    admin_password: str = ""
     # —— W3-A: HttpOnly Cookie 会话 ——
     session_cookie_name: str = "reflexlearn_session"
     session_cookie_samesite: str = "lax"  # lax/strict/none；生产 Secure 由 app_env 推导

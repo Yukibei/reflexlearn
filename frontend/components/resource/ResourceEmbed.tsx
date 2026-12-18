@@ -2,21 +2,24 @@
 
 import { useState } from "react";
 import { PlaySquare } from "lucide-react";
+import { videoReference, videoPlayerUrl, type VideoChapter, type VideoCourse, type VideoReference } from "@/lib/resources/videoApi";
+import { VideoChapters } from "./video/VideoChapters";
 
 interface ResourceEmbedProps {
   type: string;
   embedUrl: string;
   title: string;
+  defaultPlaying?: boolean;
+  onChapterSelect?: (chapter: VideoChapter, course: VideoCourse) => void;
 }
 
-/* 外部视频站内播放：仅 external_video + embed_url 渲染。
-   默认不挂 iframe（不自动外呼 B 站、不泄漏 referrer），用户点击才加载——
-   贴合 metadata_only / embed_or_redirect_only 红线：默认只持有元数据。 */
-export function ResourceEmbed({ type, embedUrl, title }: ResourceEmbedProps) {
-  const [playing, setPlaying] = useState(false);
-  if (type !== "external_video" || !embedUrl) return null;
-
-  const src = `${embedUrl}${embedUrl.includes("?") ? "&" : "?"}autoplay=0&danmaku=0`;
+export function ResourceEmbed({ type, embedUrl, title, defaultPlaying = false, onChapterSelect }: ResourceEmbedProps) {
+  const [playing, setPlaying] = useState(defaultPlaying);
+  const [selection, setSelection] = useState<VideoReference | null>(null);
+  const initial = videoReference(embedUrl);
+  if (type !== "external_video" || !initial) return null;
+  const current = selection ?? initial;
+  const src = videoPlayerUrl(current);
 
   return (
     <div className="ws-card overflow-hidden">
@@ -43,6 +46,7 @@ export function ResourceEmbed({ type, embedUrl, title }: ResourceEmbedProps) {
           </button>
         )}
       </div>
+      {playing ? <VideoChapters bvid={initial.bvid} current={current} onSelect={(chapter, course) => { setSelection(chapter); onChapterSelect?.(chapter, course); }} /> : null}
       <p className="px-4 py-2.5 text-xs leading-5 text-slate-500">
         外部视频仅以官方播放器嵌入，不下载或转存内容；点击才加载播放器。
       </p>

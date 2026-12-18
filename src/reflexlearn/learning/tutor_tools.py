@@ -72,14 +72,14 @@ async def _learning_goals(user_id: str, tenant_id: str, pg_pool) -> str:
     result = await get_space_store().list_spaces(
         user_id=user_id, tenant_id=tenant_id, pg_pool=pg_pool
     )
-    items = result.get("items", []) if isinstance(result, dict) else []
-    if not items:
+    if result.degraded:
+        return "学习目标暂时无法从数据库读取，请稍后重试。"
+    if not result.items:
         return _EMPTY
-    lines = [
-        f"- {item.get('title', '未命名')}（状态：{item.get('status', 'active')}）"
-        for item in items[:12]
-    ]
-    return "\n".join(lines)
+    return "\n".join(
+        f"- {item.title}（状态：{item.status}，完成 {item.done_count}/{item.node_count} 节点）"
+        for item in result.items[:12]
+    )
 
 
 async def _active_path(user_id: str, tenant_id: str, pg_pool) -> str:
@@ -114,6 +114,8 @@ async def _learner_profile(user_id: str, tenant_id: str) -> str:
 
 
 async def _recent_mistakes(user_id: str, tenant_id: str, pg_pool) -> str:
+    if pg_pool is None:
+        return "错题数据库暂时不可用，无法读取真实错题记录。"
     result = await MistakeStore().list_for_user(
         user_id=user_id, tenant_id=tenant_id, pg_pool=pg_pool, limit=10
     )

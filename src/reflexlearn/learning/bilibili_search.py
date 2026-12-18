@@ -1,12 +1,12 @@
-"""B 站视频真实搜索（wbi 签名公开接口）。
+"""B 站视频搜索与课程目录元信息。
 
-红线：只取元数据（标题/bvid/作者/时长/简介），metadata_only +
-embed_or_redirect_only，绝不下载转存内容。降级铁律：风控/网络/解析
-任何失败返回 None，上层回落静态候选模板——搜索永远不能搞挂 discover。
+只读取标题、作者、时长与真实章节，不下载或转存视频。
+来源不可用时明确返回 None，由推荐层保留可用资料并说明原因。
 """
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 import hashlib
 import logging
 import re
@@ -15,6 +15,9 @@ import urllib.parse
 
 import httpx
 from pydantic import BaseModel
+
+from reflexlearn.learning.videos.models import VideoCourse, parse_video_course
+from reflexlearn.learning.videos.search_models import VideoSearchResponse
 
 logger = logging.getLogger(__name__)
 
@@ -40,8 +43,15 @@ class BiliVideo(BaseModel):
     title: str
     bvid: str
     author: str = ""
-    duration_minutes: int = 10
+    duration_minutes: int | None = None
     description: str = ""
+    page: int = 1
+    cid: int | None = None
+    course_title: str = ""
+    chapter_title: str = ""
+    chapter_count: int = 0
+    course_id: str = ""
+    published_at: str = ""
 
 
 def mixin_key(img_key: str, sub_key: str) -> str:
@@ -60,36 +70,36 @@ def sign_params(params: dict, key: str, *, now: float | None = None) -> dict:
     return signed
 
 
-def parse_duration_minutes(raw: str) -> int:
-    parts = [p for p in str(raw).split(":") if p.strip().isdigit()]
-    if not parts:
-        return 10
+def parse_duration_minutes(raw: str) -> int | None:
+    parts = str(raw).strip().split(":")
+    if not parts or any(not part.isdigit() for part in parts):
+        return None
     seconds = 0
     for part in parts:
         seconds = seconds * 60 + int(part)
-    # 向上取整：预计时长宁多勿少
-    return max(1, -(-seconds // 60))
+    if seconds == 0:
+        return None
+    return -(-seconds // 60)
 
 
-def parse_search_payload(payload: dict, limit: int) -> list[BiliVideo]:
-    if payload.get("code") != 0:
-        raise ValueError(f"bili code {payload.get('code')}")
-    results = (payload.get("data") or {}).get("result") or []
+def parse_search_payload(payload: object, limit: int) -> list[BiliVideo]:
+    response = VideoSearchResponse.model_validate(payload)
+    if response.code != 0:
+        raise ValueError(f"bili code {response.code}")
     videos: list[BiliVideo] = []
-    for item in results:
-        bvid = str(item.get("bvid") or "").strip()
-        title = _EM_TAG.sub("", str(item.get("title") or "")).strip()
-        if not bvid or not title:
+    for item in response.data.result if response.data else []:
+        title = _EM_TAG.sub("", item.title).strip()
+        bvid = item.bvid.strip()
+        if not re.fullmatch(r"BV[0-9A-Za-z]{10}", bvid) or not title:
             continue
-        videos.append(
-            BiliVideo(
-                title=title,
-                bvid=bvid,
-                author=str(item.get("author") or ""),
-                duration_minutes=parse_duration_minutes(item.get("duration") or ""),
-                description=str(item.get("description") or "")[:160],
-            )
-        )
+        published_at = ""
+        if item.pubdate and 0 < item.pubdate <= time.time():
+            published_at = datetime.fromtimestamp(item.pubdate, UTC).date().isoformat()
+        videos.append(BiliVideo(
+            title=title, bvid=bvid, author=item.author,
+            duration_minutes=parse_duration_minutes(item.duration),
+            description=_EM_TAG.sub("", item.description)[:160], published_at=published_at,
+        ))
         if len(videos) >= limit:
             break
     return videos
@@ -104,6 +114,7 @@ class BiliSearchClient:
         self._wbi_key: str = ""
         self._wbi_fetched_at: float = 0.0
         self._cache: dict[str, tuple[float, list[BiliVideo]]] = {}
+        self._course_cache: dict[str, tuple[float, VideoCourse]] = {}
         self._call_times: list[float] = []
 
     async def search_videos(self, keyword: str, *, limit: int = 3) -> list[BiliVideo] | None:
@@ -114,7 +125,7 @@ class BiliSearchClient:
         if cached and time.time() - cached[0] < CACHE_TTL_S:
             return cached[1][:limit]
         if not self._rate_allow():
-            logger.info("bili search rate limited, fallback static")
+            logger.info("bili search rate limited")
             return None
         try:
             client = await self._ensure_client()
@@ -126,11 +137,31 @@ class BiliSearchClient:
             resp = await client.get(
                 "https://api.bilibili.com/x/web-interface/search/type", params=params
             )
-            videos = parse_search_payload(resp.json(), limit=max(limit, 5))
+            resp.raise_for_status()
+            videos = parse_search_payload(resp.json(), limit=20)
             self._cache[keyword] = (time.time(), videos)
             return videos[:limit]
         except Exception as exc:
             logger.info("bili search degraded: %s", exc)
+            return None
+
+    async def video_course(self, bvid: str) -> VideoCourse | None:
+        if not re.fullmatch(r"BV[0-9A-Za-z]{10}", bvid):
+            return None
+        cached = self._course_cache.get(bvid)
+        if cached and time.time() - cached[0] < CACHE_TTL_S:
+            return cached[1]
+        if not self._rate_allow():
+            return None
+        try:
+            client = await self._ensure_client()
+            response = await client.get("https://api.bilibili.com/x/web-interface/view", params={"bvid": bvid})
+            response.raise_for_status()
+            course = parse_video_course(response.json())
+            self._course_cache[bvid] = (time.time(), course)
+            return course
+        except Exception as cause:
+            logger.info("视频章节元信息不可用: %s", cause)
             return None
 
     def _rate_allow(self) -> bool:

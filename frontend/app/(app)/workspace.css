@@ -103,6 +103,21 @@
   background: rgb(48 48 48 / 0.18);
 }
 
+.ws-dashboard-scroll {
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+  scrollbar-color: var(--ws-scroll-thumb, rgb(137 137 137 / 0.25)) transparent;
+  scrollbar-gutter: stable;
+}
+
+.ws-dashboard-scroll::-webkit-scrollbar-thumb {
+  background: var(--ws-scroll-thumb, rgb(137 137 137 / 0.25));
+}
+
+.ws-dashboard-scroll-dark {
+  --ws-scroll-thumb: rgb(255 255 255 / 0.22);
+}
+
 .ws-chat-scroll {
   overscroll-behavior-y: contain;
   scrollbar-color: rgb(48 48 48 / 0.18) transparent;

@@ -14,31 +14,19 @@ export interface PathOpResult {
   degraded: string[];
 }
 
-export function updatePlanItemStatus(
+export async function updatePlanItemStatus(
   token: string,
   itemId: number,
   status: PlanItemStatus,
+  note = "",
+  resourceIds: string[] = [],
 ): Promise<PathOpResult> {
-  return apiJson<PathOpResult>(`${API_BASE}/plan/items/${itemId}/status`, token, {
+  const result = await apiJson<PathOpResult>(`${API_BASE}/plan/items/${itemId}/status`, token, {
     method: "PATCH",
-    body: JSON.stringify({ status }),
+    body: JSON.stringify({ status, note, resource_ids: resourceIds }),
   });
-}
-
-export function insertRemedialItem(
-  token: string,
-  afterItemId: number,
-  concept: string,
-  objective = "",
-): Promise<PathOpResult> {
-  return apiJson<PathOpResult>(`${API_BASE}/plan/items/insert`, token, {
-    method: "POST",
-    body: JSON.stringify({
-      after_item_id: afterItemId,
-      concept,
-      objective,
-    }),
-  });
+  if (!result.ok || result.degraded.length) throw new Error("节点未保存，请稍后重试。");
+  return result;
 }
 
 /** 把资源显式绑定到路径节点；resourceId 传空串则解绑。 */

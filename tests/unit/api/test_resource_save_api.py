@@ -12,7 +12,7 @@ PAYLOAD = {
     "title": "损失函数 可视化讲解",
     "provider": "Bilibili",
     "source_label": "B 站视频",
-    "href": "https://search.bilibili.com/all?keyword=loss",
+    "href": "https://www.bilibili.com/video/BV1testLoss",
     "usage_mode": "metadata_only",
     "source_policy": "embed_or_redirect_only",
     "estimated_minutes": 16,

@@ -43,10 +43,10 @@ class AccountStore:
                         "password_alg, disabled FROM users WHERE id=$1",
                         username,
                     )
-                if row:
-                    return _row_to_account(row)
-            except Exception as exc:  # noqa: BLE001 - 降级铁律
-                logger.info("account lookup degraded: %s", exc)
+                return _row_to_account(row) if row else None
+            except Exception as exc:
+                logger.exception("账户读取失败")
+                raise AuthError("账户服务暂时不可用") from exc
         memory_account = _MEMORY_ACCOUNTS.get(username)
         if memory_account is not None:
             return memory_account

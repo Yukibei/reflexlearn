@@ -1,208 +1,50 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import styles from "./GrowthDashboard.module.css";
 
-import type { ProfileTrend } from "@/lib/types";
+interface TrendPoint { id: string; recorded_at: string; value: number; label: string }
+const H = 240, LEFT = 34, RIGHT = 18, TOP = 18, BOTTOM = 30;
+const date = (value: string) => new Date(value).toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" });
 
-/* mount 下一帧置 true，触发 CSS transition 从初始态生长（同 ProfileGauges.useArmed） */
-function useArmed(): boolean {
-  const [armed, setArmed] = useState(false);
+export function GrowthTrendChart({ points, unit, ceiling, emptyText }: {
+  points: TrendPoint[]; unit: string; ceiling?: number; emptyText: string;
+}) {
+  const [active, setActive] = useState<number | null>(null);
+  const [narrow, setNarrow] = useState(false);
   useEffect(() => {
-    const raf = requestAnimationFrame(() => setArmed(true));
-    return () => cancelAnimationFrame(raf);
+    const query = window.matchMedia("(max-width:700px)");
+    const update = () => setNarrow(query.matches);
+    update(); query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
-  return armed;
-}
-
-const W = 560;
-const H = 120;
-const PAD_X = 10;
-const PAD_Y = 16;
-
-/* 进度火花线：画像快照双序列——progress 实线（navy）+ 完成资源数点线（accent，
-   按区间最大值归一）。印刷细线 + 空心数据点，stroke-dashoffset 手绘入场。 */
-export function TrendSparkline({ trend }: { trend: ProfileTrend }) {
-  const armed = useArmed();
-  const pathRef = useRef<SVGPolylineElement>(null);
-  const [length, setLength] = useState(0);
-
-  const xAt = (index: number) =>
-    trend.items.length === 1
-      ? W / 2
-      : PAD_X + (index / (trend.items.length - 1)) * (W - PAD_X * 2);
-  const yAt = (ratio: number) =>
-    H - PAD_Y - Math.min(1, Math.max(0, ratio)) * (H - PAD_Y * 2);
-
-  const points = trend.items.map((item, index) => ({
-    x: xAt(index),
-    y: yAt(item.progress),
-    progress: item.progress,
-    version: item.version,
-  }));
-
-  const maxCompleted = Math.max(...trend.items.map((i) => i.completed_resources ?? 0), 0);
-  const completedPoints =
-    maxCompleted > 0
-      ? trend.items.map((item, index) => ({
-          x: xAt(index),
-          y: yAt((item.completed_resources ?? 0) / maxCompleted),
-        }))
-      : [];
-
-  useEffect(() => {
-    if (pathRef.current) setLength(pathRef.current.getTotalLength());
-  }, [trend.items.length]);
-
-  const first = points[0];
-  const last = points[points.length - 1];
-  const lastCompleted = trend.items[trend.items.length - 1]?.completed_resources ?? 0;
-
-  return (
-    <figure
-      role="img"
-      aria-label={`画像进度从 ${Math.round(trend.start_progress * 100)}% 到 ${Math.round(trend.latest_progress * 100)}%，最新完成资源 ${lastCompleted} 项，共 ${trend.items.length} 份快照`}
-    >
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" aria-hidden>
-        {/* 印刷基线：上下两条点线界出 0% 与 100% */}
-        <line x1={PAD_X} x2={W - PAD_X} y1={PAD_Y} y2={PAD_Y} stroke="var(--ws-line-strong)" strokeWidth="1" strokeDasharray="1 5" />
-        <line x1={PAD_X} x2={W - PAD_X} y1={H - PAD_Y} y2={H - PAD_Y} stroke="var(--ws-line-strong)" strokeWidth="1" strokeDasharray="1 5" />
-        {completedPoints.length >= 2 ? (
-          <polyline
-            points={completedPoints.map((p) => `${p.x},${p.y}`).join(" ")}
-            fill="none"
-            stroke="var(--ws-accent)"
-            strokeWidth="1.5"
-            strokeDasharray="4 5"
-            strokeLinecap="round"
-            opacity={armed ? 0.85 : 0}
-            style={{ transition: "opacity 0.6s ease 0.7s" }}
-          />
-        ) : null}
-        <polyline
-          ref={pathRef}
-          points={points.map((p) => `${p.x},${p.y}`).join(" ")}
-          fill="none"
-          stroke="var(--ws-navy)"
-          strokeWidth="2"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-          strokeDasharray={length || undefined}
-          strokeDashoffset={length ? (armed ? 0 : length) : undefined}
-          style={{ transition: "stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s" }}
-        />
-        {points.map((p, index) => (
-          <circle
-            key={`${p.version}-${index}`}
-            cx={p.x}
-            cy={p.y}
-            r="4"
-            fill="var(--ws-card)"
-            stroke="var(--ws-navy)"
-            strokeWidth="2"
-            opacity={armed ? 1 : 0}
-            style={{ transition: `opacity 0.3s ease ${0.2 + index * 0.08}s` }}
-          />
-        ))}
+  const W = narrow ? 360 : 760;
+  const gradient = useId().replaceAll(":", "");
+  if (points.length < 2) return <div className={styles.empty}><p>{emptyText}</p><span>每次确认都会保留自己的判断依据。</span></div>;
+  const selected = Math.min(active ?? points.length - 1, points.length - 1);
+  const current = points[selected];
+  const maximum = ceiling ?? Math.max(2, ...points.map((point) => point.value));
+  const start = new Date(points[0].recorded_at).getTime(), end = new Date(points.at(-1)!.recorded_at).getTime();
+  const x = (point: TrendPoint) => LEFT + (end > start ? (new Date(point.recorded_at).getTime() - start) / (end - start) : .5) * (W - LEFT - RIGHT);
+  const y = (point: TrendPoint) => TOP + (1 - point.value / maximum) * (H - TOP - BOTTOM);
+  const line = points.map((point) => `${x(point)},${y(point)}`).join(" ");
+  const labels = [...new Set([0, Math.floor((points.length - 1) / 3), Math.floor((points.length - 1) * 2 / 3), points.length - 1])];
+  const ticks = [...new Set([0, Math.round(maximum / 2), maximum])];
+  return <>
+    <div className={styles.trendTop}><div className={styles.metric}><strong className={styles.number}>{ceiling ? current.value.toFixed(1) : current.value}</strong><span className={styles.unit}>{unit}</span></div><span className={styles.tooltip} aria-live="polite">{date(current.recorded_at)} · {current.label}</span></div>
+    <figure className={styles.chart} aria-label={`${unit}随时间的变化`}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="group" aria-label="点击或聚焦数据点查看记录">
+        <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#303030" stopOpacity=".1" /><stop offset="1" stopColor="#303030" stopOpacity="0" /></linearGradient></defs>
+        {ticks.map((level) => { const yy = TOP + (1 - level / maximum) * (H - TOP - BOTTOM); return <g key={level}><text x="0" y={yy + 3}>{level}</text><line x1={LEFT} x2={W - RIGHT} y1={yy} y2={yy} stroke="rgb(48 48 48 / .07)" strokeDasharray="2 5" /></g>; })}
+        <polygon points={`${x(points[0])},${H - BOTTOM} ${line} ${x(points.at(-1)!)},${H - BOTTOM}`} fill={`url(#${gradient})`} />
+        <polyline points={line} fill="none" stroke="#303030" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <line x1={x(current)} x2={x(current)} y1={TOP} y2={H - BOTTOM} stroke="#898989" strokeDasharray="3 5" opacity=".5" />
+        {points.map((point, index) => <g key={point.id} role="button" tabIndex={0} aria-label={`${date(point.recorded_at)}，${point.value}${unit}`} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActive(index); } }}>
+          <circle cx={x(point)} cy={y(point)} r="10" fill="transparent" />
+          <circle cx={x(point)} cy={y(point)} r={selected === index ? 5.5 : 2.5} fill={selected === index ? "#ffd85f" : "#f4f4f1"} stroke="#303030" strokeWidth="1.5" />
+        </g>)}
+        {labels.map((index) => <text key={index} x={x(points[index])} y={H - 2} textAnchor={index === 0 ? "start" : index === points.length - 1 ? "end" : "middle"}>{date(points[index].recorded_at)}</text>)}
       </svg>
-      <figcaption className="mt-1 flex flex-wrap items-baseline justify-between gap-2 text-xs text-slate-500">
-        <span>
-          首份快照 <span className="ws-serif text-sm text-[var(--ws-ink)]">{Math.round((first?.progress ?? 0) * 100)}%</span>
-          <span className="mx-2 text-[var(--ws-line-strong)]">·</span>
-          最新 <span className="ws-serif text-sm text-[var(--ws-ink)]">{Math.round((last?.progress ?? 0) * 100)}%</span>
-        </span>
-        <span className="inline-flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="inline-block h-0.5 w-4 bg-[var(--ws-navy)]" />
-            画像进度
-          </span>
-          {maxCompleted > 0 ? (
-            <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="inline-block h-0 w-4 border-t-2 border-dashed border-[var(--ws-accent)]" />
-              完成资源 {lastCompleted} 项
-            </span>
-          ) : null}
-        </span>
-      </figcaption>
     </figure>
-  );
-}
-
-/* 成长对账单：知识点掌握度升降，印刷目录式 leader dots 连接名称与数值 */
-export function MasteryLedger({ trend }: { trend: ProfileTrend }) {
-  const entries = Object.entries(trend.mastery_delta)
-    .sort(([, a], [, b]) => Math.abs(b) - Math.abs(a))
-    .slice(0, 6);
-
-  if (entries.length === 0) {
-    return (
-      <p className="text-sm leading-6 text-slate-600">
-        知识基础还没有跨快照的对比数据。完成几次学习并更新画像后，这里会显示每个知识点的升降。
-      </p>
-    );
-  }
-
-  return (
-    <ul className="space-y-2.5">
-      {entries.map(([concept, delta]) => (
-        <li key={concept} className="flex items-baseline text-sm">
-          <span className="shrink-0 font-medium text-[var(--ws-ink)]">{concept}</span>
-          <span className="ws-leader mx-2" aria-hidden />
-          <DeltaValue delta={delta} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function DeltaValue({ delta }: { delta: number }) {
-  const percent = Math.round(delta * 100);
-  if (percent > 0) {
-    return (
-      <span className="inline-flex shrink-0 items-center gap-1 text-[var(--ws-accent)]">
-        <ArrowUpRight size={14} aria-hidden />
-        <span className="ws-serif text-base">+{percent}%</span>
-      </span>
-    );
-  }
-  if (percent < 0) {
-    return (
-      <span className="inline-flex shrink-0 items-center gap-1 text-amber-600">
-        <ArrowDownRight size={14} aria-hidden />
-        <span className="ws-serif text-base">{percent}%</span>
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex shrink-0 items-center gap-1 text-slate-400">
-      <Minus size={14} aria-hidden />
-      <span className="ws-serif text-base">持平</span>
-    </span>
-  );
-}
-
-/* 快照不足 2 份：诚实显示收集进度，不伪造趋势 */
-export function TrendPlaceholder({ count }: { count: number }) {
-  return (
-    <div className="border border-dashed border-[var(--ws-line-strong)] px-5 py-6">
-      <div className="flex items-center gap-3">
-        {[0, 1].map((slot) => (
-          <span
-            key={slot}
-            className={`flex h-9 w-9 items-center justify-center border text-sm font-medium ${
-              slot < count
-                ? "border-[var(--ws-navy)] bg-[var(--ws-navy)] text-white"
-                : "border-dashed border-[var(--ws-line-strong)] text-slate-400"
-            }`}
-          >
-            {slot + 1}
-          </span>
-        ))}
-        <p className="text-sm font-medium text-[var(--ws-ink)]">档案快照收集中 · {Math.min(count, 2)}/2</p>
-      </div>
-      <p className="mt-3 text-sm leading-6 text-slate-600">
-        画像每次发生实质变化都会自动存一份快照。至少两份快照后，这里会画出你的进度曲线和知识点升降对账。
-      </p>
-    </div>
-  );
+  </>;
 }

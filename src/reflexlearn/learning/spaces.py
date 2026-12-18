@@ -1,10 +1,4 @@
-"""学习空间：一个学习目标的完整容器（路径 + 资源 + 进度）。
-
-写读闭环的关键模块：/chat 会话产出（资源、学习路径、画像快照）通过
-save_session_outcome 沉淀到 PG（learning_goals / resources / learning_paths /
-path_items），空间详情页通过 get_space_detail 聚合读出。PG 不可用一律降级
-内存，绝不报错中断主链路。
-"""
+"""学习目标的会话产出存储；聚合读取由 goals 模块负责。"""
 
 from __future__ import annotations
 
@@ -20,9 +14,12 @@ from reflexlearn.learning.space_mutations import (
 from reflexlearn.learning.space_models import (
     SessionOutcome,
     SpaceDetail,
+    SpaceList,
+    SpaceSummary,
     SpacePathStep,
     SpaceResource,
 )
+from reflexlearn.learning.goals.reader import list_goal_summaries, read_goal_detail
 
 logger = logging.getLogger(__name__)
 
@@ -36,30 +33,30 @@ class SpaceStore:
         self._resources: dict[str, list[dict]] = {}
         self._paths: dict[str, dict] = {}
 
-    async def list_spaces(self, *, user_id: str, tenant_id: str, pg_pool=None) -> dict:
+    async def list_spaces(self, *, user_id: str, tenant_id: str, pg_pool=None) -> SpaceList:
         if pg_pool is not None:
             try:
-                async with pg_pool.acquire() as conn:
-                    rows = await conn.fetch(
-                        """
-                        SELECT id::text AS space_id, user_id, tenant_id,
-                               goal_text AS title, status
-                        FROM learning_goals
-                        WHERE user_id=$1 AND tenant_id=$2
-                        ORDER BY created_at DESC LIMIT 100
-                        """,
-                        user_id,
-                        tenant_id,
-                    )
-                return {"items": [dict(row) for row in rows], "degraded": []}
+                return await list_goal_summaries(pg_pool, user_id, tenant_id)
             except Exception as exc:
                 logger.info("list spaces pg degraded: %s", exc)
-        items = [
-            {key: item[key] for key in ("space_id", "title", "status")}
-            for item in self._spaces.values()
-            if item["user_id"] == user_id and item["tenant_id"] == tenant_id
-        ]
-        return {"items": items, "degraded": ["pg:unavailable"]}
+        items: list[SpaceSummary] = []
+        for item in self._spaces.values():
+            if item["user_id"] != user_id or item["tenant_id"] != tenant_id:
+                continue
+            detail = self._detail_from_memory(item["space_id"])
+            if detail is None:
+                continue
+            remaining = next((s for s in detail.steps if s.mastery_status == "in_progress"), None)
+            remaining = remaining or next((s for s in detail.steps if s.mastery_status != "done"), None)
+            items.append(SpaceSummary(
+                space_id=detail.space_id, title=detail.title, status=detail.status,
+                node_count=len(detail.steps),
+                done_count=sum(s.mastery_status == "done" for s in detail.steps),
+                current_node=(remaining.concept or remaining.objective) if remaining else "",
+                concepts=[s.concept for s in detail.steps if s.concept][:3],
+                resource_count=len(detail.resources),
+            ))
+        return SpaceList(items=items, degraded=["pg:unavailable"])
 
     # ---------- 创建 ----------
 
@@ -166,52 +163,7 @@ class SpaceStore:
         return self._detail_from_memory(space_id)
 
     async def _detail_from_pg(self, space_id: str, pg_pool) -> SpaceDetail | None:
-        async with pg_pool.acquire() as conn:
-            goal = await conn.fetchrow(
-                """
-                SELECT id::text AS space_id, user_id, tenant_id,
-                       COALESCE(course, '') AS course, goal_text AS title,
-                       status, progress
-                FROM learning_goals WHERE id::text=$1
-                """,
-                space_id,
-            )
-            if goal is None:
-                return None
-            path = await conn.fetchrow(
-                """
-                SELECT id, summary, strategy FROM learning_paths
-                WHERE goal_id=$1 ORDER BY created_at DESC LIMIT 1
-                """,
-                int(goal["space_id"]),
-            )
-            steps: list[SpacePathStep] = []
-            if path is not None:
-                rows = await conn.fetch(
-                    """
-                    SELECT sequence, task_ref, resource_type, concept, objective,
-                           rationale, difficulty, mastery_status
-                    FROM path_items WHERE path_id=$1 ORDER BY sequence ASC
-                    """,
-                    path["id"],
-                )
-                steps = [SpacePathStep.model_validate(dict(r)) for r in rows]
-            res_rows = await conn.fetch(
-                """
-                SELECT id::text AS resource_id, type,
-                       COALESCE(meta->>'title', type) AS title,
-                       concept, COALESCE(content, '') AS content, quality_score
-                FROM resources WHERE goal_id=$1 ORDER BY created_at ASC LIMIT 200
-                """,
-                int(goal["space_id"]),
-            )
-        return SpaceDetail(
-            **dict(goal),
-            path_summary=path["summary"] if path else "",
-            path_strategy=path["strategy"] if path else "",
-            steps=steps,
-            resources=[SpaceResource.model_validate(dict(r)) for r in res_rows],
-        )
+        return await read_goal_detail(pg_pool, space_id)
 
     def _detail_from_memory(self, space_id: str) -> SpaceDetail | None:
         base = self._spaces.get(space_id)
@@ -237,6 +189,7 @@ class SpaceStore:
         tenant_id: str,
         outcome: SessionOutcome,
         pg_pool=None,
+        require_persistence: bool = False,
     ) -> dict:
         saved = {"space_id": space_id, "resources_saved": 0, "path_saved": False}
         if pg_pool is not None:
@@ -244,6 +197,10 @@ class SpaceStore:
                 return await self._save_to_pg(space_id, user_id, tenant_id, outcome, pg_pool)
             except Exception as exc:
                 logger.info("save outcome pg degraded: %s", exc)
+                if require_persistence:
+                    raise
+        if require_persistence:
+            raise RuntimeError("路径未保存：数据库不可用")
         bucket = self._resources.setdefault(space_id, [])
         for idx, res in enumerate(outcome.resources):
             bucket.append(
@@ -283,7 +240,7 @@ class SpaceStore:
     ) -> dict:
         saved = {"space_id": space_id, "resources_saved": 0, "path_saved": False}
         goal_id = int(space_id)
-        async with pg_pool.acquire() as conn:
+        async with pg_pool.acquire() as conn, conn.transaction():
             for res in outcome.resources:
                 await conn.execute(
                     """

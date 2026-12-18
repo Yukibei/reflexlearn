@@ -100,6 +100,7 @@ async def path_plan_node(state: AgentState) -> dict:
             "resources": resources,
             "profile": state.get("learner_profile", {}),
             "goal": goal,
+            "resource_recommendations": state.get("resource_recommendations", ""),
             "graph": graph,
         },
         ctx,

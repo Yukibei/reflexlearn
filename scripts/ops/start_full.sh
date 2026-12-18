@@ -10,6 +10,6 @@ cd_root
 
 {
   log_header "start_full"
-  "$(docker_cmd)" compose --profile core --profile graph --profile bigdata --profile observe up -d
-  "$(docker_cmd)" compose --profile core --profile graph --profile bigdata --profile observe ps
+  dev_compose --profile core --profile graph --profile bigdata --profile observe up -d
+  dev_compose --profile core --profile graph --profile bigdata --profile observe ps
 } 2>&1 | tee -a "$LOG_DIR/start_full.log"

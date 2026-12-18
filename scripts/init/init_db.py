@@ -150,6 +150,7 @@ CREATE TABLE IF NOT EXISTS llm_billing (
 );
 
 ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS today_goal_id INT,
     ADD COLUMN IF NOT EXISTS password_hash VARCHAR NOT NULL DEFAULT '',
     ADD COLUMN IF NOT EXISTS password_alg VARCHAR NOT NULL DEFAULT 'pbkdf2_sha256',
     ADD COLUMN IF NOT EXISTS disabled BOOLEAN NOT NULL DEFAULT FALSE,
@@ -261,6 +262,21 @@ async def main():
     conn = await asyncpg.connect(dsn=dsn)
     try:
         await conn.execute(SCHEMA)
+        from pathlib import Path
+
+        await conn.execute((Path(__file__).parent / 'learning' / 'nodes.sql').read_text(encoding='utf-8'))
+        from reflexlearn.learning.coaching.schema import ensure_schema
+
+        await ensure_schema(conn)
+        from reflexlearn.learning.knowledge.schema import ensure_schema as ensure_knowledge_schema
+
+        await ensure_knowledge_schema(conn)
+        from reflexlearn.learning.dossier.schema import ensure_schema as ensure_dossier_schema
+
+        await ensure_dossier_schema(conn)
+        from reflexlearn.learning.library.publishing.schema import ensure_schema as ensure_catalog_schema
+
+        await ensure_catalog_schema(conn)
         print("[OK] PostgreSQL tables created successfully.")
         tables = await conn.fetch(
             "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename"

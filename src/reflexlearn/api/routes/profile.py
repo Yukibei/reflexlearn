@@ -135,7 +135,7 @@ async def _attach_pg_stats(summary: ProfileSummary, user: CurrentUser, pg_pool) 
                 """
                 SELECT concept, status FROM mistakes
                 WHERE tenant_id=$1 AND user_id=$2
-                ORDER BY created_at DESC LIMIT 200
+                ORDER BY created_at DESC
                 """,
                 user.tenant_id,
                 user.user_id,
@@ -165,7 +165,7 @@ async def _attach_pg_stats(summary: ProfileSummary, user: CurrentUser, pg_pool) 
             concept = (row["concept"] or "").strip()
             if concept:
                 concept_count[concept] = concept_count.get(concept, 0) + 1
-            if row["status"] == "open":
+            if row["status"] in {"open", "reviewing"}:
                 open_count += 1
         summary.mistake_stats = MistakeStats(
             total=len(mistake_rows),

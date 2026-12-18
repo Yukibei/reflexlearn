@@ -10,5 +10,5 @@ cd_root
 
 {
   log_header "stop_all"
-  "$(docker_cmd)" compose --profile core --profile graph --profile bigdata --profile observe down
+  dev_compose --profile core --profile graph --profile bigdata --profile observe down
 } 2>&1 | tee -a "$LOG_DIR/stop_all.log"

@@ -1,0 +1,22 @@
+.trigger { position:relative; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:99px; background:#ffffff99; backdrop-filter:blur(32px); color:#303030; cursor:pointer; transition:background 200ms; }
+.trigger:hover,.trigger[data-state='open'] { background:#ffffffe0; }
+.dot { position:absolute; right:7px; top:7px; width:6px; height:6px; border-radius:50%; background:#ffd85f; }
+.panel { z-index:50; width:min(390px,calc(100vw - 24px)); max-height:min(520px,var(--radix-popover-content-available-height)); overflow:auto; border-radius:24px; padding:20px; background:#f9fafaeb; backdrop-filter:blur(48px); box-shadow:0 2px 20px #00000019; color:#303030; outline:none; }
+.head { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.head h2 { margin:0; font-size:18px; font-weight:500; }
+.close { border:0; border-radius:50%; width:28px; height:28px; display:grid; place-items:center; background:#30303008; color:#898989; cursor:pointer; }
+.tabs { display:flex; gap:5px; margin:17px 0 8px; }
+.tabs button { border:0; border-radius:99px; padding:7px 12px; background:transparent; color:#898989; font-size:11px; cursor:pointer; }
+.tabs button[aria-pressed='true'] { background:#303030; color:white; }
+.item { padding:16px 0; }
+.item+.item { border-top:1px solid #3030300b; }
+.item summary { cursor:pointer; list-style:none; }
+.item summary::-webkit-details-marker { display:none; }
+.item h3 { margin:0 0 7px; display:flex; align-items:center; gap:7px; font-size:14px; font-weight:500; line-height:1.6; }
+.item i { width:6px; height:6px; background:#ffd85f; border-radius:50%; flex-shrink:0; }
+.item time { color:#898989; font-size:10px; }
+.item p { font-size:12px; line-height:1.9; white-space:pre-wrap; overflow-wrap:anywhere; color:#626262; margin:15px 0 10px; }
+.mark { border:0; border-radius:99px; padding:6px 10px; background:#30303008; font-size:11px; color:#626262; cursor:pointer; }
+.empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; min-height:160px; font-size:12px; color:#898989; }
+.error { font-size:11px; line-height:1.7; color:#944646; }
+.trigger:focus-visible,.panel :is(button,summary):focus-visible { outline:2px solid #898989; outline-offset:3px; }

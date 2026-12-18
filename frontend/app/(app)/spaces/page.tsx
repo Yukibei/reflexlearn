@@ -1,62 +1,79 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, FolderOpen, LayoutGrid, Plus } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { LayoutGrid, Plus, RefreshCw, Search, X } from "lucide-react";
 
-import { EmptyState, PageHeader, Tag, WsButton, type TagTone } from "@/components/workspace";
-import { apiJson, getErrorMessage } from "@/lib/apiClient";
+import { GoalCard } from "@/components/spaces/list/GoalCard";
+import { GoalsSkeleton } from "@/components/spaces/list/GoalsSkeleton";
+import { EmptyState, PageHeader, WsButton } from "@/components/workspace";
+import { getErrorMessage } from "@/lib/apiClient";
 import { useAuthSession } from "@/lib/authContext";
-import type { LearningSpace, SpaceDetail } from "@/lib/types";
+import { createSpace, getSpaces } from "@/lib/spacesApi";
+import type { LearningSpace } from "@/lib/types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "/api";
+const FILTERS = [
+  { id: "all", label: "全部" }, { id: "active", label: "进行中" },
+  { id: "completed", label: "已完成" }, { id: "archived", label: "已归档" },
+] as const;
 
-function statusMeta(status: string): { tone: TagTone; label: string } {
-  if (status === "active") return { tone: "success", label: "进行中" };
-  if (status === "archived") return { tone: "neutral", label: "已归档" };
-  if (status === "done" || status === "completed") return { tone: "accent", label: "已完成" };
-  return { tone: "neutral", label: status || "未知" };
+function matchesFilter(item: LearningSpace, filter: string) {
+  return filter === "all" || item.status === filter || (filter === "completed" && item.status === "done");
 }
 
 export default function SpacesPage() {
   const { auth } = useAuthSession();
+  const router = useRouter();
   const [items, setItems] = useState<LearningSpace[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [creating, setCreating] = useState(false);
   const [title, setTitle] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [createError, setCreateError] = useState("");
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<string>("all");
+  const request = useRef<AbortController | null>(null);
 
-  const reload = useCallback(() => {
-    apiJson<{ items: LearningSpace[] }>(`${API_BASE}/spaces`, auth.access_token)
-      .then((data) => setItems(data.items))
-      .catch((e: unknown) => setError(getErrorMessage(e)))
-      .finally(() => setLoading(false));
+  const reload = useCallback(async () => {
+    request.current?.abort();
+    const ctrl = new AbortController();
+    request.current = ctrl;
+    setLoading(true);
+    setError("");
+    try {
+      const data = await getSpaces(auth.access_token, ctrl.signal);
+      if (!ctrl.signal.aborted) setItems(data);
+    } catch (cause: unknown) {
+      if (!ctrl.signal.aborted) setError(getErrorMessage(cause));
+    } finally {
+      if (!ctrl.signal.aborted) setLoading(false);
+    }
   }, [auth.access_token]);
 
   useEffect(() => {
-    reload();
+    void reload();
+    return () => request.current?.abort();
   }, [reload]);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("create") === "1") setCreating(true);
+    if (new URLSearchParams(window.location.search).get("create") === "1") setCreating(true);
   }, []);
 
-  const createSpace = async () => {
-    const trimmed = title.trim();
-    if (!trimmed || submitting) return;
+  const filtered = useMemo(() => items.filter((item) => {
+    const text = [item.title, item.current_node, ...item.concepts].join(" ").toLocaleLowerCase();
+    return matchesFilter(item, filter) && text.includes(query.trim().toLocaleLowerCase());
+  }), [items, filter, query]);
+
+  const submitGoal = async () => {
+    if (!title.trim() || submitting) return;
     setSubmitting(true);
+    setCreateError("");
     try {
-      await apiJson<SpaceDetail>(`${API_BASE}/spaces`, auth.access_token, {
-        method: "POST",
-        body: JSON.stringify({ title: trimmed }),
-      });
-      setTitle("");
-      setCreating(false);
-      reload();
-    } catch (e: unknown) {
-      setError(getErrorMessage(e));
+      const goal = await createSpace(auth.access_token, title.trim());
+      router.push(`/spaces/${encodeURIComponent(goal.space_id)}`);
+    } catch (cause: unknown) {
+      setCreateError(getErrorMessage(cause));
     } finally {
       setSubmitting(false);
     }
@@ -65,82 +82,56 @@ export default function SpacesPage() {
   return (
     <section className="ws-page">
       <PageHeader
-        eyebrow="Spaces"
-        title="学习空间"
-        description="按学习目标组织你的资料、资源与路径。每完成一个目标，这里会多一份可回看的学习资产。"
+        title="学习目标"
         actions={
-          <WsButton variant="primary" onClick={() => setCreating((v) => !v)}>
-            <span className="inline-flex items-center gap-1.5">
-              <Plus size={15} aria-hidden /> 新建学习目标
-            </span>
+          <WsButton variant={creating ? "outline" : "primary"} aria-expanded={creating} onClick={() => setCreating(!creating)}>
+            {creating ? <X size={16} aria-hidden /> : <Plus size={16} aria-hidden />}
+            {creating ? "取消" : "新建目标"}
           </WsButton>
         }
       />
-
       {creating ? (
-        <div className="ws-dashboard-card flex flex-wrap items-center gap-3 p-4">
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && createSpace()}
-            placeholder="例如：两周掌握机器学习基础"
-            className="min-w-0 flex-1 rounded-2xl border border-[#898989]/20 bg-white/75 px-4 py-3 text-sm text-[#303030] outline-none placeholder:text-[#898989] focus:border-[#303030]"
-            autoFocus
-          />
-          <WsButton variant="primary" onClick={createSpace} disabled={submitting || !title.trim()}>
-            {submitting ? "创建中…" : "创建"}
-          </WsButton>
+        <form onSubmit={(event) => { event.preventDefault(); void submitGoal(); }} className="ws-dashboard-card p-4">
+          <label htmlFor="new-goal-title" className="text-sm font-medium">目标名称</label>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input id="new-goal-title" value={title} onChange={(event) => setTitle(event.target.value)} maxLength={200} placeholder="例如：能独立训练并评估一个线性回归模型" className="min-w-0 flex-1 rounded-2xl border border-[#898989]/20 bg-white/75 px-4 py-3 text-sm outline-none placeholder:text-[#898989] focus:border-[#303030]" autoFocus />
+            <WsButton type="submit" variant="primary" disabled={submitting || !title.trim()}>{submitting ? "创建中…" : "创建并查看"}</WsButton>
+          </div>
+          {createError ? <p role="alert" className="mt-2 text-xs text-rose-700">{createError}</p> : null}
+        </form>
+      ) : null}
+
+      {!loading && !error && items.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex max-w-full flex-wrap gap-1 rounded-3xl bg-white/50 p-1" role="group" aria-label="按目标状态筛选">
+            {FILTERS.map(({ id, label }) => (
+              <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm text-[#565656] transition-colors hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-[#77621d] aria-pressed:bg-[#303030] aria-pressed:text-white sm:px-4">
+                {label}
+                <span className="text-xs tabular-nums opacity-75">{items.filter((item) => matchesFilter(item, id)).length}</span>
+              </button>
+            ))}
+          </div>
+          <label className="flex w-full items-center gap-2 rounded-full bg-white/65 px-4 py-2.5 text-[#747474] focus-within:ring-2 focus-within:ring-[#77621d]/40 sm:w-64">
+            <Search size={16} aria-hidden />
+            <input type="search" aria-label="搜索学习目标或知识点" value={query} onChange={(event) => setQuery(event.target.value)}
+              placeholder="搜索目标或知识点" className="min-w-0 flex-1 bg-transparent text-sm text-[#303030] outline-none placeholder:text-[#747474]" />
+          </label>
         </div>
-      ) : null}
+      )}
 
-      {error ? (
-        <p className="ws-card rounded-2xl border-rose-200/70 bg-rose-50/70 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </p>
-      ) : null}
-
-      {loading ? (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="ws-skeleton h-28" />
-          ))}
+      {loading ? <GoalsSkeleton /> : error ? (
+        <div role="alert" className="ws-dashboard-card p-5">
+          <p className="text-sm text-rose-700">{error}</p>
+          <WsButton className="mt-3" onClick={() => void reload()}><span className="inline-flex items-center gap-1.5"><RefreshCw size={14} aria-hidden />重新读取</span></WsButton>
         </div>
       ) : items.length === 0 ? (
-        <EmptyState
-          icon={LayoutGrid}
-          title="还没有学习空间"
-          description="新建一个学习目标，或从一次对话开始：智能体生成的路径与资源会自动归入对应的学习空间。"
-          action={
-            <WsButton variant="primary" onClick={() => setCreating(true)}>
-              <span className="inline-flex items-center gap-1.5">
-                <Plus size={15} aria-hidden /> 新建学习目标
-              </span>
-            </WsButton>
-          }
-        />
+        <EmptyState icon={LayoutGrid} title="还没有学习目标" />
+      ) : filtered.length === 0 ? (
+        <EmptyState icon={Search} title="没有符合条件的目标" action={<WsButton onClick={() => { setFilter("all"); setQuery(""); }}>清除筛选</WsButton>} />
       ) : (
-        <div className="ws-scroll grid max-h-[calc(100dvh-250px)] gap-4 pr-1 sm:grid-cols-2 xl:grid-cols-3">
-          {items.map((item) => {
-            const status = statusMeta(item.status);
-            return (
-              <Link
-                key={item.space_id}
-                href={`/spaces/${item.space_id}`}
-                className="ws-dashboard-card group block rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/78"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#303030] text-white">
-                    <FolderOpen size={17} aria-hidden />
-                  </span>
-                  <Tag tone={status.tone}>{status.label}</Tag>
-                </div>
-                <h3 className="mt-3 font-medium text-[var(--ws-ink)]">{item.title}</h3>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs text-[#747474] transition-colors group-hover:text-[#303030]">
-                  查看与管理 <ArrowRight size={12} aria-hidden />
-                </span>
-              </Link>
-            );
-          })}
+        <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((item) => <GoalCard key={item.space_id} goal={item} />)}
         </div>
       )}
     </section>

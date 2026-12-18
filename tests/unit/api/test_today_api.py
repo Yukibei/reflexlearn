@@ -14,7 +14,7 @@ def test_today_requires_authenticated_user():
     assert response.status_code in {401, 403}
 
 
-def test_today_returns_learning_summary_for_authenticated_user(monkeypatch):
+def test_today_returns_unavailable_instead_of_synthetic_summary_when_database_is_down(monkeypatch):
     app = create_app()
 
     async def fake_user():
@@ -29,11 +29,6 @@ def test_today_returns_learning_summary_for_authenticated_user(monkeypatch):
 
     response = client.get("/api/today")
 
-    assert response.status_code == 200
+    assert response.status_code == 503
     data = response.json()
-    assert data["user_id"] == "student-a"
-    assert "main_task" in data
-    assert "resources" in data
-    assert "profile_signals" in data
-    assert "review_queue" in data
-    assert "pg:unavailable" in data["degraded"]
+    assert data["detail"] == "today_data_unavailable"

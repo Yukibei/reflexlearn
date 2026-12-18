@@ -1,79 +1,62 @@
 "use client";
 
-import { Tag } from "@/components/workspace";
-import { DossierStat, ProgressRing } from "@/components/profile/ProfileGauges";
-import type { ProfileSummary } from "@/lib/types";
+import { useState } from "react";
+import { Plus, X } from "lucide-react";
+import { KnowledgeRadar } from "./ProfileGauges";
+import { LEVELS, type Dossier, type KnowledgeAxis } from "@/lib/learner/types";
+import styles from "@/components/learner/LearnerWorkspace.module.css";
 
-interface ProfileOverviewProps {
-  profile: ProfileSummary;
-}
+const SELF_REPORTS = [
+  "我还没有学习过这个知识点。",
+  "我接触过这个概念，但还不清楚如何使用。",
+  "我需要提示或参考资料才能继续。",
+  "我认为自己可以独立完成相关练习。",
+  "我认为自己可以解释原理，并应用到新问题中。",
+];
 
-const SOURCE_META: Record<string, { label: string; className: string }> = {
-  redis: { label: "实时记忆", className: "text-[var(--ws-accent)]" },
-  pg: { label: "历史画像", className: "text-slate-500" },
-  empty: { label: "待完善", className: "text-amber-600" },
-};
-
-export function ProfileOverview({ profile }: ProfileOverviewProps) {
-  const progress = Math.round(profile.progress * 100);
-  const stamp = SOURCE_META[profile.source] ?? SOURCE_META.empty;
-  const dossierNo = (profile.user_id || "guest").slice(0, 8).toUpperCase();
-
-  return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
-      <section className="ws-card ws-rise p-6">
-        <header className="flex flex-wrap items-start justify-between gap-4">
-          <span className={`ws-stamp ${stamp.className}`}>{stamp.label}</span>
-          <div className="text-right">
-            <p className="ws-eyebrow">Profile Nº</p>
-            <p className="ws-serif mt-0.5 text-lg tracking-[0.18em] text-[var(--ws-ink)]">
-              {dossierNo}
-            </p>
-          </div>
-        </header>
-
-        {profile.degraded.length > 0 ? (
-          <div className="mt-4">
-            <Tag tone="warning">部分记录同步中</Tag>
-          </div>
-        ) : null}
-
-        <p className="ws-serif mt-6 text-3xl leading-tight text-[var(--ws-ink)]">
-          {profile.goal || "先和 AI 学习导师聊一次，建立你的第一个学习目标。"}
-        </p>
-
-        <div className="mt-6 grid items-end gap-6 sm:grid-cols-[1fr_auto]">
-          <p className="max-w-xl border-t border-dashed border-[var(--ws-line-strong)] pt-4 text-sm leading-6 text-slate-600">
-            这份档案记录系统对你的当前理解：目标、基础、薄弱点与偏好。
-            它直接决定 Today 的主任务、路径顺序和资源推荐——画像变了，推荐就会跟着变。
-          </p>
-          <ProgressRing percent={progress} />
+export function ProfileOverview({ dossier, onChange, disabled, editing }: {
+  dossier: Dossier; onChange: (next: Dossier) => void; disabled: boolean; editing: boolean;
+}) {
+  const [selected, setSelected] = useState(0);
+  const [concept, setConcept] = useState("");
+  const active = Math.min(selected, Math.max(0, dossier.knowledge.length - 1));
+  const axis = dossier.knowledge[active];
+  const update = (change: Partial<KnowledgeAxis>) => onChange({
+    ...dossier, knowledge: dossier.knowledge.map((item, index) => index === active ? { ...item, ...change } : item),
+  });
+  const chooseLevel = (level: KnowledgeAxis["level"]) => {
+    if (axis && axis.level !== level) update({ level, evidence: SELF_REPORTS.includes(axis.evidence) ? "" : axis.evidence });
+  };
+  return <section className={styles.card}>
+    <header className={styles.cardHead}><h2>知识自评</h2><span className={styles.pill}>0–4 级</span></header>
+    {axis && <KnowledgeRadar axes={dossier.knowledge} selected={active} onSelect={setSelected} />}
+    {!editing ? <div className={styles.knowledgeView}>
+      {axis ? <div className={styles.knowledgeEvidence}><div><h3>{axis.concept}</h3><span className={styles.pill}>{axis.level === null ? "尚未自评" : LEVELS[axis.level]}</span></div><p>{axis.evidence || "暂无自评说明"}</p></div> : <p className={styles.hint}>暂无自评知识点</p>}
+    </div> : <fieldset disabled={disabled} className={styles.form} style={{ border: 0, padding: 0, margin: 0 }}>
+      <div className={styles.scale} aria-label="选择要编辑的知识维度">{dossier.knowledge.map((item, index) => <button type="button" key={item.concept} aria-pressed={active === index} onClick={() => setSelected(index)}>{item.concept}</button>)}</div>
+      {axis ? <div className={styles.axisEditor}>
+        <div className={styles.cardHead}><h3>{axis.concept}</h3><button type="button" className={styles.quiet} aria-label={`移除维度${axis.concept}`} onClick={() => {
+          if (!window.confirm(`移除“${axis.concept}”会一并移除该项自评和说明，保存画像后生效。确定移除吗？`)) return;
+          onChange({ ...dossier, knowledge: dossier.knowledge.filter((_, index) => index !== active) }); setSelected(0);
+        }}><X size={13} aria-hidden />移除</button></div>
+        <div className={styles.scale} aria-label="选择当前知识自评等级">
+          <button type="button" aria-pressed={axis.level === null} onClick={() => chooseLevel(null)}>暂不确定</button>
+          {LEVELS.map((label, level) => <button key={label} type="button" aria-pressed={axis.level === level} onClick={() => chooseLevel(level)}>{level} · {label}</button>)}
         </div>
-      </section>
-
-      <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-        <div className="ws-rise" style={{ animationDelay: "90ms" }}>
-          <DossierStat
-            label="学习空间"
-            value={profile.spaces_count}
-            hint="围绕目标沉淀的路径和资源"
-          />
-        </div>
-        <div className="ws-rise" style={{ animationDelay: "170ms" }}>
-          <DossierStat
-            label="学习资源"
-            value={profile.resources_count}
-            hint="视频、文档、练习和个人资料"
-          />
-        </div>
-        <div className="ws-rise" style={{ animationDelay: "250ms" }}>
-          <DossierStat
-            label="待复盘错题"
-            value={profile.mistake_stats.open}
-            hint="影响薄弱点和补救路径"
-          />
-        </div>
-      </div>
-    </div>
-  );
+        {axis.level !== null ? <div className={styles.form} style={{ marginTop: 16 }}><button type="button" className={styles.quiet} aria-pressed={axis.evidence === SELF_REPORTS[axis.level]} onClick={() => update({ evidence: SELF_REPORTS[axis.level!] })}>{SELF_REPORTS[axis.level]}</button></div> : null}
+        <label className={styles.label} style={{ marginTop: 16 }}>我的自评说明{axis.level === null ? " · 可选" : " · 点选上方自述或自行填写"}
+          <textarea className={styles.textarea} rows={3} maxLength={500} value={axis.evidence} onChange={(event) => update({ evidence: event.target.value })} placeholder="例如：能独立写出更新公式，但还解释不清学习率为什么会导致震荡。" required={axis.level !== null} />
+        </label>
+      </div> : null}
+      {dossier.knowledge.length < 6 ? <div className={styles.actions}>
+        <input className={styles.input} style={{ flex: 1 }} aria-label="新增知识维度" maxLength={60} placeholder="添加一个与目标相关的知识点" value={concept} onChange={(event) => setConcept(event.target.value)} />
+        <button type="button" className={styles.quiet} disabled={!concept.trim() || dossier.knowledge.some((item) => item.concept.toLowerCase() === concept.trim().toLowerCase())} onClick={() => {
+          const index = dossier.knowledge.length;
+          onChange({ ...dossier, knowledge: [...dossier.knowledge, { concept: concept.trim(), level: null, evidence: "" }] });
+          setSelected(index); setConcept("");
+        }}><Plus size={14} aria-hidden />添加</button>
+      </div> : null}
+      <p className={styles.hint}>最多添加 6 个知识点</p>
+    </fieldset>}
+  </section>;
 }

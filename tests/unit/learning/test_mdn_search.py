@@ -7,7 +7,6 @@ from reflexlearn.learning.mdn_search import (
 )
 from reflexlearn.learning.resource_discovery import (
     DiscoverResourceRequest,
-    build_resource_discovery,
     merge_live_docs,
 )
 
@@ -86,9 +85,9 @@ async def test_search_docs_returns_none_on_failure(monkeypatch):
     assert await mdn._original_search_docs(client, "") is None
 
 
-def test_merge_live_docs_replaces_static_official_keeps_others():
+def test_merge_live_docs_preserves_catalog_sources(catalog_discovery):
     req = DiscoverResourceRequest(goal="JavaScript 异步", weak_points=["Promise"])
-    base = build_resource_discovery(req)
+    base = catalog_discovery(req)
     docs = [
         MdnDoc(
             title="Promise",
@@ -103,20 +102,17 @@ def test_merge_live_docs_replaces_static_official_keeps_others():
     ids = [item.resource_id for item in merged.items]
     mdn_ids = [i for i in ids if i.startswith("candidate-mdn-")]
     assert len(mdn_ids) == 1  # candidate_id 用 url 短 hash（稳定、防尾段碰撞）
-    # 静态 official_doc 候选（scikit-learn/pytorch）被替换
-    assert all(not i.startswith("candidate-scikit-learn-") for i in ids)
-    assert all(not i.startswith("candidate-pytorch-") for i in ids)
+    assert {item.resource_id for item in base.items}.issubset(ids)
     mdn_item = next(i for i in merged.items if i.resource_id in mdn_ids)
     assert mdn_item.provider == "MDN"
     assert mdn_item.source_label == "官方文档"
-    # 其他 provider（B 站静态 / 公开课）保留
-    assert any(i.provider not in ("MDN",) for i in merged.items)
-    assert "mdn:live" in merged.degraded
+    assert mdn_item.discovery_source == "live"
+    assert "mdn:unavailable" not in merged.degraded
 
 
-def test_merge_live_docs_id_is_stable_and_distinct_per_url():
+def test_merge_live_docs_id_is_stable_and_distinct_per_url(catalog_discovery):
     req = DiscoverResourceRequest(goal="JavaScript", weak_points=["Promise"])
-    base = build_resource_discovery(req)
+    base = catalog_discovery(req)
     docs = [
         MdnDoc(title="A", url="https://developer.mozilla.org/zh-CN/docs/Web/X/Promise", score=40),
         MdnDoc(title="B", url="https://developer.mozilla.org/zh-CN/docs/Web/Y/Promise", score=39),
@@ -131,9 +127,9 @@ def test_merge_live_docs_id_is_stable_and_distinct_per_url():
     assert ids1 == ids2  # 同 url 每次同 id（稳定，保存幂等可靠）
 
 
-def test_merge_live_docs_noop_without_docs():
+def test_merge_live_docs_noop_without_docs(catalog_discovery):
     req = DiscoverResourceRequest(goal="g")
-    base = build_resource_discovery(req)
+    base = catalog_discovery(req)
 
     assert merge_live_docs(base, [], req) is base
 

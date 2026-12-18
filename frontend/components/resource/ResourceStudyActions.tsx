@@ -20,6 +20,7 @@ interface ResourceStudyActionsProps {
   token: string;
   resourceId: string;
   status: StudyStatus;
+  compact?: boolean;
   onChanged?: (status: StudyStatus) => void;
 }
 
@@ -28,6 +29,7 @@ export function ResourceStudyActions({
   token,
   resourceId,
   status,
+  compact = false,
   onChanged,
 }: ResourceStudyActionsProps) {
   const [pending, setPending] = useState<StudyStatus | null>(null);
@@ -47,9 +49,9 @@ export function ResourceStudyActions({
     }
   };
 
-  return (
+  const controls = (
     <div>
-      <p className="text-xs text-slate-500">学习状态（点选即保存，会进入成长档案统计）</p>
+      <p className="text-xs text-[#626262]">{compact ? "点选即保存，仅更新这份资料的状态" : "个人学习状态（点选即保存；节点完成需另行提交学习反馈）"}</p>
       <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="学习状态">
         {STATUS_FLOW.map((item) => {
           const Icon = item.icon;
@@ -80,5 +82,16 @@ export function ResourceStudyActions({
         </p>
       ) : null}
     </div>
+  );
+
+  if (!compact) return controls;
+  const current = STATUS_FLOW.find((item) => item.value === status);
+  return (
+    <details>
+      <summary className="w-fit cursor-pointer rounded-full border border-[#898989]/20 bg-white/60 px-3 py-1.5 text-xs text-[#505050] hover:bg-white">
+        <span className="sr-only">修改学习状态，当前</span>{current?.label ?? "学习状态"}
+      </summary>
+      <div className="pt-3">{controls}</div>
+    </details>
   );
 }

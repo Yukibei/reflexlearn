@@ -2,27 +2,50 @@
 
 from __future__ import annotations
 
-from typing import Literal
-
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
+from fastapi.responses import StreamingResponse
+from uuid import uuid4
 from pydantic import BaseModel, Field
 
 from reflexlearn.api.deps import get_current_user
 from reflexlearn.api.service_deps import safe_pg_pool
 from reflexlearn.common.auth import CurrentUser
+from reflexlearn.learning.nodes.models import MaterialInput, MaterialSaved, NodeCompletionInput, NodeOutlineInput
+from reflexlearn.learning.nodes.materials import save_material
 from reflexlearn.learning.path_ops import (
     PathOwnershipError,
     insert_remedial_item,
     pin_resource_to_item,
     update_item_status,
+    _owned_path_id,
 )
 
 router = APIRouter()
 
 
-class UpdateItemStatusRequest(BaseModel):
-    status: Literal["not_started", "in_progress", "done"]
+class GeneratePathRequest(BaseModel):
+    space_id: int = Field(ge=1)
+    message: str = Field(default="请根据当前目标和画像安排学习路径。", min_length=1, max_length=3000)
+    session_id: str = Field(default="", max_length=100)
+
+
+@router.post("/plan/generate")
+async def generate_path(req: GeneratePathRequest, user: CurrentUser = Depends(get_current_user)):
+    from reflexlearn.learning.dossier.repository import load_dossier
+    from reflexlearn.learning.coaching.persistence import load_memories
+    from reflexlearn.api.routes.learner.planning import path_stream
+
+    pool = await safe_pg_pool()
+    if pool is None:
+        raise HTTPException(503, "数据库暂时不可用，请稍后再安排路线")
+    dossier = await load_dossier(pool, user, req.space_id)
+    memories = await load_memories(pool, user, req.space_id)
+    return StreamingResponse(
+        path_stream(pool, user, dossier, memories, req.message, req.session_id or uuid4().hex),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no"},
+    )
 
 
 class InsertRemedialRequest(BaseModel):
@@ -39,7 +62,7 @@ class PinResourceRequest(BaseModel):
 @router.patch("/plan/items/{item_id}/status")
 async def patch_plan_item_status(
     item_id: int,
-    req: UpdateItemStatusRequest,
+    req: NodeCompletionInput,
     user: CurrentUser = Depends(get_current_user),
 ):
     pg_pool = await safe_pg_pool()
@@ -47,10 +70,14 @@ async def patch_plan_item_status(
         return await update_item_status(
             item_id,
             req.status,
+            note=req.note,
+            resource_ids=req.resource_ids,
             user_id=user.user_id,
             tenant_id=user.tenant_id,
             pg_pool=pg_pool,
         )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except PathOwnershipError:
         return JSONResponse(status_code=403, content={"error": "path_item_forbidden"})
     except LookupError:
@@ -96,7 +123,44 @@ async def post_plan_item_insert(
             tenant_id=user.tenant_id,
             pg_pool=pg_pool,
         )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except PathOwnershipError:
         return JSONResponse(status_code=403, content={"error": "path_item_forbidden"})
     except LookupError:
         return JSONResponse(status_code=404, content={"error": "path_item_not_found"})
+
+
+@router.post("/plan/items/{item_id}/materials", response_model=MaterialSaved)
+async def post_node_material(
+    item_id: int, req: MaterialInput, user: CurrentUser = Depends(get_current_user),
+) -> MaterialSaved:
+    pool = await safe_pg_pool()
+    if pool is None:
+        raise HTTPException(status_code=503, detail="资料未保存：数据库暂时不可用")
+    try:
+        return await save_material(pool, item_id, req, user_id=user.user_id, tenant_id=user.tenant_id)
+    except (PathOwnershipError, PermissionError) as exc:
+        raise HTTPException(status_code=403, detail="没有操作此节点或资料的权限") from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="学习节点不存在") from exc
+
+
+@router.patch("/plan/items/{item_id}/learning")
+async def patch_node_outline(
+    item_id: int, req: NodeOutlineInput, user: CurrentUser = Depends(get_current_user),
+) -> None:
+    pool = await safe_pg_pool()
+    if pool is None:
+        raise HTTPException(status_code=503, detail="节点内容未保存：数据库暂时不可用")
+    try:
+        async with pool.acquire(timeout=5) as conn, conn.transaction():
+            await _owned_path_id(conn, item_id, user_id=user.user_id, tenant_id=user.tenant_id)
+            await conn.execute(
+                "UPDATE path_items SET knowledge_points=$2, objective=$3 WHERE id=$1",
+                item_id, req.knowledge_points, req.objective,
+            )
+    except PathOwnershipError as exc:
+        raise HTTPException(status_code=403, detail="没有操作此节点的权限") from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="学习节点不存在") from exc

@@ -1,0 +1,320 @@
+{
+  "items": [
+    {
+      "key": "mooc-bit-python",
+      "title": "Python语言程序设计 · 北京理工大学",
+      "author": "北京理工大学课程团队",
+      "href": "https://www.icourse163.org/course/BIT-268001",
+      "expected_title": "Python语言程序设计",
+      "summary": "面向零基础的 Python 3 系统课程，涵盖基础语法、分支、循环、函数、集合与编程思维。适合作为整套学习入口；具体节点仍结合知识卡与练习学习。",
+      "tags": [
+        "Python",
+        "Python3",
+        "函数",
+        "分支",
+        "循环",
+        "集合",
+        "系统课程"
+      ],
+      "topic_id": "python",
+      "level": "入门",
+      "unit_ids": [
+        "python-functions"
+      ],
+      "type": "oer",
+      "source_page": "https://www.icourse163.org/course/BIT-268001",
+      "language": "中文",
+      "course_title": "Python语言程序设计 · 北京理工大学",
+      "access_note": "课程入口；报名、登录、播放与收费条件以原平台当前页面为准，本站不代办或转存视频。"
+    },
+    {
+      "key": "mooc-bit-data-analysis",
+      "title": "Python数据分析与展示 · 北京理工大学",
+      "author": "北京理工大学课程团队",
+      "href": "https://www.icourse163.org/course/BIT-1001870002",
+      "expected_title": "Python数据分析与展示",
+      "summary": "结合 NumPy、Matplotlib 和 pandas 理解数据表示、清洗、统计与可视化。需要 Python 编程基础；示例代码实践时应核对当前库版本。",
+      "tags": [
+        "Python",
+        "NumPy",
+        "pandas",
+        "Matplotlib",
+        "数据分析",
+        "数据清洗",
+        "数组"
+      ],
+      "topic_id": "data-math",
+      "level": "基础",
+      "unit_ids": [
+        "numpy-shapes",
+        "pandas-cleaning"
+      ],
+      "type": "oer",
+      "source_page": "https://www.icourse163.org/course/BIT-1001870002",
+      "language": "中文",
+      "course_title": "Python数据分析与展示 · 北京理工大学",
+      "access_note": "课程入口；报名、登录、播放与收费条件以原平台当前页面为准，本站不代办或转存视频。"
+    },
+    {
+      "key": "mooc-bit-machine-learning",
+      "title": "Python机器学习应用 · 北京理工大学",
+      "author": "北京理工大学课程团队",
+      "href": "https://www.icourse163.org/course/BIT-1001872001",
+      "expected_title": "Python机器学习应用",
+      "summary": "以 scikit-learn 认识分类、回归、聚类和降维及其应用。建议先掌握 Python 与 NumPy；用于理解基础方法，运行示例前核对当前 scikit-learn 接口。",
+      "tags": [
+        "Python",
+        "机器学习",
+        "scikit-learn",
+        "sklearn",
+        "回归",
+        "分类",
+        "聚类"
+      ],
+      "topic_id": "machine-learning",
+      "level": "基础",
+      "unit_ids": [
+        "linear-model"
+      ],
+      "type": "oer",
+      "source_page": "https://www.icourse163.org/course/BIT-1001872001",
+      "language": "中文",
+      "course_title": "Python机器学习应用 · 北京理工大学",
+      "access_note": "课程入口；报名、登录、播放与收费条件以原平台当前页面为准，本站不代办或转存视频。"
+    },
+    {
+      "key": "mooc-zju-data-structures",
+      "title": "数据结构 · 浙江大学",
+      "author": "浙江大学课程团队",
+      "href": "https://www.icourse163.org/course/ZJU-93001",
+      "expected_title": "数据结构",
+      "summary": "从实际问题理解数据组织、算法与时间空间效率。需要一门编程语言基础；课程算法描述多采用类似 C 的伪代码，小白专题以 C 实现，适合搭配自己的语言实践。",
+      "tags": [
+        "数据结构",
+        "算法",
+        "复杂度",
+        "搜索",
+        "排序",
+        "C语言"
+      ],
+      "topic_id": "computer-science",
+      "level": "基础",
+      "unit_ids": [
+        "algorithms"
+      ],
+      "type": "oer",
+      "source_page": "https://www.icourse163.org/course/ZJU-93001",
+      "language": "中文",
+      "course_title": "数据结构 · 浙江大学",
+      "access_note": "课程入口；报名、登录、播放与收费条件以原平台当前页面为准，本站不代办或转存视频。"
+    },
+    {
+      "key": "mooc-nju-python-data",
+      "title": "用Python玩转数据 · 南京大学",
+      "author": "南京大学课程团队",
+      "href": "https://www.icourse163.org/course/NJU-1001571005",
+      "expected_title": "用Python玩转数据",
+      "summary": "通过案例串联 Python 数据获取、表示、预处理、统计与可视化，并安排项目实践。适合已有编程概念的学习者；课程涉及 NumPy、pandas、Matplotlib 等库。",
+      "tags": [
+        "Python",
+        "NumPy",
+        "pandas",
+        "数据分析",
+        "预处理",
+        "可视化",
+        "项目"
+      ],
+      "topic_id": "data-math",
+      "level": "基础",
+      "unit_ids": [
+        "numpy-shapes",
+        "pandas-cleaning"
+      ],
+      "type": "oer",
+      "source_page": "https://www.icourse163.org/course/NJU-1001571005",
+      "language": "中文",
+      "course_title": "用Python玩转数据 · 南京大学",
+      "access_note": "课程入口；报名、登录、播放与收费条件以原平台当前页面为准，本站不代办或转存视频。"
+    },
+    {
+      "key": "atguigu-python-2024",
+      "title": "Python（2024版）· 尚硅谷",
+      "author": "尚硅谷课程团队",
+      "href": "https://www.atguigu.com/video/296/",
+      "expected_title": "Python（2024版）",
+      "summary": "从基础语法、分支循环、函数与面向对象逐步进入案例实践。这里收录原作者的课程介绍入口，不把介绍页当作已经定位到某个分 P 的视频。",
+      "tags": [
+        "Python",
+        "函数",
+        "循环",
+        "面向对象",
+        "编程",
+        "系统课程"
+      ],
+      "topic_id": "python",
+      "level": "入门",
+      "unit_ids": [
+        "python-functions"
+      ],
+      "type": "oer",
+      "source_page": "https://www.atguigu.com/video/296/",
+      "language": "中文",
+      "course_title": "Python（2024版）· 尚硅谷",
+      "access_note": "课程入口；报名、登录、播放与收费条件以原平台当前页面为准，本站不代办或转存视频。"
+    },
+    {
+      "author": "代码随想录 Carl",
+      "source_page": "https://programmercarl.com/0704.二分查找.html",
+      "expected_title": "704.",
+      "summary": "理解有序数组上的二分查找与区间边界，比较左闭右闭和左闭右开写法。先看讲解，再独立写出目标不存在等边界情况；源码示例可在作者文章中查阅。",
+      "tags": [
+        "算法",
+        "二分查找",
+        "边界",
+        "循环不变量"
+      ],
+      "language": "中文",
+      "topic_id": "computer-science",
+      "level": "基础",
+      "unit_ids": [
+        "algorithms"
+      ],
+      "key": "carl-binary-search-video",
+      "title": "代码随想录 · 二分查找与循环不变量",
+      "type": "external_video",
+      "href": "https://www.bilibili.com/video/BV1fA4y1o715",
+      "course_title": "代码随想录算法视频公开课",
+      "chapter_title": "二分查找与循环不变量",
+      "access_note": "B 站原平台观看；作者题解页列出此视频，未逐条验播。"
+    },
+    {
+      "author": "代码随想录 Carl",
+      "source_page": "https://programmercarl.com/0704.二分查找.html",
+      "expected_title": "704.",
+      "summary": "理解有序数组上的二分查找与区间边界，比较左闭右闭和左闭右开写法。先看讲解，再独立写出目标不存在等边界情况；源码示例可在作者文章中查阅。",
+      "tags": [
+        "算法",
+        "二分查找",
+        "边界",
+        "循环不变量"
+      ],
+      "language": "中文",
+      "topic_id": "computer-science",
+      "level": "基础",
+      "unit_ids": [
+        "algorithms"
+      ],
+      "key": "carl-binary-search-reading",
+      "title": "代码随想录题解 · 二分查找与循环不变量",
+      "type": "blog",
+      "href": "https://programmercarl.com/0704.二分查找.html"
+    },
+    {
+      "author": "代码随想录 Carl",
+      "source_page": "https://programmercarl.com/0027.移除元素.html",
+      "expected_title": "27.",
+      "summary": "从移除数组元素的问题比较暴力方法与快慢指针，理解覆盖写入和线性扫描。结合作者题解阅读，并用自己的代码验证边界输入。",
+      "tags": [
+        "算法",
+        "数组",
+        "双指针",
+        "复杂度"
+      ],
+      "language": "中文",
+      "topic_id": "computer-science",
+      "level": "基础",
+      "unit_ids": [],
+      "key": "carl-remove-element-video",
+      "title": "代码随想录 · 双指针与原地移除元素",
+      "type": "external_video",
+      "href": "https://www.bilibili.com/video/BV12A4y1Z7LP",
+      "course_title": "代码随想录算法视频公开课",
+      "chapter_title": "双指针与原地移除元素",
+      "access_note": "B 站原平台观看；作者题解页列出此视频，未逐条验播。"
+    },
+    {
+      "author": "代码随想录 Carl",
+      "source_page": "https://programmercarl.com/0027.移除元素.html",
+      "expected_title": "27.",
+      "summary": "从移除数组元素的问题比较暴力方法与快慢指针，理解覆盖写入和线性扫描。结合作者题解阅读，并用自己的代码验证边界输入。",
+      "tags": [
+        "算法",
+        "数组",
+        "双指针",
+        "复杂度"
+      ],
+      "language": "中文",
+      "topic_id": "computer-science",
+      "level": "基础",
+      "unit_ids": [],
+      "key": "carl-remove-element-reading",
+      "title": "代码随想录题解 · 双指针与原地移除元素",
+      "type": "blog",
+      "href": "https://programmercarl.com/0027.移除元素.html"
+    },
+    {
+      "author": "代码随想录 Carl",
+      "source_page": "https://programmercarl.com/0206.翻转链表.html",
+      "expected_title": "206.",
+      "summary": "围绕单链表反转理解 next 指针更新与临时变量，比较迭代和递归思路。需要链表基本概念，建议手工画出指针变化后再编码。",
+      "tags": [
+        "算法",
+        "链表",
+        "双指针",
+        "递归"
+      ],
+      "language": "中文",
+      "topic_id": "computer-science",
+      "level": "基础",
+      "unit_ids": [],
+      "key": "carl-reverse-list-video",
+      "title": "代码随想录 · 反转链表的双指针与递归",
+      "type": "external_video",
+      "href": "https://www.bilibili.com/video/BV1nB4y1i7eL",
+      "course_title": "代码随想录算法视频公开课",
+      "chapter_title": "反转链表的双指针与递归",
+      "access_note": "B 站原平台观看；作者题解页列出此视频，未逐条验播。"
+    },
+    {
+      "author": "代码随想录 Carl",
+      "source_page": "https://programmercarl.com/0206.翻转链表.html",
+      "expected_title": "206.",
+      "summary": "围绕单链表反转理解 next 指针更新与临时变量，比较迭代和递归思路。需要链表基本概念，建议手工画出指针变化后再编码。",
+      "tags": [
+        "算法",
+        "链表",
+        "双指针",
+        "递归"
+      ],
+      "language": "中文",
+      "topic_id": "computer-science",
+      "level": "基础",
+      "unit_ids": [],
+      "key": "carl-reverse-list-reading",
+      "title": "代码随想录题解 · 反转链表的双指针与递归",
+      "type": "blog",
+      "href": "https://programmercarl.com/0206.翻转链表.html"
+    },
+    {
+      "key": "imooc-python3-intro",
+      "title": "Python3 入门教程 · 慕课网",
+      "type": "oer",
+      "author": "慕课网课程作者",
+      "href": "https://www.imooc.com/learn/1261",
+      "source_page": "https://www.imooc.com/learn/1261",
+      "expected_title": "Python3",
+      "summary": "待核对的 Python 3 入门课程入口；仅来源页面核对成功后才允许导入，不能以搜索摘要替代课程内容核验。",
+      "tags": [
+        "Python",
+        "Python3",
+        "入门"
+      ],
+      "language": "中文",
+      "topic_id": "python",
+      "level": "入门",
+      "unit_ids": [],
+      "course_title": "Python3 入门教程",
+      "access_note": "报名、登录、播放与收费条件以原平台当前页面为准。"
+    }
+  ]
+}

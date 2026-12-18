@@ -1,17 +1,19 @@
 from __future__ import annotations
 
+import asyncpg
+
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from reflexlearn.learning.library.links import validate_resource_link
+from reflexlearn.learning.recommendation.service import recommend_resources
 
 from reflexlearn.api.acl import assert_object_access
 from reflexlearn.api.deps import get_current_user
-from reflexlearn.api.service_deps import safe_pg_pool
+from reflexlearn.api.service_deps import require_pg_pool, safe_pg_pool
 from reflexlearn.common.auth import CurrentUser
-from reflexlearn.common.config import get_settings
 from reflexlearn.learning.assets import LearningAssetStore, LearningResource
-from reflexlearn.learning.bilibili_search import get_bili_client
-from reflexlearn.learning.mdn_search import get_mdn_client, is_web_topic
 from reflexlearn.learning.resource_detail import (
     ResourceStudyStore,
     StudyStatus,
@@ -19,12 +21,7 @@ from reflexlearn.learning.resource_detail import (
     update_study_status,
 )
 from reflexlearn.learning.resource_discovery import (
-    DEFAULT_PROVIDERS,
-    DiscoverResourceRequest,
-    build_resource_discovery,
-    discovery_query,
-    merge_live_docs,
-    merge_live_videos,
+    DiscoverResourceRequest, ResourceDiscoveryResult,
 )
 from reflexlearn.learning.spaces import get_space_store
 
@@ -158,27 +155,12 @@ async def list_resources(user: CurrentUser = Depends(get_current_user)):
     )
 
 
-@router.post("/resources/discover")
+@router.post("/resources/discover", response_model=ResourceDiscoveryResult)
 async def discover_resources(
-    req: DiscoverResourceRequest,
-    user: CurrentUser = Depends(get_current_user),
-):
-    result = build_resource_discovery(req)
-    providers = req.providers or list(DEFAULT_PROVIDERS)
-    settings = get_settings()
-    if settings.enable_bilibili_search and "bilibili" in providers:
-        videos = await get_bili_client().search_videos(discovery_query(req), limit=3)
-        if videos:
-            result = merge_live_videos(result, videos, req)
-        else:
-            result.degraded.append("bilibili:fallback_static")
-    if settings.enable_mdn_search and "official_doc" in providers and is_web_topic(discovery_query(req)):
-        docs = await get_mdn_client().search_docs(discovery_query(req), limit=2)
-        if docs:
-            result = merge_live_docs(result, docs, req)
-        else:
-            result.degraded.append("mdn:fallback_static")
-    return result
+    req: DiscoverResourceRequest, user: CurrentUser = Depends(get_current_user),
+    pool: asyncpg.Pool = Depends(require_pg_pool),
+) -> ResourceDiscoveryResult:
+    return await recommend_resources(pool, user, req)
 
 
 class SaveResourceRequest(BaseModel):
@@ -191,10 +173,15 @@ class SaveResourceRequest(BaseModel):
     embed_url: str = Field(default="", max_length=500)
     usage_mode: str = Field(default="metadata_only", max_length=40)
     source_policy: str = Field(default="embed_or_redirect_only", max_length=40)
-    estimated_minutes: int = Field(default=10, ge=1, le=600)
+    estimated_minutes: int | None = Field(default=None, ge=1, le=600)
     reason: str = Field(default="", max_length=600)
     content_preview: str = Field(default="", max_length=600)
     concept: str = Field(default="", max_length=80)
+
+    @field_validator("href")
+    @classmethod
+    def concrete_source(cls, href: str) -> str:
+        return validate_resource_link(href) if href else href
 
 
 @router.post("/resources/save")
@@ -247,7 +234,7 @@ async def get_resource(resource_id: str, user: CurrentUser = Depends(get_current
         tenant_id=item.tenant_id,
         visibility=item.visibility,
     )
-    return item
+    return item.for_reader(user.user_id)
 
 
 @router.get("/resources/{resource_id}/detail")
@@ -301,28 +288,3 @@ async def patch_resource_status(
         pg_pool=pg_pool,
         study_store=get_study_store(),
     )
-
-
-@router.get("/knowledge/documents")
-async def list_documents(user: CurrentUser = Depends(get_current_user)):
-    pg_pool = await safe_pg_pool()
-    return await get_asset_store().list_documents(
-        user_id=user.user_id,
-        tenant_id=user.tenant_id,
-        pg_pool=pg_pool,
-    )
-
-
-@router.get("/knowledge/documents/{doc_id}")
-async def get_document(doc_id: str, user: CurrentUser = Depends(get_current_user)):
-    pg_pool = await safe_pg_pool()
-    item = await get_asset_store().get_document(doc_id, pg_pool=pg_pool)
-    if item is None:
-        return JSONResponse(status_code=404, content={"error": "document_not_found"})
-    assert_object_access(
-        user=user,
-        owner_user_id=item.user_id,
-        tenant_id=item.tenant_id,
-        visibility=item.visibility,
-    )
-    return item

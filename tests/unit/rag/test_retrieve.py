@@ -87,17 +87,18 @@ async def test_hybrid_returns_mapped_chunks(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_degrades_to_mock_when_all_routes_empty(monkeypatch):
-    """embedding 可用但 qdrant 空命中 + scroll 空 → 所有路无果 → 退 mock。"""
+async def test_returns_no_evidence_when_all_routes_empty(monkeypatch):
+    """所有召回路无果时，明确返回空依据。"""
     monkeypatch.setattr(emb, "embed_query", lambda q: [0.1] * emb.EMBED_DIM)
     monkeypatch.setattr("reflexlearn.common.db.get_qdrant", lambda: _FakeQdrant([], []))
     res = await RetrieveSkill().run({"query": "无命中"}, _ctx())
-    assert res.data["chunks"][0]["source"] == "mock_knowledge_base"
+    assert not res.ok
+    assert res.data["chunks"] == []
 
 
 @pytest.mark.asyncio
-async def test_mock_when_rag_disabled(monkeypatch):
-    """enable_rag=False → 强制 mock，不触发任何检索 / embedding。"""
+async def test_reports_disabled_without_model_call(monkeypatch):
+    """关闭检索时不触发模型，也不构造知识依据。"""
 
     class _S:
         enable_rag = False
@@ -115,21 +116,23 @@ async def test_mock_when_rag_disabled(monkeypatch):
 
     monkeypatch.setattr(emb, "embed_query", spy)
     res = await RetrieveSkill().run({"query": "x"}, _ctx())
-    assert res.data["chunks"][0]["source"] == "mock_knowledge_base"
+    assert not res.ok
+    assert res.data["chunks"] == []
     assert called["n"] == 0  # RAG 关闭，未触发检索
 
 
 @pytest.mark.asyncio
-async def test_degrades_to_mock_on_ragservice_error(monkeypatch):
-    """RAGService.retrieve 抛 → _hybrid_search 捕获 → 退 mock，不抛。"""
+async def test_reports_unavailable_on_ragservice_error(monkeypatch):
+    """检索异常如实返回不可用，不包装成检索成功。"""
 
     async def boom(self, *a, **k):
         raise RuntimeError("rag broken")
 
     monkeypatch.setattr("reflexlearn.rag.service.RAGService.retrieve", boom)
     res = await RetrieveSkill().run({"query": "线性回归"}, _ctx())
-    assert res.ok
-    assert res.data["chunks"][0]["source"] == "mock_knowledge_base"
+    assert res.error_type == "retrieval_unavailable"
+    assert not res.ok
+    assert res.data["chunks"] == []
 
 
 @pytest.mark.asyncio

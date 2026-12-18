@@ -1,0 +1,2604 @@
+{
+  "links": [
+    {
+      "href": "https://javaguide.cn/",
+      "title": "JavaGuide",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/ai/",
+      "title": "AI应用开发",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/ai/ai-core-concepts.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/",
+      "title": "计算机基础",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/database/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/basis.html",
+      "title": "数据库基础知识总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/character-set.html",
+      "title": "字符集详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/nosql.html",
+      "title": "NoSQL 基础知识总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/books/",
+      "title": "技术书籍",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/books/cs-basics.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/books/database.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/books/distributed-system.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/books/java.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/books/search-engine.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/books/software-quality.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/",
+      "title": "AI编程",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/fallback-and-circuit-breaker.html",
+      "title": "降级&熔断详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/high-availability-system-design.html",
+      "title": "高可用系统设计指南",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/high-availability-system-interview-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/idempotency.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/limit-request.html",
+      "title": "服务限流详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/performance-test.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/redundancy.html",
+      "title": "冗余设计详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-availability/timeout-and-retry.html",
+      "title": "超时&重试详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/api-gateway.html",
+      "title": "API 网关基础知识总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-configuration-center.html",
+      "title": "分布式配置中心常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-id-design.html",
+      "title": "分布式 ID 设计指南",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-id.html",
+      "title": "分布式 ID 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-lock-implementations.html",
+      "title": "分布式锁常见实现方案总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-lock.html",
+      "title": "分布式锁介绍",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-system-interview-questions.html",
+      "title": "分布式系统面试准备",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-system-intro.html",
+      "title": "分布式系统入门",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-transaction.html",
+      "title": "分布式事务常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/microservices-interview-questions.html",
+      "title": "微服务面试准备",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/spring-cloud-gateway-questions.html",
+      "title": "Spring Cloud Gateway 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/",
+      "title": "程序人生",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/backend-interview-plan.html",
+      "title": "Java 后端面试通关计划",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/backend-project-interview-guide.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/how-to-handle-interview-nerves.html",
+      "title": "面试太紧张怎么办？",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/internship-experience.html",
+      "title": "校招没有实习经历怎么办？实习经历怎么写？",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/interview-experience.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/java-roadmap.html",
+      "title": "Java 学习路线（最新版，4w+ 字）",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/key-points-of-interview.html",
+      "title": "Java 后端面试重点总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/pdf-interview-javaguide.html",
+      "title": "PDF下载",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/project-experience-guide.html",
+      "title": "项目经验指南",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/resume-guide.html",
+      "title": "程序员简历编写指南",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/self-test-of-common-interview-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/interview-preparation/teach-you-how-to-prepare-for-the-interview-hand-in-hand.html",
+      "title": "如何高效准备 Java 面试？",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/javaguide/contribution-guideline.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/javaguide/faq.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/javaguide/history.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/javaguide/intro.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/javaguide/use-suggestion.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/roadmap/",
+      "title": "学习路线",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/roadmap/backend-to-ai-agent-roadmap.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/roadmap/full-stack-roadmap.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/roadmap/java-roadmap.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/roadmap/java-to-ai-roadmap.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/roadmap/test-development-roadmap.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/open-source-project/",
+      "title": "开源项目",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/open-source-project/big-data.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/open-source-project/machine-learning.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/open-source-project/practical-project.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/open-source-project/system-design.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/open-source-project/tool-library.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/open-source-project/tools.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/open-source-project/tutorial.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/cdn.html",
+      "title": "CDN（内容分发网络）常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/data-cold-hot-separation.html",
+      "title": "数据冷热分离",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/deep-pagination-optimization.html",
+      "title": "深度分页介绍及优化建议",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/high-performance-system-interview-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/load-balancing.html",
+      "title": "负载均衡常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/read-and-write-separation-and-library-subtable.html",
+      "title": "数据库读写分离和分库分表",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/sql-optimization.html",
+      "title": "常见 SQL 优化手段总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/tools/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/zhuanlan/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/zhuanlan/handwritten-rpc-framework.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/zhuanlan/interview-guide.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/zhuanlan/source-code-reading.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/J2EE基础知识.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/design-pattern.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/schedule-task.html",
+      "title": "Java 定时任务详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/system-design-questions.html",
+      "title": "⭐系统设计常见面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/web-real-time-message-push.html",
+      "title": "Web 实时消息推送详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/agent-basis.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/agent-memory.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/context-engineering.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/harness-engineering.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/loop-engineering.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/mcp.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/multi-agent.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/prompt-engineering.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/skills.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/agent/workflow-graph-loop.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/interview-questions/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/interview-questions/agent-interview-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/interview-questions/agent-project-interview-guide.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/interview-questions/ai-interview-guide.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/interview-questions/ai-system-design-interview-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/interview-questions/llm-interview-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/interview-questions/rag-interview-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/llm-basis/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/llm-basis/llm-api-engineering.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/llm-basis/llm-evaluation.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/llm-basis/llm-operation-mechanism.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/llm-basis/structured-output-function-calling.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/rag/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/rag/graphrag.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/rag/rag-basis.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/rag/rag-document-processing.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/rag/rag-knowledge-update.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/rag/rag-optimization.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/rag/rag-vector-store.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/system-design/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/system-design/ai-application-architecture.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/system-design/ai-observability.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/system-design/ai-voice.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/system-design/llm-gateway.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai/system-design/llm-security.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/10-classical-sorting-algorithms.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/backtracking.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/binary-search.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/classical-algorithm-problems-recommendations.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/common-data-structures-leetcode-recommendations.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/complexity-analysis.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/dfs-bfs.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/dynamic-programming.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/greedy.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/linkedlist-algorithm-problems.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/string-algorithm-problems.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/the-sword-refers-to-offer.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/top-k.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/algorithms/two-pointers-and-sliding-window.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/bloom-filter.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/graph.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/hash-table.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/heap.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/linear-data-structure.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/lru-cache.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/red-black-tree.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/skip-list.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/tree.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/trie.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/data-structure/union-find.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/elasticsearch/elasticsearch-questions-01.html",
+      "title": "Elasticsearch 常见面试题总结(付费)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/application-layer-protocol.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/arp.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/can-ping-but-tcp-may-not-connect.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/can-tcp-and-udp-use-the-same-port.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/computer-network-xiexiren-summary.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/dns.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/http-status-codes.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/http-vs-https.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/http-vs-rpc.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/http1.0-vs-http1.1.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/https-rsa-vs-ecdhe.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/maximum-number-of-tcp-connections-per-host.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/nat.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/network-attack-means.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/osi-and-tcp-ip-model.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/other-network-questions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/other-network-questions2.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/tcp-byte-stream-udp-datagram.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/tcp-connection-and-disconnection.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/tcp-keepalive-vs-http-keepalive.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/tcp-reliability-guarantee.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/tcp-time-wait.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/network/the-whole-process-of-accessing-web-pages.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/mongodb/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/mongodb/mongodb-questions-01.html",
+      "title": "MongoDB 常见知识点&面试题总结(上)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mongodb/mongodb-questions-02.html",
+      "title": "MongoDB 常见知识点&面试题总结(下)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/cpu-scheduling-and-load.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/dead-lock.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/file-system.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/interrupt-exception-syscall.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/io-multiplexing.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/ipc.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/linux-intro.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/memory-management.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/operating-system-basic-questions-01.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/operating-system-basic-questions-02.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/os-lock-and-sync.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/process-and-thread.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/shell-intro.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/virtual-memory.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/cs-basics/operating-system/zero-copy.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/sql/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/sql/sql-questions-01.html",
+      "title": "SQL 常见面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/sql/sql-questions-02.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/sql/sql-questions-03.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/sql/sql-questions-04.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/sql/sql-questions-05.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/sql/sql-syntax-summary.html",
+      "title": "SQL 语法基础知识总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/3-commonly-used-cache-read-and-write-strategies.html",
+      "title": "3 种常用的缓存读写策略详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/cache-basics.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-cluster.html",
+      "title": "Redis 集群详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-common-blocking-problems-summary.html",
+      "title": "Redis 常见阻塞原因总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-data-structures-01.html",
+      "title": "Redis 5 种基本数据结构详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-data-structures-02.html",
+      "title": "Redis 3 种特殊数据结构详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-delayed-task.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-memory-fragmentation.html",
+      "title": "Redis 内存碎片详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-persistence.html",
+      "title": "Redis 持久化机制详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-questions-01.html",
+      "title": "Redis 常见知识点&面试题总结(上)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-questions-02.html",
+      "title": "Redis 常见知识点&面试题总结(下)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-skiplist.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/redis/redis-stream-mq.html",
+      "title": "Redis 能做消息队列吗？怎么实现？",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/a-thousand-lines-of-mysql-study-notes.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/how-sql-executed-in-mysql.html",
+      "title": "SQL 语句在 MySQL 中的执行过程",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/index-invalidation-caused-by-implicit-conversion.html",
+      "title": "MySQL 隐式转换造成索引失效",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/innodb-implementation-of-mvcc.html",
+      "title": "InnoDB 存储引擎对 MVCC 的实现",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-auto-increment-primary-key-continuous.html",
+      "title": "MySQL 自增主键一定是连续的吗",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-backup-and-restore.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-high-performance-optimization-specification-recommendations.html",
+      "title": "MySQL 高性能优化规范建议总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-index-invalidation.html",
+      "title": "MySQL 索引失效场景总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-index.html",
+      "title": "MySQL 索引详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-logs.html",
+      "title": "MySQL 三大日志(binlog、redo log 和 undo log)详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-query-cache.html",
+      "title": "MySQL 查询缓存详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-query-execution-plan.html",
+      "title": "MySQL 执行计划分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-questions-01.html",
+      "title": "MySQL 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/mysql-to-elasticsearch-sync.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/some-thoughts-on-database-storage-time.html",
+      "title": "MySQL 时间类型数据存储建议",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/database/mysql/transaction-isolation-level.html",
+      "title": "MySQL 事务隔离级别图文详解)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/ai-ide.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/claude-md-best-practices.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/claudecode-agentview.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/claudecode-commands.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/claudecode-tips.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/cli-vs-ide.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/codex-best-practices.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/drawio-chart-skill.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/ghostty.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/mattpocock-skills.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/oh-my-pi.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/skill-selection-and-pruning.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/spec-coding.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/practices/the-cool-tricks-for-vibe-coding.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/cases/cc-glm5.1.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/cases/cc-m3.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/cases/deepseek-v4-claude-code.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/cases/idea-qoder-plugin.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/cases/kimi-k3.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/cases/trae-m2.7.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/project/cc-guide.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/principles/claude-code-context-management.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/principles/claude-code-hooks.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/principles/claude-code-memory.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/principles/claude-code-multi-agent.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/ai-coding/principles/claude-code-skills.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/rpc/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/rpc/dubbo.html",
+      "title": "Dubbo 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/rpc/rpc-intro.html",
+      "title": "RPC 基础知识总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/advanced-programmer/20-bad-habits-of-bad-programmers.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/advanced-programmer/meituan-three-year-summary-lesson-10.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/advanced-programmer/programmer-quickly-learn-new-technology.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/advanced-programmer/seven-tips-for-becoming-an-advanced-programmer.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/advanced-programmer/ten-years-of-dachang-growth-road.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/advanced-programmer/the-growth-strategy-of-the-technological-giant.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/advanced-programmer/thinking-about-technology-and-business-after-five-years-of-work.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/byzantine-generals-problem.html",
+      "title": "拜占庭将军问题详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/cap-and-base-theorem.html",
+      "title": "CAP 理论和 BASE 理论解读",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/centralized-and-decentralized.html",
+      "title": "分布式协调详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/consistent-hashing.html",
+      "title": "一致性哈希算法详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/gossip-protocol.html",
+      "title": "Gossip 协议详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/paxos-algorithm.html",
+      "title": "Paxos 算法解读",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/raft-algorithm.html",
+      "title": "Raft 算法解读",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/protocol/zab.html",
+      "title": "ZAB 协议解读",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/interview/how-to-examine-the-technical-ability-of-programmers-in-the-first-test-of-technology.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/interview/my-personal-experience-in-2021.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/interview/screen-candidates-for-packaging.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/interview/some-secrets-about-alibaba-interview.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/interview/summary-of-spring-recruitment.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/interview/technical-preliminary-preparation.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/interview/the-experience-and-thinking-of-an-interview-experienced-by-an-older-programmer.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/interview/the-experience-of-get-offer-from-over-20-big-companies.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/work/32-tips-improving-career.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/work/employee-performance.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/work/get-into-work-mode-quickly-when-you-join-a-company.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/programmer/efficient-book-publishing-and-practice-guide.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/programmer/high-value-certifications-for-programmers.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/programmer/how-do-programmers-publish-a-technical-book.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/programmer/programmer-career-directions.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/personal-experience/8-years-programmer-work-summary.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/personal-experience/four-year-work-in-tencent-summary.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/personal-experience/huawei-od-275-days.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-quality-technical-articles/personal-experience/two-years-of-back-end-develop--experience-in-didi-and-toutiao.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/bigdecimal.html",
+      "title": "BigDecimal 详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/generics-and-wildcards.html",
+      "title": "泛型&通配符详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/java-basic-questions-01.html",
+      "title": "Java 基础常见知识点&面试题总结(上)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/java-basic-questions-02.html",
+      "title": "Java 基础常见知识点&面试题总结(中)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/java-basic-questions-03.html",
+      "title": "Java 基础常见知识点&面试题总结(下)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/java-keyword-summary.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/money-long-vs-bigdecimal.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/proxy.html",
+      "title": "Java 代理模式详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/reflection.html",
+      "title": "Java 反射机制详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/serialization.html",
+      "title": "Java 序列化详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/spi.html",
+      "title": "Java SPI 机制详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/syntactic-sugar.html",
+      "title": "Java 语法糖详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/unsafe.html",
+      "title": "Java 魔法类 Unsafe 详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/basis/why-there-only-value-passing-in-java.html",
+      "title": "为什么 Java 中只有值传递？",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/arrayblockingqueue-source-code.html",
+      "title": "ArrayBlockingQueue 核心源码分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/arraylist-source-code.html",
+      "title": "ArrayList 核心源码+扩容机制分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/concurrent-hash-map-source-code.html",
+      "title": "ConcurrentHashMap 核心源码+底层数据结构分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/copyonwritearraylist-source-code.html",
+      "title": "CopyOnWriteArrayList 核心源码分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/delayqueue-source-code.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/hashmap-source-code.html",
+      "title": "HashMap 核心源码+底层数据结构分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/java-collection-precautions-for-use.html",
+      "title": "Java 集合使用注意事项总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/java-collection-questions-01.html",
+      "title": "Java 集合常见知识点&面试题总结(上)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/java-collection-questions-02.html",
+      "title": "Java 集合常见知识点&面试题总结(下)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/linkedhashmap-source-code.html",
+      "title": "LinkedHashMap 核心源码分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/linkedlist-source-code.html",
+      "title": "LinkedList 核心源码分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/collection/priorityqueue-source-code.html",
+      "title": "PriorityQueue 核心源码分析",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/io/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/io/io-basis.html",
+      "title": "IO 基础知识总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/io/io-design-patterns.html",
+      "title": "IO 设计模式总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/io/io-model.html",
+      "title": "IO 模型详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/io/nio-basis.html",
+      "title": "NIO 核心知识总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/aqs.html",
+      "title": "AQS 详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/atomic-classes.html",
+      "title": "Atomic 原子类总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/cas.html",
+      "title": "CAS 详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/completablefuture-intro.html",
+      "title": "CompletableFuture 详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/java-concurrent-collections.html",
+      "title": "Java 并发容器总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/java-concurrent-questions-01.html",
+      "title": "Java 并发常见知识点&面试题总结（上）",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/java-concurrent-questions-02.html",
+      "title": "Java 并发常见知识点&面试题总结（中）",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/java-concurrent-questions-03.html",
+      "title": "Java 并发常见知识点&面试题总结（下）",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/java-lock.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/java-thread-pool-best-practices.html",
+      "title": "Java 线程池最佳实践",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/java-thread-pool-summary.html",
+      "title": "Java 线程池详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/jmm.html",
+      "title": "JMM（Java 内存模型）详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/optimistic-lock-and-pessimistic-lock.html",
+      "title": "乐观锁和悲观锁详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/reentrantlock.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/threadlocal.html",
+      "title": "ThreadLocal 详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/concurrent/virtual-thread.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java10.html",
+      "title": "Java 10 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java11.html",
+      "title": "Java 11 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java12-13.html",
+      "title": "Java 12 & 13 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java14-15.html",
+      "title": "Java 14 & 15 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java16.html",
+      "title": "Java 16 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java17.html",
+      "title": "Java 17 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java18.html",
+      "title": "Java 18 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java19.html",
+      "title": "Java 19 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java20.html",
+      "title": "Java 20 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java21.html",
+      "title": "Java 21 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java22-23.html",
+      "title": "Java 22 & 23 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java24.html",
+      "title": "Java 24 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java25.html",
+      "title": "Java 25 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java26.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java8-common-new-features.html",
+      "title": "Java8 常用新特性总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java8-tutorial-translate.html",
+      "title": "Java 8 新特性总结（翻译）",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/new-features/java9.html",
+      "title": "Java 9 新特性概览",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/message-queue/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/message-queue/disruptor-questions.html",
+      "title": "Disruptor 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html",
+      "title": "Kafka 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/message-queue/message-queue-interview-questions.html",
+      "title": "消息队列面试准备",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/message-queue/message-queue.html",
+      "title": "消息队列基础知识总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/message-queue/rabbitmq-questions.html",
+      "title": "RabbitMQ 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/high-performance/message-queue/rocketmq-questions.html",
+      "title": "RocketMQ 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/class-file-structure.html",
+      "title": "类文件结构",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/class-loading-process.html",
+      "title": "类加载过程",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/classloader.html",
+      "title": "类加载器",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/jdk-monitoring-and-troubleshooting-tools.html",
+      "title": "JDK 监控和故障处理工具",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/jvm-garbage-collection.html",
+      "title": "JVM 垃圾回收",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/jvm-in-action.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/jvm-interview-questions.html",
+      "title": "⭐JVM 常见面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/jvm-intro.html",
+      "title": "【加餐】大白话带你认识 JVM",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/jvm-parameters-intro.html",
+      "title": "【待完成】最重要的 JVM 参数总结（翻译完善了一半）",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/java/jvm/memory-area.html",
+      "title": "Java 内存区域",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/tools/docker/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/tools/docker/docker-in-action.html",
+      "title": "Docker 实战",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/tools/docker/docker-intro.html",
+      "title": "Docker 核心概念总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/tools/git/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/tools/git/git-intro.html",
+      "title": "Git 核心概念总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/tools/git/github-tips.html",
+      "title": "GitHub 实用小技巧总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/tools/gradle/gradle-core-concepts.html",
+      "title": "Gradle 核心概念总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/tools/maven/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/tools/maven/maven-best-practices.html",
+      "title": "Maven 最佳实践",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/tools/maven/maven-core-concepts.html",
+      "title": "Maven 核心概念总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/basis/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/basis/RESTfulAPI.html",
+      "title": "RestFul API 简明教程",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/basis/naming.html",
+      "title": "代码命名指南",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/basis/refactoring.html",
+      "title": "代码重构指南",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/basis/software-engineering.html",
+      "title": "软件工程简明教程",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/basis/unit-test.html",
+      "title": "单元测试指南",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/netty.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/advantages-and-disadvantages-of-jwt.html",
+      "title": "JWT 优缺点分析以及常见问题解决方案",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/basis-of-authority-certification.html",
+      "title": "认证授权基础概念详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/data-desensitization.html",
+      "title": "数据脱敏方案总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/data-validation.html",
+      "title": "为什么前后端都要做数据校验",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/design-of-authority-system.html",
+      "title": "权限系统设计详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/encryption-algorithms.html",
+      "title": "常见加密算法总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/jwt-intro.html",
+      "title": "JWT 基础概念详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/sentive-words-filter.html",
+      "title": "敏感词过滤方案总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/sso-intro.html",
+      "title": "SSO 单点登录详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/security/why-password-reset-instead-of-retrieval.html",
+      "title": "为什么忘记密码时只能重置，不能告诉你原密码？",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-in-action.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-intro.html",
+      "title": "ZooKeeper 相关概念总结(入门)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-plus.html",
+      "title": "ZooKeeper 相关概念总结(进阶)",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/async.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/ioc-and-aop.html",
+      "title": "IoC & AOP 详解（快速搞懂）",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/spring-boot-auto-assembly-principles.html",
+      "title": "SpringBoot 自动装配原理详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/spring-common-annotations.html",
+      "title": "Spring/Spring Boot 常用注解总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/spring-design-patterns-summary.html",
+      "title": "Spring 中的设计模式详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/spring-knowledge-and-questions-summary.html",
+      "title": "Spring 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/spring-transaction.html",
+      "title": "Spring 事务详解",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/springboot-knowledge-and-questions-summary.html",
+      "title": "SpringBoot 常见知识点&面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/spring/springboot-source-code.html",
+      "title": "",
+      "path": [],
+      "position": 0
+    },
+    {
+      "href": "https://javaguide.cn/system-design/framework/mybatis/mybatis-interview.html",
+      "title": "MyBatis 常见面试题总结",
+      "path": [],
+      "position": 433
+    },
+    {
+      "href": "https://javaguide.cn/timeline/",
+      "title": "更新历史",
+      "path": [],
+      "position": 431
+    },
+    {
+      "href": "https://javaguide.cn/article/",
+      "title": "Guide",
+      "path": [],
+      "position": 432
+    }
+  ],
+  "complete": true,
+  "notes": []
+}

@@ -23,7 +23,10 @@ STUDY_STATUSES: tuple[str, ...] = ("unread", "in_progress", "done", "reviewed")
 
 class ResourceDetail(BaseModel):
     resource: LearningResource
+    can_edit: bool = False
+    knowledge_doc_id: str = ""
     content: str = ""
+    concept: str = ""
     study_status: str = "unread"
     status_updated_at: float | None = None
     goal_id: str = ""
@@ -67,7 +70,10 @@ async def load_resource_detail(
 
     调用方已完成 ACL（get_resource + assert_object_access），这里只做聚合。
     """
-    detail = ResourceDetail(resource=resource, content=resource.content_preview)
+    detail = ResourceDetail(
+        resource=resource.for_reader(user_id), can_edit=resource.user_id == user_id,
+        content="" if resource.href else resource.content_preview,
+    )
     if pg_pool is None:
         status, ts = study_store.get(user_id, resource.resource_id)
         detail.study_status = status
@@ -83,7 +89,8 @@ async def load_resource_detail(
                        EXTRACT(EPOCH FROM r.status_updated_at)::float AS status_updated_at,
                        COALESCE(r.goal_id::text, '') AS goal_id,
                        COALESCE(g.goal_text, '') AS goal_title,
-                       COALESCE(r.concept, '') AS concept
+                       COALESCE(r.concept, '') AS concept,
+                       COALESCE(r.meta->>'knowledge_doc_id', '') AS knowledge_doc_id
                 FROM resources r
                 LEFT JOIN learning_goals g ON g.id = r.goal_id
                 WHERE r.id::text = $1
@@ -97,17 +104,19 @@ async def load_resource_detail(
                 detail.status_updated_at = ts
                 detail.degraded.append("pg:row_missing")
                 return detail
-            detail.content = row["content"] or resource.content_preview
+            detail.content = "" if resource.href else row["content"] or resource.content_preview
             detail.study_status = row["study_status"]
             detail.status_updated_at = row["status_updated_at"]
             detail.goal_id = row["goal_id"]
             detail.goal_title = row["goal_title"]
+            detail.knowledge_doc_id = row["knowledge_doc_id"] if resource.user_id == user_id else ""
             concept = row["concept"]
+            detail.concept = concept
             if concept:
                 count = await conn.fetchval(
                     """
                     SELECT COUNT(*) FROM mistakes
-                    WHERE tenant_id=$1 AND user_id=$2 AND concept=$3 AND status='open'
+                    WHERE tenant_id=$1 AND user_id=$2 AND concept=$3 AND status IN ('open','reviewing')
                     """,
                     tenant_id,
                     user_id,

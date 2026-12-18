@@ -10,17 +10,19 @@ import {
 
 import type { TodayResource } from "./types";
 
-const RESOURCE_ICONS: Record<TodayResource["type"], LucideIcon> = {
-  external_video: PlaySquare,
-  ai_document: FileText,
-  quiz: ClipboardCheck,
-  official_doc: BookOpenText,
-  oer: BookOpenText,
-  user_upload: FileText,
+const RESOURCE_TYPES: Record<TodayResource["type"], { icon: LucideIcon; label: string }> = {
+  external_video: { icon: PlaySquare, label: "视频" },
+  ai_document: { icon: FileText, label: "文档" },
+  quiz: { icon: ClipboardCheck, label: "练习" },
+  official_doc: { icon: BookOpenText, label: "官方文档" },
+  oer: { icon: BookOpenText, label: "延伸阅读" },
+  user_upload: { icon: FileText, label: "个人资料" },
 };
 
 type RecommendedResourcesProps = {
   resources: TodayResource[];
+  allHref: string;
+  total: number;
 };
 
 function isExternalHref(href: string): boolean {
@@ -34,85 +36,57 @@ function resolveResourceHref(resource: TodayResource): string {
   return resource.href;
 }
 
-function ResourceRow({ resource, index }: { resource: TodayResource; index: number }) {
-  const Icon = RESOURCE_ICONS[resource.type];
+function ResourceRow({ resource }: { resource: TodayResource }) {
+  const { icon: Icon, label: type } = RESOURCE_TYPES[resource.type];
   const href = resolveResourceHref(resource);
+  const label = `${type} · ${resource.title}`;
   const className =
-    "group flex min-w-0 items-center gap-3 rounded-2xl py-3 transition-colors hover:bg-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/30";
-  const label = `打开资源：${resource.title}`;
+    "group flex min-h-14 items-center gap-2 rounded-xl px-1 text-sm transition-colors hover:bg-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#303030]/30";
   const content = (
     <>
-      <div className="w-11 shrink-0 text-center">
-        <p className="text-lg font-medium tabular-nums text-[#303030]">
-          {resource.estimatedMinutes}
-        </p>
-        <p className="text-[10px] text-[#747474]">分钟</p>
-      </div>
-      <span
-        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-          index === 0 ? "bg-[#303030] text-white" : "bg-[#ffd85f] text-[#303030]"
-        }`}
-      >
-        <Icon size={15} aria-hidden />
+      <span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:-translate-y-0.5 ${
+        resource.type === "quiz" ? "bg-[#303030] text-white" : "bg-[#ffd85f] text-[#303030]"
+      }`} aria-hidden>
+        <Icon size={16} />
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-xs text-[#747474]" title={resource.sourceLabel}>
-          {resource.sourceLabel}
-        </p>
-        <h3 className="mt-0.5 block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium text-[#303030]" title={resource.title}>
-          {resource.title}
-        </h3>
-      </div>
-      <span className="mr-[5px] inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#898989]/20 text-[#303030] transition-colors group-hover:bg-[#ffd85f]">
-        <ArrowUpRight size={14} aria-hidden />
-      </span>
+      <span className="min-w-0 flex-1 line-clamp-2 leading-5 [overflow-wrap:anywhere]">{resource.title}</span>
+      {resource.estimatedMinutes !== null && (
+        <span className="shrink-0 text-xs tabular-nums text-[#626262]">{resource.estimatedMinutes} 分钟</span>
+      )}
     </>
   );
-  if (isExternalHref(href)) {
-    return (
-      <a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label} className={className}>
-        {content}
-      </a>
-    );
-  }
-  return (
-    <Link href={href} aria-label={label} title={label} className={className}>
-      {content}
-    </Link>
-  );
+  const duration = resource.estimatedMinutes ? `，${resource.estimatedMinutes} 分钟` : "";
+  const props = { href, className, title: label, "aria-label": label + duration };
+  return isExternalHref(href)
+    ? <a {...props} target="_blank" rel="noreferrer">{content}</a>
+    : <Link {...props}>{content}</Link>;
 }
 
-export function RecommendedResources({ resources }: RecommendedResourcesProps) {
+export function RecommendedResources({ resources, allHref, total }: RecommendedResourcesProps) {
   return (
-    <section className="ws-dashboard-card flex min-h-[320px] flex-col p-5 lg:h-full lg:min-h-0">
-      <header className="flex items-center justify-between gap-4">
-        <div>
-          <p className="text-xs text-[#747474]">学习资源</p>
-          <h2 className="mt-1 text-lg font-medium text-[#303030]">今日资源安排</h2>
-        </div>
-        <Link
-          href="/resources"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#898989]/25 bg-white/35 px-3 py-1.5 text-xs text-[#303030] transition-colors hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/25"
-        >
-          查看全部
-          <ArrowUpRight size={13} aria-hidden />
-        </Link>
+    <section className="ws-dashboard-card flex h-[320px] min-h-0 flex-col overflow-hidden p-5 lg:h-full">
+      <header className="flex h-8 shrink-0 items-center justify-between gap-3">
+        <h2 className="text-lg font-medium text-[#303030]">学习资源</h2>
+        {total > 0 && (
+          <Link
+            href={allHref}
+            aria-label={`查看全部 ${total} 份资源`}
+            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-xs text-[#525252] transition-colors hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/25"
+          >
+            查看全部 <ArrowUpRight size={14} aria-hidden />
+          </Link>
+        )}
       </header>
-
-      {resources.length > 0 ? (
-        <ol className="mt-4 grid min-h-0 flex-1 gap-x-5 sm:grid-cols-2">
-          {resources.slice(0, 4).map((resource, index) => {
-            return (
-              <li key={resource.id} className="border-t border-[#898989]/15">
-                <ResourceRow resource={resource} index={index} />
-              </li>
-            );
-          })}
+      {resources.length ? (
+        <ol className="ws-scroll ws-dashboard-scroll mt-3 grid min-h-0 flex-1 auto-rows-max gap-x-5 sm:grid-cols-2">
+          {resources.map((resource) => (
+            <li key={resource.id} className="min-w-0 border-t border-[#898989]/15">
+              <ResourceRow resource={resource} />
+            </li>
+          ))}
         </ol>
       ) : (
-        <div className="mt-4 flex flex-1 items-center justify-center rounded-2xl border border-dashed border-[#898989]/30 px-4 text-center text-sm text-[#747474]">
-          完成一次学习规划后，推荐资源会排入这里。
-        </div>
+        <Link href={allHref} className="m-auto rounded-full bg-[#ffd85f] px-4 py-2 text-sm">查看目标与资料</Link>
       )}
     </section>
   );

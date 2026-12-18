@@ -32,6 +32,8 @@ async def pipeline_node(state: AgentState) -> dict:
         return {"completed": [], "iteration": state.get("iteration", 0) + 1}
 
     units: list[dict] = []
+    confirmed = "\n\n".join(filter(None, [state.get("learner_profile", {}).get("confirmed_context", ""),
+                                                state.get("resource_recommendations", "")]))
     upstream_content = ""
     rollback_budget = ROLLBACK_BUDGET
     i = 0
@@ -69,7 +71,8 @@ async def pipeline_node(state: AgentState) -> dict:
                 # 每次重试前 reset，让前端清掉上一轮失败生成的残留增量
                 emit_delta(writer, task, reset=True)
                 gen_ctx = ctx.model_copy(update={"delta_sink": sink_for(writer, task)})
-            gen = await _run_step(task, upstream_content, issues, skills, gen_ctx)
+            context = confirmed + "\n\n上游资料：\n" + upstream_content if confirmed else upstream_content
+            gen = await _run_step(task, context, issues, skills, gen_ctx)
             _log_diag(
                 "generation_end",
                 task=task,

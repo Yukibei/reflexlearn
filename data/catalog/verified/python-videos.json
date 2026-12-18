@@ -1,0 +1,296 @@
+{
+  "items": [
+    {
+      "key": "datawhale-python-install",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/",
+      "source_title": "课程进度列表 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · Python 环境安装",
+        "summary": "课程安装章节。跟随教程认识解释器与开发环境；工具版本和安装方式以当前官方说明为准。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "环境",
+          "安装"
+        ],
+        "href": "https://www.bilibili.com/video/BV1BV4y147i4",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "datawhale-python-start",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/",
+      "source_title": "课程进度列表 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · Python 入门与编程启航",
+        "summary": "从基础程序认识Python学习方法，结合课程讲解编写并运行第一段代码。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "入门",
+          "编程"
+        ],
+        "href": "https://www.bilibili.com/video/BV1bh4y1w7Co",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "datawhale-python-functions",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/",
+      "source_title": "课程进度列表 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · 数据类型、变量与函数",
+        "summary": "官方进度表将数据类型与操作、变量与函数两个章节指向同一视频，合并收录，不虚构分P或重复计数。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "数据类型",
+          "变量",
+          "函数",
+          "参数",
+          "返回值"
+        ],
+        "href": "https://www.bilibili.com/video/BV1Ju4y1B73m",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "datawhale-python-conditionals",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/",
+      "source_title": "课程进度列表 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · 条件语句",
+        "summary": "用条件表达式和分支处理不同输入，练习比较运算与布尔值的作用。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "条件判断",
+          "if",
+          "分支"
+        ],
+        "href": "https://www.bilibili.com/video/BV1br4y1R7P1",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "datawhale-python-loops",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/",
+      "source_title": "课程进度列表 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · 循环",
+        "summary": "通过重复处理和遍历建立循环结构的直觉，注意结束条件与边界输入。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "循环",
+          "for",
+          "while",
+          "遍历"
+        ],
+        "href": "https://www.bilibili.com/video/BV1Tk4y1c7fX",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "datawhale-python-strings",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/",
+      "source_title": "课程进度列表 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · 字符串",
+        "summary": "围绕字符串操作组织文本处理练习，联系索引、切片与格式化理解输入输出。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "字符串",
+          "索引",
+          "切片",
+          "文本处理"
+        ],
+        "href": "https://www.bilibili.com/video/BV1pH4y1S71T",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "datawhale-python-style",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/",
+      "source_title": "课程进度列表 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · 代码风格",
+        "summary": "通过命名与代码组织改进程序可读性，结合自己的函数练习解释组织方式。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "代码风格",
+          "命名",
+          "函数",
+          "可读性"
+        ],
+        "href": "https://www.bilibili.com/video/BV1Nm4y1T7vi",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "datawhale-python-debug",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/",
+      "source_title": "课程进度列表 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · 程序调试",
+        "summary": "学习定位程序行为与预期之间的差异，先复现并理解问题，再修改实现。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "调试",
+          "错误",
+          "函数",
+          "断点"
+        ],
+        "href": "https://www.bilibili.com/video/BV1jk4y1c78E",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "datawhale-python-course",
+      "source_page": "https://datawhalechina.github.io/learn-python-the-smart-way-v2/Reference/reference/",
+      "source_title": "课程资源 - 聪明办法学 Python 第二版",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "聪明办法学 Python · Python 系列课程",
+        "summary": "Datawhale课程资源页列出的Python系列视频，可作为系统学习入口；具体章节与分P以平台目录为准。",
+        "author": "Datawhale P2S 教学团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "函数",
+          "列表",
+          "字典",
+          "课程"
+        ],
+        "href": "https://www.bilibili.com/video/BV1hv411n7Yg",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://datawhalechina.github.io/learn-python-the-smart-way-v2/Reference/reference/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    }
+  ],
+  "failures": []
+}

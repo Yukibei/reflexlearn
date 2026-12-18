@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { AlertCircle, Check, ExternalLink, Search } from "lucide-react";
 
-import type { ResourceDiscoveryResult } from "@/lib/resourceDiscoveryApi";
+import { recommendationStatus, type ResourceDiscoveryResult } from "@/lib/resourceDiscoveryApi";
 
 export type TutorSearchState =
   | { status: "idle" }
@@ -11,7 +11,7 @@ export type TutorSearchState =
   | { status: "success"; query: string; result: ResourceDiscoveryResult }
   | { status: "error"; query: string; message: string };
 
-const SEARCH_SOURCES = ["B 站", "官方文档", "开放课程"];
+const SEARCH_SOURCES = ["公共目录", "文档与课程", "在线视频"];
 
 export function TutorSearchPanel({ state }: { state: TutorSearchState }) {
   if (state.status === "idle") return null;
@@ -48,9 +48,9 @@ export function TutorSearchPanel({ state }: { state: TutorSearchState }) {
           {state.result.items.slice(0, 4).map((item) => (
             <a
               key={item.resource_id}
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
+              href={item.catalog_id ? `/resources/catalog/${encodeURIComponent(item.catalog_id)}` : item.href}
+              target={item.catalog_id ? undefined : "_blank"}
+              rel={item.catalog_id ? undefined : "noreferrer"}
               className="group grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2.5 text-left"
             >
               <span className="min-w-0">
@@ -75,9 +75,7 @@ export function TutorSearchPanel({ state }: { state: TutorSearchState }) {
           ))}
           <div className="flex items-center justify-between pt-2.5 text-[11px] text-[#898989]">
             <span>
-              {state.result.degraded.length > 0
-                ? `部分来源已降级：${state.result.degraded.join("、")}`
-                : `已整理 ${state.result.items.length} 条真实候选`}
+              {recommendationStatus(state.result) || state.result.context_note || `已整理 ${state.result.items.length} 份资料`}
             </span>
             <Link href="/resources" className="shrink-0 text-[#303030] hover:text-[#77621d]">
               查看资源页

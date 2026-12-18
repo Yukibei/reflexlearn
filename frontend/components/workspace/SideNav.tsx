@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, LogOut, Menu, Settings2, X } from "lucide-react";
+import { LogOut, Menu, ScanFace, X } from "lucide-react";
+import { useAuthSession } from "@/lib/authContext";
+import { useUserHub } from "@/lib/learner/useUserHub";
+import { UserAvatar } from "@/components/learner/UserAvatar";
+import { NotificationBell } from "@/components/learner/NotificationBell";
 
 import { workspaceNavItems } from "@/lib/nav";
 import type { CurrentUser } from "@/lib/types";
@@ -31,6 +35,9 @@ function isActive(pathname: string, href: string): boolean {
 
 export function SideNav({ pathname, user, onLogout }: SideNavProps) {
   const [open, setOpen] = useState(false);
+  const { auth } = useAuthSession();
+  const { account, notifications } = useUserHub(auth.access_token);
+  const details = account?.user_id === user.user_id ? account : null;
 
   useEffect(() => {
     setOpen(false);
@@ -41,7 +48,7 @@ export function SideNav({ pathname, user, onLogout }: SideNavProps) {
       <nav className="flex items-center gap-2" aria-label="工作台导航">
         <Link
           href="/today"
-          className="ws-nav-surface inline-flex h-10 shrink-0 items-center rounded-full px-4 text-sm font-medium text-[#303030] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/40"
+          className="ws-nav-surface inline-flex h-10 shrink-0 items-center rounded-full px-3 text-xs font-medium text-[#303030] transition-colors duration-200 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/40 sm:px-4 sm:text-sm"
         >
           ReflexLearn
         </Link>
@@ -67,39 +74,28 @@ export function SideNav({ pathname, user, onLogout }: SideNavProps) {
           })}
         </div>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Link
             href="/profile"
             className="ws-nav-surface hidden h-10 items-center gap-2 rounded-full px-4 text-sm text-[#303030] transition-colors hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/35 sm:flex"
           >
-            <Settings2 size={15} aria-hidden />
+            <ScanFace size={15} aria-hidden />
             学习画像
           </Link>
+          <NotificationBell key={`${user.tenant_id}:${user.user_id}`} token={auth.access_token} initial={notifications} />
           <Link
-            href="/growth"
-            aria-label="查看学习动态"
-            title="学习动态"
-            className="ws-nav-surface relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[#303030] transition-colors hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/35"
-          >
-            <Bell size={16} aria-hidden />
-          </Link>
-          <Link
-            href="/profile"
-            aria-label={`打开 ${user.user_id} 的学习画像`}
-            title={user.user_id}
+            href="/account"
+            aria-label="个人信息与账号设置"
+            title={details?.display_name || user.user_id}
             className="ws-nav-surface h-10 w-10 overflow-hidden rounded-full p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/35"
           >
-            <img
-              src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=80"
-              alt="学习者头像"
-              className="h-full w-full rounded-full object-cover"
-            />
+            <UserAvatar name={details?.display_name || user.user_id} kind={details?.avatar} image={details?.avatar_image} size={36} />
           </Link>
           <button
             onClick={onLogout}
             aria-label="退出登录"
             title="退出登录"
-            className="ws-nav-surface hidden h-10 w-10 items-center justify-center rounded-full text-[#747474] transition-colors hover:bg-white/80 hover:text-[#303030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/35 xl:inline-flex"
+            className="ws-nav-surface order-last inline-flex h-10 w-10 items-center justify-center rounded-full text-[#747474] transition-colors duration-200 hover:bg-white/80 hover:text-[#303030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#303030]/35"
           >
             <LogOut size={16} aria-hidden />
           </button>
@@ -133,13 +129,6 @@ export function SideNav({ pathname, user, onLogout }: SideNavProps) {
               </Link>
             );
           })}
-          <button
-            onClick={onLogout}
-            className="inline-flex items-center gap-2 rounded-2xl px-3 py-2.5 text-left text-sm text-[#747474] transition-colors hover:bg-white/60 hover:text-[#303030]"
-          >
-            <LogOut size={15} aria-hidden />
-            退出登录
-          </button>
         </div>
       ) : null}
     </header>

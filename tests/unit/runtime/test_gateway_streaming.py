@@ -21,6 +21,7 @@ class _S:
         self.summary_model = kw.get("summary_model", "")
         self.llm_request_timeout_s = kw.get("llm_request_timeout_s", 30.0)
         self.llm_connect_timeout_s = kw.get("llm_connect_timeout_s", 5.0)
+        self.llm_proxy_url = kw.get("llm_proxy_url", "")
         self.enable_llm_generation = kw.get("enable_llm_generation", True)
 
 
@@ -65,7 +66,7 @@ def _fake_stream_httpx(lines, *, raise_on_status=False, raise_mid=False):
             return None
 
     class FakeClient:
-        def __init__(self, *, timeout):
+        def __init__(self, *, timeout, proxy=None):
             calls.append({"timeout": timeout})
 
         async def __aenter__(self):

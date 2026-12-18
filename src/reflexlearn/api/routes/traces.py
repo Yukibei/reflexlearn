@@ -4,7 +4,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends
 
-from reflexlearn.api.deps import get_current_user
+from reflexlearn.api.deps import get_current_user, require_roles
 from reflexlearn.api.service_deps import safe_pg_pool
 from reflexlearn.collaboration.traces import (
     TraceList,
@@ -48,7 +48,7 @@ async def list_traces(
 
 @router.post("/growth/lora-samples/export")
 async def export_growth_lora_samples(
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(require_roles("admin")),
 ) -> ExportResult:
     pg_pool = await safe_pg_pool()
     traces = await get_trace_store().list_for_user(
@@ -67,7 +67,7 @@ async def export_growth_lora_samples(
 
 @router.get("/growth/lora-samples")
 async def list_growth_lora_samples(
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(require_roles("admin")),
 ) -> LoraExportList:
     _ = user
     return list_lora_exports(output_dir=lora_output_dir())

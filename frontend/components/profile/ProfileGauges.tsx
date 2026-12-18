@@ -1,152 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import type { KeyboardEvent } from "react";
+import type { KnowledgeAxis } from "@/lib/learner/types";
+import styles from "@/components/learner/LearnerWorkspace.module.css";
 
-/* 数字滚动：prefers-reduced-motion 时直接落到目标值（globals 只压 CSS 动画，rAF 需自理） */
-export function useCountUp(target: number, durationMs = 900): number {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setValue(target);
-      return;
-    }
-    let raf = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / durationMs);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setValue(Math.round(target * eased));
-      if (t < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, durationMs]);
-  return value;
+const CENTER = 220;
+const RADIUS = 134;
+function point(index: number, count: number, ratio: number) {
+  const angle = -Math.PI / 2 + index * Math.PI * 2 / count;
+  return { x: CENTER + Math.cos(angle) * RADIUS * ratio, y: CENTER + Math.sin(angle) * RADIUS * ratio };
 }
 
-/* mount 下一帧置 true，触发 CSS transition 从零值生长 */
-function useArmed(): boolean {
-  const [armed, setArmed] = useState(false);
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setArmed(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  return armed;
-}
-
-const RING_RADIUS = 52;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-
-export function ProgressRing({
-  percent,
-  label = "整体推进",
-}: {
-  percent: number;
-  label?: string;
+export function KnowledgeRadar({ axes, selected, onSelect }: {
+  axes: KnowledgeAxis[]; selected: number; onSelect: (index: number) => void;
 }) {
-  const clamped = Math.min(100, Math.max(0, Math.round(percent)));
-  const armed = useArmed();
-  const counted = useCountUp(clamped, 1100);
-  const offset = RING_CIRCUMFERENCE * (1 - (armed ? clamped : 0) / 100);
-
+  const count = Math.max(3, axes.length);
+  const hasShape = axes.length >= 3 && axes.every((axis) => axis.level !== null);
+  const polygon = axes.map((axis, index) => {
+    const p = point(index, count, (axis.level ?? 0) / 4);
+    return `${p.x},${p.y}`;
+  }).join(" ");
+  const keyboard = (event: KeyboardEvent<SVGGElement>, index: number) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(index); }
+  };
   return (
-    <figure
-      className="relative flex h-36 w-36 shrink-0 items-center justify-center"
-      role="img"
-      aria-label={`${label} ${clamped}%`}
-    >
-      <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-        <circle
-          cx="60"
-          cy="60"
-          r={RING_RADIUS}
-          fill="none"
-          stroke="rgb(5 26 36 / 0.08)"
-          strokeWidth="7"
-        />
-        <circle
-          cx="60"
-          cy="60"
-          r={RING_RADIUS}
-          fill="none"
-          stroke="var(--ws-navy)"
-          strokeWidth="7"
-          strokeLinecap="round"
-          strokeDasharray={RING_CIRCUMFERENCE}
-          strokeDashoffset={offset}
-          style={{ transition: "stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1)" }}
-        />
+    <figure className={styles.radar} aria-label="当前目标的知识自评雷达图，等级零至四，不代表测评成绩">
+      <svg viewBox="-30 28 500 384" role="group" aria-label="选择知识维度查看自评依据">
+        {[1, 2, 3, 4].map((level) => <polygon key={level} points={Array.from({ length: count }, (_, index) => {
+          const p = point(index, count, level / 4); return `${p.x},${p.y}`;
+        }).join(" ")} fill="none" stroke={"rgb(48 48 48 / .10)"} strokeWidth="1" />)}
+        {Array.from({ length: count }, (_, index) => { const p = point(index, count, 1); return <line key={index} x1={CENTER} y1={CENTER} x2={p.x} y2={p.y} stroke={"rgb(48 48 48 / .08)"} />; })}
+        {hasShape ? <polygon points={polygon} fill="rgb(255 216 95 / .16)" stroke={"#303030"} strokeWidth="2" strokeLinejoin="round" /> : null}
+        {axes.map((axis, index) => {
+          const label = point(index, count, 1.23);
+          const dot = point(index, count, (axis.level ?? 4) / 4);
+          return <g key={axis.concept} className={styles.radarAxis} role="button" tabIndex={0} aria-pressed={index === selected} aria-label={`${axis.concept}：${axis.level === null ? "尚未自评" : axis.level + "级自评"}`} onClick={() => onSelect(index)} onKeyDown={(event) => keyboard(event, index)}>
+            <circle cx={label.x} cy={label.y} r="24" fill="transparent" />
+            <text x={label.x} y={label.y} dominantBaseline="middle" textAnchor="middle" data-active={index === selected}>
+              <title>{axis.concept}</title>{axis.concept.length > 12 ? axis.concept.slice(0, 11) + "…" : axis.concept}
+            </text>
+            <circle cx={dot.x} cy={dot.y} r={index === selected ? 6 : 4} fill={axis.level === null ? "#e3e5e6" : index === selected ? "#ffd85f" : "#303030"} stroke={axis.level === null ? "#898989" : "#303030"} strokeWidth="1.5" strokeDasharray={axis.level === null ? "2 2" : undefined} />
+          </g>;
+        })}
       </svg>
-      <figcaption className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="ws-serif text-4xl leading-none text-[var(--ws-ink)]">
-          {counted}
-          <span className="text-xl">%</span>
-        </span>
-        <span className="mt-1.5 text-[11px] tracking-wide text-slate-500">{label}</span>
-      </figcaption>
     </figure>
-  );
-}
-
-/* 知识掌握度：印刷尺刻度条，依次延迟生长 */
-export function MasteryMeter({
-  name,
-  score,
-  delayMs = 0,
-}: {
-  name: string;
-  score: number;
-  delayMs?: number;
-}) {
-  const percent = Math.min(100, Math.max(0, Math.round(score * 100)));
-  const armed = useArmed();
-
-  return (
-    <div className="group">
-      <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="font-medium text-[var(--ws-ink)]">{name}</span>
-        <span className="ws-serif text-base text-slate-500 transition-colors group-hover:text-[var(--ws-navy)]">
-          {percent}%
-        </span>
-      </div>
-      <div
-        className="ws-ticks mt-2 h-3.5"
-        role="meter"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percent}
-        aria-label={`${name} 掌握度 ${percent}%`}
-      >
-        <div
-          className="h-full bg-[var(--ws-navy)]"
-          style={{
-            width: armed ? `${percent}%` : "0%",
-            transition: `width 1s cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
-/* 档案条目式统计：大号 serif 数字滚动 */
-export function DossierStat({
-  label,
-  value,
-  hint,
-}: {
-  label: string;
-  value: number;
-  hint: string;
-}) {
-  const counted = useCountUp(value);
-  return (
-    <div className="ws-dashboard-card p-4">
-      <p className="text-xs tracking-wide text-slate-500">{label}</p>
-      <p className="ws-serif mt-2 text-4xl leading-none text-[var(--ws-ink)]">{counted}</p>
-      <p className="mt-2 border-t border-dashed border-[var(--ws-line-strong)] pt-2 text-xs leading-5 text-slate-500">
-        {hint}
-      </p>
-    </div>
   );
 }

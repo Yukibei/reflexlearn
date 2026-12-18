@@ -1,0 +1,2036 @@
+{
+  "items": [
+    {
+      "key": "python-intro",
+      "source_page": "https://docs.python.org/zh-cn/3/tutorial/introduction.html",
+      "source_title": "3. Python 速览 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 官方教程：数字、字符串与列表入门",
+        "summary": "通过解释器中的短例子认识数值、字符串、索引、切片与列表，作为编写统计函数前的起点。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "变量",
+          "字符串",
+          "列表",
+          "切片"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/tutorial/introduction.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/tutorial/introduction.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-controlflow",
+      "source_page": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html",
+      "source_title": "4. 更多控制流工具 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 官方教程：条件、循环与函数定义",
+        "summary": "集中阅读if、for、range、函数定义、参数和返回值；把学习记录统计拆成能复用的小函数。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "函数",
+          "参数",
+          "返回值",
+          "循环",
+          "条件判断"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/tutorial/controlflow.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-modules",
+      "source_page": "https://docs.python.org/zh-cn/3/tutorial/modules.html",
+      "source_title": "6. 模块 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 官方教程：模块与导入",
+        "summary": "理解模块、import和主程序入口，用模块组织学习记录处理代码，避免所有功能堆在一个文件里。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "模块",
+          "import",
+          "包",
+          "函数"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/tutorial/modules.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/tutorial/modules.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-io",
+      "source_page": "https://docs.python.org/zh-cn/3/tutorial/inputoutput.html",
+      "source_title": "7. 输入与输出 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 官方教程：输入输出与文件读写",
+        "summary": "学习格式化字符串、文件上下文管理与JSON读写，把统计结果保存为可以再次读取的记录。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "文件",
+          "读写",
+          "JSON",
+          "with",
+          "格式化"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/tutorial/inputoutput.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/tutorial/inputoutput.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-errors",
+      "source_page": "https://docs.python.org/zh-cn/3/tutorial/errors.html",
+      "source_title": "8. 错误和异常 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 官方教程：错误、异常与清理",
+        "summary": "区分语法错误和运行时异常，学习try、except、raise和finally，处理无效输入时保留明确的错误信息。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "异常",
+          "错误处理",
+          "try",
+          "except"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/tutorial/errors.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/tutorial/errors.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-classes",
+      "source_page": "https://docs.python.org/zh-cn/3/tutorial/classes.html",
+      "source_title": "9. 类 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 官方教程：类、实例与对象",
+        "summary": "认识对象、实例属性、方法与继承；在数据和行为确实需要封装时再使用类。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "面向对象",
+          "类",
+          "实例",
+          "继承"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/tutorial/classes.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/tutorial/classes.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-stdlib",
+      "source_page": "https://docs.python.org/zh-cn/3/tutorial/stdlib.html",
+      "source_title": "10. 标准库概览 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 官方教程：标准库概览",
+        "summary": "按实际任务查找操作系统、数学、日期、日志等标准库功能，优先复用语言自带工具。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "标准库",
+          "datetime",
+          "logging",
+          "math"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/tutorial/stdlib.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/tutorial/stdlib.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-venv",
+      "source_page": "https://docs.python.org/zh-cn/3/tutorial/venv.html",
+      "source_title": "12. 虚拟环境和包 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 官方教程：虚拟环境与包管理",
+        "summary": "理解独立环境和依赖的作用，为运行Python学习项目建立可区分的包环境。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "虚拟环境",
+          "依赖",
+          "包管理"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/tutorial/venv.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/tutorial/venv.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-library-json",
+      "source_page": "https://docs.python.org/zh-cn/3/library/json.html",
+      "source_title": "json --- JSON 编码器和解码器 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 标准库：JSON 编码与解码",
+        "summary": "把Python对象与JSON文本互相转换，理解字典、列表与序列化之间的关系。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "JSON",
+          "字典",
+          "序列化"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/library/json.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/library/json.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-library-csv",
+      "source_page": "https://docs.python.org/zh-cn/3/library/csv.html",
+      "source_title": "csv --- CSV 文件读写 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 标准库：CSV 文件读写",
+        "summary": "用标准库读写表格文本，辨别分隔符、表头与字符串字段，衔接学习记录清洗。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "CSV",
+          "文件",
+          "表格"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/library/csv.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/library/csv.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-library-pathlib",
+      "source_page": "https://docs.python.org/zh-cn/3/library/pathlib.html",
+      "source_title": "pathlib --- 面向对象的文件系统路径 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 标准库：面向对象的文件路径",
+        "summary": "用Path组织文件与目录操作，替代手动拼接路径字符串。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "pathlib",
+          "文件路径",
+          "文件"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/library/pathlib.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/library/pathlib.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-library-unittest",
+      "source_page": "https://docs.python.org/zh-cn/3/library/unittest.html",
+      "source_title": "unittest --- 单元测试框架 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 标准库：单元测试与断言",
+        "summary": "围绕正常输入、空输入和异常输入设计可重复的函数检查，理解测试用例与预期结果。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "测试",
+          "unittest",
+          "断言",
+          "函数"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/library/unittest.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/library/unittest.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-library-bisect",
+      "source_page": "https://docs.python.org/zh-cn/3/library/bisect.html",
+      "source_title": "bisect --- 数组二分算法 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 标准库：有序序列的二分查找",
+        "summary": "理解有序列表中的插入位置与二分查找，注意边界和有序性的前提。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "算法",
+          "二分查找",
+          "列表"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/library/bisect.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/library/bisect.html；核对来源页，未转载站外正文。",
+        "topic_id": "computer-science",
+        "level": "基础",
+        "unit_ids": [
+          "algorithms"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "python-library-collections",
+      "source_page": "https://docs.python.org/zh-cn/3/library/collections.html",
+      "source_title": "collections --- 容器数据类型 — Python 3.15.2 文档",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "Python 标准库：专用容器与计数",
+        "summary": "阅读Counter、defaultdict和deque的用途，用现有容器完成频次统计与分组。",
+        "author": "Python 文档贡献者",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "字典",
+          "Counter",
+          "集合",
+          "计数"
+        ],
+        "href": "https://docs.python.org/zh-cn/3/library/collections.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.python.org/zh-cn/3/library/collections.html；核对来源页，未转载站外正文。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-1",
+      "source_page": "https://cs50.harvard.edu/python/weeks/1/",
+      "source_title": "Week 1 Conditionals - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：条件判断",
+        "summary": "CS50P第1讲，围绕条件判断组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "条件判断",
+          "if",
+          "布尔值"
+        ],
+        "href": "https://youtu.be/_b6NgY_pMdw",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/1/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-2",
+      "source_page": "https://cs50.harvard.edu/python/weeks/2/",
+      "source_title": "Week 2 Loops - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：循环与列表",
+        "summary": "CS50P第2讲，围绕循环与列表组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "循环",
+          "for",
+          "while",
+          "列表"
+        ],
+        "href": "https://youtu.be/-7xg8pGcP6w",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/2/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "入门",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-3",
+      "source_page": "https://cs50.harvard.edu/python/weeks/3/",
+      "source_title": "Week 3 Exceptions - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：异常处理",
+        "summary": "CS50P第3讲，围绕异常处理组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "异常",
+          "try",
+          "except"
+        ],
+        "href": "https://youtu.be/LW7g1169v7w",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/3/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-4",
+      "source_page": "https://cs50.harvard.edu/python/weeks/4/",
+      "source_title": "Week 4 Libraries - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：库、模块与命令行",
+        "summary": "CS50P第4讲，围绕库、模块与命令行组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "模块",
+          "函数",
+          "import",
+          "库"
+        ],
+        "href": "https://youtu.be/MztLZWibctI",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/4/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-5",
+      "source_page": "https://cs50.harvard.edu/python/weeks/5/",
+      "source_title": "Week 5 Unit Tests - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：函数单元测试",
+        "summary": "CS50P第5讲，围绕函数单元测试组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "函数",
+          "测试",
+          "pytest",
+          "断言"
+        ],
+        "href": "https://youtu.be/tIrcxwLqzjQ",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/5/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-6",
+      "source_page": "https://cs50.harvard.edu/python/weeks/6/",
+      "source_title": "Week 6 File I/O - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：文件读写",
+        "summary": "CS50P第6讲，围绕文件读写组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "文件",
+          "CSV",
+          "读写"
+        ],
+        "href": "https://youtu.be/KD-Yoel6EVQ",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/6/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [
+          "python-functions"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-7",
+      "source_page": "https://cs50.harvard.edu/python/weeks/7/",
+      "source_title": "Week 7 Regular Expressions - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：正则表达式",
+        "summary": "CS50P第7讲，围绕正则表达式组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "正则表达式",
+          "字符串",
+          "匹配"
+        ],
+        "href": "https://youtu.be/hy3sd9MOAcc",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/7/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "进阶",
+        "unit_ids": [],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-8",
+      "source_page": "https://cs50.harvard.edu/python/weeks/8/",
+      "source_title": "Week 8 Object-Oriented Programming - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：面向对象编程",
+        "summary": "CS50P第8讲，围绕面向对象编程组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "面向对象",
+          "类",
+          "方法"
+        ],
+        "href": "https://youtu.be/e4fwY9ZsxPw",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/8/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "基础",
+        "unit_ids": [],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50p-video-9",
+      "source_page": "https://cs50.harvard.edu/python/weeks/9/",
+      "source_title": "Week 9 Et Cetera - CS50's Introduction to Programming with Python",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50P 课程视频：更多语言特性",
+        "summary": "CS50P第9讲，围绕更多语言特性组织代码讲解。视频来自官方课程页；英文授课，字幕和可访问性以原平台为准。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "Python",
+          "函数",
+          "列表推导式",
+          "生成器",
+          "map"
+        ],
+        "href": "https://youtu.be/6pgodt1mezg",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/python/weeks/9/；官方课程页列出的视频，未验播。",
+        "topic_id": "python",
+        "level": "进阶",
+        "unit_ids": [],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-data",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 数据操作与张量",
+        "summary": "认识张量的创建、索引、形状与运算，联系NumPy数组理解样本和特征的组织方式。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "PyTorch",
+          "数组",
+          "张量",
+          "shape",
+          "索引"
+        ],
+        "href": "https://www.bilibili.com/video/BV1CV411Y7i4",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "numpy-shapes"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-preprocess",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 数据预处理",
+        "summary": "从读取数据到处理缺失值，说明表格预处理怎样为后续张量运算做准备。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "pandas",
+          "数据清洗",
+          "缺失值",
+          "CSV"
+        ],
+        "href": "https://www.bilibili.com/video/BV1CV411Y7i4?p=3",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "pandas-cleaning"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-algebra",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 线性代数",
+        "summary": "用标量、向量、矩阵与张量的运算解释学习任务中的数据形状。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "线性代数",
+          "向量",
+          "矩阵",
+          "PyTorch"
+        ],
+        "href": "https://www.bilibili.com/video/BV1eK4y1U7Qy",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "numpy-shapes"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-axis",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 按特定轴求和",
+        "summary": "聚焦按轴求和与维度保留，在计算前后检查输入输出形状。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "数组",
+          "axis",
+          "求和",
+          "维度",
+          "PyTorch"
+        ],
+        "href": "https://www.bilibili.com/video/BV1eK4y1U7Qy?p=3",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "numpy-shapes"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-matrix",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 矩阵计算与求导",
+        "summary": "理解矩阵与向量求导的基本约定，为反向传播和自动微分建立数学直觉。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "矩阵",
+          "求导",
+          "梯度",
+          "线性代数"
+        ],
+        "href": "https://www.bilibili.com/video/BV1eZ4y1w7PY",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "numpy-shapes"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-autograd",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 自动求导",
+        "summary": "沿计算、记录与反向传播追踪梯度，区分求导结果与参数更新。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "PyTorch",
+          "自动求导",
+          "梯度",
+          "反向传播"
+        ],
+        "href": "https://www.bilibili.com/video/BV1KA411N7Px",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-linear",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 线性回归",
+        "summary": "从特征、标签、参数和均方误差理解线性回归的学习目标。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "机器学习",
+          "线性回归",
+          "损失",
+          "预测"
+        ],
+        "href": "https://www.bilibili.com/video/BV1PX4y1g7KC",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "linear-model"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-optimization",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 基础优化方法",
+        "summary": "认识梯度下降和小批量更新，理解学习率如何影响训练过程。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "梯度下降",
+          "学习率",
+          "优化",
+          "损失"
+        ],
+        "href": "https://www.bilibili.com/video/BV1PX4y1g7KC?p=2",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "linear-model"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-linear-scratch",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 从零实现线性回归",
+        "summary": "顺着数据生成、预测、损失、梯度和更新的顺序阅读线性回归代码。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "PyTorch",
+          "线性回归",
+          "训练循环"
+        ],
+        "href": "https://www.bilibili.com/video/BV1PX4y1g7KC?p=3",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "linear-model"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-linear-concise",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 简洁实现线性回归",
+        "summary": "使用框架数据加载、模型层和优化器表达同一个线性回归训练任务。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "PyTorch",
+          "线性回归",
+          "优化器",
+          "损失"
+        ],
+        "href": "https://www.bilibili.com/video/BV1PX4y1g7KC?p=4",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "linear-model"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-softmax",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · Softmax 回归",
+        "summary": "从多分类输出理解Softmax回归，区分预测类别和类别分数。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "机器学习",
+          "Softmax",
+          "分类",
+          "概率"
+        ],
+        "href": "https://www.bilibili.com/video/BV1K64y1Q7wu",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "model-evaluation"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-loss",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 损失函数",
+        "summary": "比较不同任务中的损失设计，避免把分类误差和回归误差混为一谈。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "损失函数",
+          "交叉熵",
+          "均方误差",
+          "分类"
+        ],
+        "href": "https://www.bilibili.com/video/BV1K64y1Q7wu?p=2",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "linear-model"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-mlp",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 多层感知机",
+        "summary": "从线性层与非线性激活组合认识多层感知机的表达方式。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "神经网络",
+          "多层感知机",
+          "激活函数",
+          "PyTorch"
+        ],
+        "href": "https://www.bilibili.com/video/BV1hh411U7gn?p=2",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-selection",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 模型选择",
+        "summary": "解释训练、验证、测试的分工，理解用验证数据选择模型的原因。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "模型选择",
+          "训练集",
+          "验证集",
+          "测试集"
+        ],
+        "href": "https://www.bilibili.com/video/BV1kX4y1g7jp",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "model-evaluation"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-overfitting",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 欠拟合与过拟合",
+        "summary": "通过模型容量与数据规模比较训练误差和泛化表现。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "欠拟合",
+          "过拟合",
+          "泛化",
+          "模型评估"
+        ],
+        "href": "https://www.bilibili.com/video/BV1kX4y1g7jp?p=2",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "model-evaluation"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-weight-decay",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 权重衰减",
+        "summary": "理解参数惩罚对训练目标的影响，区分模型容量与正则化强度。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "权重衰减",
+          "正则化",
+          "过拟合",
+          "PyTorch"
+        ],
+        "href": "https://www.bilibili.com/video/BV1UK4y1o7dy",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-dropout",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · Dropout",
+        "summary": "理解随机失活在训练和推理时的差异，关联模型泛化与实现细节。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "Dropout",
+          "正则化",
+          "训练模式",
+          "神经网络"
+        ],
+        "href": "https://www.bilibili.com/video/BV1Y5411c7aY",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-models",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 模型构造",
+        "summary": "按层和模块组织网络，理解顺序模型和自定义模型之间的关系。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "PyTorch",
+          "模型",
+          "模块",
+          "Sequential"
+        ],
+        "href": "https://www.bilibili.com/video/BV1AK4y1P7vs",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-parameters",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 参数管理",
+        "summary": "查看模型参数及其组织方式，为初始化、共享与更新参数做准备。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "PyTorch",
+          "参数",
+          "初始化",
+          "神经网络"
+        ],
+        "href": "https://www.bilibili.com/video/BV1AK4y1P7vs?p=2",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-files",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 模型读写文件",
+        "summary": "将参数保存与恢复连接起来，区分模型结构和参数状态。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "PyTorch",
+          "保存模型",
+          "加载模型",
+          "文件"
+        ],
+        "href": "https://www.bilibili.com/video/BV1AK4y1P7vs?p=4",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-attention",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 注意力机制",
+        "summary": "从查询、键和值理解注意力加权，作为学习Transformer和检索模型的概念准备。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "注意力",
+          "查询",
+          "键",
+          "值",
+          "深度学习"
+        ],
+        "href": "https://www.bilibili.com/video/BV1264y1i7R1",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "llm",
+        "level": "进阶",
+        "unit_ids": [
+          "rag-evidence"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-self-attention",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · 自注意力与位置编码",
+        "summary": "解释序列内部信息交互与位置表示，理解自注意力模型的输入结构。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "自注意力",
+          "位置编码",
+          "Transformer",
+          "序列"
+        ],
+        "href": "https://www.bilibili.com/video/BV19o4y1m7mo",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "llm",
+        "level": "进阶",
+        "unit_ids": [
+          "rag-evidence"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-transformer",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · Transformer",
+        "summary": "串联注意力、前馈网络与编码器解码器结构，建立阅读语言模型课程的基础。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "Transformer",
+          "编码器",
+          "解码器",
+          "注意力"
+        ],
+        "href": "https://www.bilibili.com/video/BV1Kq4y1H7FL",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "llm",
+        "level": "进阶",
+        "unit_ids": [
+          "rag-evidence"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-video-bert",
+      "source_page": "https://courses.d2l.ai/zh-v2/",
+      "source_title": "课程安排 - 动手学深度学习课程",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "动手学深度学习 · BERT",
+        "summary": "认识基于Transformer的预训练表示，并区分预训练任务与具体下游任务。",
+        "author": "李沐 / 动手学深度学习课程",
+        "language": "中文",
+        "tags": [
+          "BERT",
+          "预训练",
+          "文本表示",
+          "语言模型"
+        ],
+        "href": "https://www.bilibili.com/video/BV1yU4y1E7Ns",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://courses.d2l.ai/zh-v2/；官方课程页列出的视频，未验播。",
+        "topic_id": "llm",
+        "level": "进阶",
+        "unit_ids": [
+          "rag-evidence"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "numpy-broadcast",
+      "source_page": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+      "source_title": "Broadcasting — NumPy v2.5 Manual",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "NumPy：广播机制",
+        "summary": "比较数组形状兼容规则，通过示意和例子判断运算会怎样扩展维度。",
+        "author": "NumPy 开发者社区",
+        "language": "英文",
+        "tags": [
+          "NumPy",
+          "广播",
+          "shape",
+          "数组"
+        ],
+        "href": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://numpy.org/doc/stable/user/basics.broadcasting.html；核对来源页，未转载站外正文。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "numpy-shapes"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "pandas-selection",
+      "source_page": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html",
+      "source_title": "How do I select a subset of a DataFrame? — pandas 3.1.1 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "pandas：选择表格子集",
+        "summary": "从选列、选行和条件筛选组织DataFrame操作，清洗前先保留可解释的数据范围。",
+        "author": "pandas 开发者社区",
+        "language": "英文",
+        "tags": [
+          "pandas",
+          "DataFrame",
+          "筛选",
+          "数据清洗"
+        ],
+        "href": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html；核对来源页，未转载站外正文。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "pandas-cleaning"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "pandas-summary",
+      "source_page": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html",
+      "source_title": "How to calculate summary statistics — pandas 3.1.1 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "pandas：汇总与分组统计",
+        "summary": "使用均值、聚合和分组描述表格数据，说明每个统计量的分母和业务含义。",
+        "author": "pandas 开发者社区",
+        "language": "英文",
+        "tags": [
+          "pandas",
+          "分组",
+          "聚合",
+          "统计"
+        ],
+        "href": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html；核对来源页，未转载站外正文。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "pandas-cleaning"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "pandas-merge",
+      "source_page": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/08_combine_dataframes.html",
+      "source_title": "How to combine data from multiple tables — pandas 3.1.1 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "pandas：合并多张表格",
+        "summary": "比较concat与merge，关注连接键、重复记录和合并后的行数变化。",
+        "author": "pandas 开发者社区",
+        "language": "英文",
+        "tags": [
+          "pandas",
+          "merge",
+          "concat",
+          "表格"
+        ],
+        "href": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/08_combine_dataframes.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://pandas.pydata.org/docs/getting_started/intro_tutorials/08_combine_dataframes.html；核对来源页，未转载站外正文。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "pandas-cleaning"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-preprocessing",
+      "source_page": "https://zh.d2l.ai/chapter_preliminaries/pandas.html",
+      "source_title": "2.2. 数据预处理 — 动手学深度学习 2.0.0 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "动手学深度学习：数据预处理",
+        "summary": "用pandas读取并处理表格中的缺失项，将清洗后的数据转为模型输入。",
+        "author": "《动手学深度学习》作者团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "pandas",
+          "缺失值",
+          "预处理"
+        ],
+        "href": "https://zh.d2l.ai/chapter_preliminaries/pandas.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://zh.d2l.ai/chapter_preliminaries/pandas.html；核对来源页，未转载站外正文。",
+        "topic_id": "data-math",
+        "level": "基础",
+        "unit_ids": [
+          "pandas-cleaning"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-autograd",
+      "source_page": "https://zh.d2l.ai/chapter_preliminaries/autograd.html",
+      "source_title": "2.5. 自动微分 — 动手学深度学习 2.0.0 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "动手学深度学习：自动微分",
+        "summary": "通过跟踪计算图、反向传播与梯度累积阅读自动微分代码。",
+        "author": "《动手学深度学习》作者团队",
+        "language": "中文",
+        "tags": [
+          "PyTorch",
+          "自动求导",
+          "梯度",
+          "计算图"
+        ],
+        "href": "https://zh.d2l.ai/chapter_preliminaries/autograd.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://zh.d2l.ai/chapter_preliminaries/autograd.html；核对来源页，未转载站外正文。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-linear-scratch",
+      "source_page": "https://zh.d2l.ai/chapter_linear-networks/linear-regression-scratch.html",
+      "source_title": "3.2. 线性回归的从零开始实现 — 动手学深度学习 2.0.0 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "动手学深度学习：从零实现线性回归",
+        "summary": "把数据读取、模型、损失和参数更新连成一个可逐步解释的训练循环。",
+        "author": "《动手学深度学习》作者团队",
+        "language": "中文",
+        "tags": [
+          "Python",
+          "线性回归",
+          "训练循环",
+          "梯度下降"
+        ],
+        "href": "https://zh.d2l.ai/chapter_linear-networks/linear-regression-scratch.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://zh.d2l.ai/chapter_linear-networks/linear-regression-scratch.html；核对来源页，未转载站外正文。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "linear-model"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-overfitting",
+      "source_page": "https://zh.d2l.ai/chapter_multilayer-perceptrons/underfit-overfit.html",
+      "source_title": "4.4. 模型选择、欠拟合和过拟合 — 动手学深度学习 2.0.0 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "动手学深度学习：模型选择、欠拟合和过拟合",
+        "summary": "对照训练误差、泛化误差与数据划分解释模型容量和模型选择。",
+        "author": "《动手学深度学习》作者团队",
+        "language": "中文",
+        "tags": [
+          "过拟合",
+          "欠拟合",
+          "模型选择",
+          "验证集"
+        ],
+        "href": "https://zh.d2l.ai/chapter_multilayer-perceptrons/underfit-overfit.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://zh.d2l.ai/chapter_multilayer-perceptrons/underfit-overfit.html；核对来源页，未转载站外正文。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "model-evaluation"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-attention",
+      "source_page": "https://zh.d2l.ai/chapter_attention-mechanisms/attention-cues.html",
+      "source_title": "10.1. 注意力提示 — 动手学深度学习 2.0.0 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "动手学深度学习：注意力提示",
+        "summary": "从注意力的直觉进入查询、键和值的概念，再与后续自注意力章节衔接。",
+        "author": "《动手学深度学习》作者团队",
+        "language": "中文",
+        "tags": [
+          "注意力",
+          "查询",
+          "键",
+          "值"
+        ],
+        "href": "https://zh.d2l.ai/chapter_attention-mechanisms/attention-cues.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://zh.d2l.ai/chapter_attention-mechanisms/attention-cues.html；核对来源页，未转载站外正文。",
+        "topic_id": "llm",
+        "level": "进阶",
+        "unit_ids": [
+          "rag-evidence"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "d2l-transformer",
+      "source_page": "https://zh.d2l.ai/chapter_attention-mechanisms/transformer.html",
+      "source_title": "10.7. Transformer — 动手学深度学习 2.0.0 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "动手学深度学习：Transformer",
+        "summary": "按编码器、解码器、残差与注意力结构阅读Transformer的解释和代码。",
+        "author": "《动手学深度学习》作者团队",
+        "language": "中文",
+        "tags": [
+          "Transformer",
+          "编码器",
+          "解码器",
+          "自注意力"
+        ],
+        "href": "https://zh.d2l.ai/chapter_attention-mechanisms/transformer.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://zh.d2l.ai/chapter_attention-mechanisms/transformer.html；核对来源页，未转载站外正文。",
+        "topic_id": "llm",
+        "level": "进阶",
+        "unit_ids": [
+          "rag-evidence"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "sklearn-preprocess",
+      "source_page": "https://scikit-learn.org/stable/modules/preprocessing.html",
+      "source_title": "8.3. Preprocessing data — scikit-learn 1.9.1 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "scikit-learn：数据预处理",
+        "summary": "比较标准化、编码与缺失值处理的用途，预处理参数只在训练数据上拟合。",
+        "author": "scikit-learn 开发者社区",
+        "language": "英文",
+        "tags": [
+          "机器学习",
+          "预处理",
+          "标准化",
+          "数据泄漏"
+        ],
+        "href": "https://scikit-learn.org/stable/modules/preprocessing.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://scikit-learn.org/stable/modules/preprocessing.html；核对来源页，未转载站外正文。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "model-evaluation"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "pytorch-autograd",
+      "source_page": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
+      "source_title": "Automatic Differentiation with torch.autograd — PyTorch Tutorials 2.15.0+cu132 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "PyTorch：自动微分基础",
+        "summary": "通过requires_grad、计算图和backward学习梯度的计算与累积。",
+        "author": "PyTorch 教程贡献者",
+        "language": "英文",
+        "tags": [
+          "PyTorch",
+          "自动求导",
+          "backward",
+          "梯度"
+        ],
+        "href": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html；核对来源页，未转载站外正文。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "pytorch-optimization",
+      "source_page": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+      "source_title": "Optimizing Model Parameters — PyTorch Tutorials 2.15.0+cu132 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "PyTorch：训练与参数优化",
+        "summary": "将损失函数、清空梯度、反向传播和优化器更新组织为训练循环。",
+        "author": "PyTorch 教程贡献者",
+        "language": "英文",
+        "tags": [
+          "PyTorch",
+          "训练循环",
+          "损失",
+          "优化器"
+        ],
+        "href": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html；核对来源页，未转载站外正文。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "pytorch-save",
+      "source_page": "https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html",
+      "source_title": "Save and Load the Model — PyTorch Tutorials 2.15.0+cu132 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "PyTorch：保存与加载模型",
+        "summary": "学习state_dict的保存、加载及推理前的模式切换，区分训练记录和模型参数。",
+        "author": "PyTorch 教程贡献者",
+        "language": "英文",
+        "tags": [
+          "PyTorch",
+          "state_dict",
+          "保存模型",
+          "推理"
+        ],
+        "href": "https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html；核对来源页，未转载站外正文。",
+        "topic_id": "deep-learning",
+        "level": "进阶",
+        "unit_ids": [
+          "pytorch-training"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "sklearn-metrics",
+      "source_page": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "source_title": "3.4. Metrics and scoring: quantifying the quality of predictions — scikit-learn 1.9.1 documentation",
+      "checked_at": "2026-11-09",
+      "verification": "official_page",
+      "value": {
+        "catalog_id": "",
+        "type": "official_doc",
+        "title": "scikit-learn：模型评估与评分",
+        "summary": "按分类或回归任务选择指标，查阅评分定义和注意事项，避免只报告一个未经解释的分数。",
+        "author": "scikit-learn 开发者社区",
+        "language": "英文",
+        "tags": [
+          "机器学习",
+          "模型评估",
+          "准确率",
+          "回归",
+          "指标"
+        ],
+        "href": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://scikit-learn.org/stable/modules/model_evaluation.html；核对来源页，未转载站外正文。",
+        "topic_id": "machine-learning",
+        "level": "基础",
+        "unit_ids": [
+          "model-evaluation"
+        ],
+        "expected_version": null
+      }
+    },
+    {
+      "key": "cs50x-algorithms-video",
+      "source_page": "https://cs50.harvard.edu/x/2026/weeks/3/",
+      "source_title": "Week 3 Algorithms - CS50x 2026",
+      "checked_at": "2026-11-09",
+      "verification": "official_course_listing",
+      "value": {
+        "catalog_id": "",
+        "type": "external_video",
+        "title": "CS50x 课程视频：搜索、排序与复杂度",
+        "summary": "用线性查找、二分查找和排序建立算法复杂度的直觉。英文课程，原平台提供播放入口。",
+        "author": "Harvard CS50",
+        "language": "英文",
+        "tags": [
+          "算法",
+          "二分查找",
+          "排序",
+          "复杂度"
+        ],
+        "href": "https://youtu.be/6Svu_ae5ebk",
+        "content": "",
+        "estimated_minutes": null,
+        "source_published_at": null,
+        "version_note": "来源核对 2026-11-09：https://cs50.harvard.edu/x/2026/weeks/3/；官方课程页列出的视频，未验播。",
+        "topic_id": "computer-science",
+        "level": "入门",
+        "unit_ids": [
+          "algorithms"
+        ],
+        "expected_version": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "key": "numpy-indexing",
+      "source_page": "https://numpy.org/doc/stable/user/basics.indexing.html",
+      "reason": "ReadTimeout"
+    }
+  ]
+}

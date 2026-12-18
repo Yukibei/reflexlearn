@@ -16,6 +16,8 @@ from reflexlearn.api.upload_guard import read_validated_upload, validate_visibil
 from reflexlearn.common.auth import CurrentUser
 from reflexlearn.common.config import get_settings
 from reflexlearn.data_engineering.ingest import ingest_document
+from reflexlearn.learning.knowledge.identity import document_id
+from reflexlearn.learning.knowledge.processing import store_document
 from reflexlearn.security.audit import AuditEvent, AuditLog
 from reflexlearn.security.uploads import ACCEPTED, REJECTED, UploadQuarantineStore, scan_upload
 
@@ -27,7 +29,7 @@ logger = logging.getLogger(__name__)
 async def upload_knowledge(
     file: UploadFile = File(...),
     course_id: str = Form(""),
-    visibility: str = Form("public"),
+    visibility: str = Form("private"),
     title: str = Form(""),
     enable_contextual: bool = Form(False),
     enable_graph_build: bool = Form(False),
@@ -39,6 +41,8 @@ async def upload_knowledge(
     raw = upload.raw
     filename = upload.filename
     pool = await safe_pg_pool()
+    if pool is None:
+        raise HTTPException(503, "资料暂时无法保存，请稍后重新上传")
 
     # W3-D：隔离区扫描——拒绝可执行/危险 HTML 内容（占位规则引擎，非企业级杀毒）
     if settings.enable_upload_quarantine:
@@ -69,11 +73,18 @@ async def upload_knowledge(
 
     # enable_kafka：先投异步增量链路；broker 不可用则降级同步（降级铁律，用户仍立即得结果）
     if settings.enable_kafka:
-        from reflexlearn.data_engineering.ingest import _doc_id
         from reflexlearn.data_engineering.kafka_io import enqueue_document
 
+        doc_id = document_id(user.tenant_id, user.user_id, course_id, filename, raw, visibility)
+        stored = await store_document(
+            pool, doc_id=doc_id, title=title or filename, filename=filename, user_id=user.user_id,
+            tenant_id=user.tenant_id, course_id=course_id, visibility=visibility, status="queued",
+            message="资料已进入处理队列，完成后可阅读。",
+        )
+        if not stored:
+            raise HTTPException(503, "资料暂时无法保存，请稍后重新上传")
         queued = await enqueue_document(
-            doc_id=_doc_id(user.tenant_id, course_id, filename),
+            doc_id=doc_id,
             filename=filename,
             raw=raw,
             course_id=course_id,

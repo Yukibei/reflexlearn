@@ -1,4 +1,5 @@
-import { apiJson } from "@/lib/apiClient";
+import { apiJson, authFetch } from "@/lib/apiClient";
+import { FORMATS } from "@/lib/learner/types";
 import type {
   TodayResource,
   TodayResourceView,
@@ -12,13 +13,29 @@ import type {
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "/api";
 
-export async function getTodaySummary(token: string): Promise<TodaySummaryView> {
-  const summary = await apiJson<TodaySummary>(`${API_BASE}/today`, token);
+export async function getTodaySummary(token: string, signal?: AbortSignal): Promise<TodaySummaryView> {
+  const summary = await apiJson<TodaySummary>(`${API_BASE}/today`, token, {
+    signal, cache: "no-store",
+  });
   return mapTodaySummary(summary);
+}
+
+export async function selectTodayGoal(token: string, spaceId: string): Promise<void> {
+  const response = await authFetch(`${API_BASE}/today/goal`, token, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ space_id: Number(spaceId) }),
+  });
+  if (!response.ok) {
+    throw new Error(response.status === 404
+      ? "这个目标已不可选，请刷新后重试。"
+      : "学习主线未能保存，请重试。");
+  }
 }
 
 export function mapTodaySummary(summary: TodaySummary): TodaySummaryView {
   return {
+    overview: summary.overview,
     userId: summary.user_id,
     greeting: summary.greeting,
     currentGoal: summary.current_goal,
@@ -36,14 +53,29 @@ export function mapTodaySummary(summary: TodaySummary): TodaySummaryView {
     pathRecommendation: summary.path_recommendation,
     resources: summary.resources.map(mapTodayResource),
     tutorPrompt: summary.tutor_prompt,
-    quickActions: summary.quick_actions.map(mapQuickAction),
+    quickActions: summary.quick_actions.map((action, index) => {
+      const mapped = mapQuickAction(action, index);
+      if (mapped.icon !== "practice") return mapped;
+      const topic = summary.overview.current_node?.title;
+      return { ...mapped, description: topic ? `围绕“${topic}”出题` : "与导师讨论练习主题",
+        href: topic ? `/chat?action=practice&topic=${encodeURIComponent(topic)}` : "/chat",
+      };
+    }),
+    goalProfile: {
+      formats: summary.goal_profile.formats.flatMap((code) => {
+        const format = FORMATS.find((option) => option.value === code);
+        return format ? [format.label] : [];
+      }),
+      weeklyMinutes: summary.goal_profile.weekly_minutes,
+      assessments: summary.goal_profile.assessments,
+    },
     profileSignals: summary.profile_signals,
     reviewQueue: summary.review_queue.map(mapTodayReviewItem),
     degraded: summary.degraded,
   };
 }
 
-function mapQuickAction(action: TodayProfileSignal, index: number): TodayQuickActionView {
+function mapQuickAction(action: Pick<TodayProfileSignal, "label" | "value">, index: number): TodayQuickActionView {
   const iconByHref: Record<string, TodayQuickActionView["icon"]> = {
     "/knowledge": "upload",
     "/mistakes": "mistake",
@@ -87,6 +119,7 @@ function mapTodayResource(resource: TodayResource): TodayResourceView {
 
 function mapTodayReviewItem(item: TodayReviewItem): TodayReviewItemView {
   return {
+    mistakeId: item.mistake_id,
     topic: item.topic,
     reason: item.reason,
     dueLabel: item.due_label,

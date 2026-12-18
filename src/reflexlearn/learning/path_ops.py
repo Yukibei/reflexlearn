@@ -16,7 +16,8 @@ from reflexlearn.learning.path_models import (
     PathOpResult,
     PathOwnershipError,
 )
-from reflexlearn.learning.path_resources import merge_resources, resources_by_concept, resources_by_id
+from reflexlearn.learning.goals.reader import list_goal_summaries, read_goal_detail
+from reflexlearn.learning.path_models import PathItemResource
 
 logger = logging.getLogger(__name__)
 
@@ -24,60 +25,22 @@ ALLOWED_ITEM_STATUSES = ("not_started", "in_progress", "done")
 
 
 async def load_active_path_items(*, user_id: str, tenant_id: str, pg_pool) -> list[PathItemView]:
-    """当前活跃目标的最新路径节点（sequence 升序）；无 PG/无路径返回空。"""
     if pg_pool is None:
         return []
     try:
-        async with pg_pool.acquire() as conn:
-            path_id = await conn.fetchval(
-                """
-                SELECT lp.id FROM learning_paths lp
-                JOIN learning_goals lg ON lg.id = lp.goal_id
-                WHERE lg.user_id=$1 AND lg.tenant_id=$2 AND COALESCE(lg.status,'active')='active'
-                ORDER BY lg.created_at DESC, lp.id DESC
-                LIMIT 1
-                """,
-                user_id,
-                tenant_id,
-            )
-            if path_id is None:
-                return []
-            rows = await conn.fetch(
-                """
-                SELECT id, sequence, concept, objective, rationale,
-                       COALESCE(mastery_status, 'not_started') AS mastery_status,
-                       COALESCE(resource_id::text, '') AS pinned_resource_id
-                FROM path_items WHERE path_id=$1
-                ORDER BY sequence, id
-                """,
-                path_id,
-            )
-            # 节点按 concept 自动关联资源（批量查一次，内存分组）：让路径每一步
-            # 有具体资源支撑，无需手动绑定。匹配不上的泛节点（如「建立直觉」）资源为空。
-            concepts = [str(row["concept"]) for row in rows if row["concept"]]
-            by_concept = await resources_by_concept(
-                conn, concepts, user_id=user_id, tenant_id=tenant_id
-            )
-            # 用户显式绑定的资源（path_items.resource_id）：置顶 + 标 pinned
-            pinned_ids = [str(row["pinned_resource_id"]) for row in rows if row["pinned_resource_id"]]
-            pinned_map = await resources_by_id(conn, pinned_ids)
-        return [
-            PathItemView(
-                item_id=int(row["id"]),
-                sequence=int(row["sequence"] or 0),
-                concept=str(row["concept"] or ""),
-                objective=str(row["objective"] or ""),
-                rationale=str(row["rationale"] or ""),
-                mastery_status=str(row["mastery_status"]),
-                resources=merge_resources(
-                    pinned_map.get(str(row["pinned_resource_id"])),
-                    by_concept.get(str(row["concept"] or ""), []),
-                ),
-            )
-            for row in rows
-        ]
+        goals = await list_goal_summaries(pg_pool, user_id=user_id, tenant_id=tenant_id)
+        selected = next((goal for goal in goals.items if goal.is_current), None)
+        detail = await read_goal_detail(pg_pool, selected.space_id) if selected else None
+        if detail is None:
+            return []
+        return [PathItemView(
+            item_id=step.item_id, sequence=step.sequence, concept=step.concept,
+            objective=step.objective, rationale=step.rationale, mastery_status=step.mastery_status,
+            resources=[PathItemResource(resource_id=item.resource_id, title=item.title, type=item.type)
+                       for item in step.resources],
+        ) for step in detail.steps if step.item_id is not None]
     except Exception as exc:
-        logger.info("active path items degraded: %s", exc)
+        logger.info("active path items unavailable: %s", exc)
         return []
 
 
@@ -129,19 +92,26 @@ async def update_item_status(
     user_id: str,
     tenant_id: str,
     pg_pool,
+    note: str = "",
+    resource_ids: list[str] | None = None,
 ) -> PathOpResult:
-    """更新节点掌握状态并重算目标 progress。403/404 由调用方按异常转码。"""
+    """节点完成与自评反馈、所选资源状态和目标进度原子保存。"""
+    from reflexlearn.learning.nodes.completion import record_feedback
+
+    if status not in ALLOWED_ITEM_STATUSES:
+        raise ValueError("未知节点状态")
     if pg_pool is None:
         return PathOpResult(ok=False, item_id=item_id, degraded=["pg:unavailable"])
     try:
         async with pg_pool.acquire() as conn:
             path_id = await _owned_path_id(conn, item_id, user_id=user_id, tenant_id=tenant_id)
-            await conn.execute(
-                "UPDATE path_items SET mastery_status=$2 WHERE id=$1",
-                item_id,
-                status,
-            )
-            progress, done, total = await _recalc_goal_progress(conn, path_id)
+            async with conn.transaction():
+                await conn.execute("SELECT id FROM path_items WHERE path_id=$1 ORDER BY id FOR UPDATE", path_id)
+                await record_feedback(conn, item_id, status, note, resource_ids or [])
+                await conn.execute(
+                    "UPDATE path_items SET mastery_status=$2 WHERE id=$1", item_id, status,
+                )
+                progress, done, total = await _recalc_goal_progress(conn, path_id)
         return PathOpResult(
             ok=True,
             item_id=item_id,
@@ -150,7 +120,7 @@ async def update_item_status(
             done_items=done,
             total_items=total,
         )
-    except (LookupError, PathOwnershipError):
+    except (LookupError, PathOwnershipError, ValueError):
         raise
     except Exception as exc:
         logger.info("path item status degraded: %s", exc)

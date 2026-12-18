@@ -39,9 +39,7 @@ DEBATE_KEYWORDS = (
 
 
 def _infer_collab_mode(goal: str, llm_mode: Optional[str], tasks: list) -> str:
-    """判定协作模式：LLM 显式合法值优先；否则 goal 命中辩论关键词 → debate
-    （对单一议题的正反交锋，不要求任务数，且优先于 pipeline——「对立/取舍」意图
-    比「循序渐进」更窄更强）；命中强依赖关键词且任务数≥2 → pipeline；默认 central。"""
+    """议题对比优先于步骤依赖；只有多任务才使用流水线。"""
     if llm_mode in {"central", "pipeline", "debate"}:
         return llm_mode
     goal_lower = (goal or "").lower()
@@ -68,7 +66,8 @@ async def planner_node(state: AgentState) -> dict:
     llm_mode: Optional[str] = None
     if settings.enable_llm_planner:
         plan, llm_mode = await _plan_with_llm(
-            goal, profile, state.get("reflections", []), llm, state.get("summary_layers", [])
+            goal, profile, state.get("reflections", []), llm, state.get("summary_layers", []),
+            state.get("resource_recommendations", ""),
         )
     if not plan:
         plan = _fallback_plan(goal, profile, type_hints=type_hints)
@@ -81,8 +80,7 @@ async def planner_node(state: AgentState) -> dict:
     if collab_mode is None:
         collab_mode = _infer_collab_mode(goal, llm_mode, plan)
     result = {"plan": tasks, "collab_mode": collab_mode, "iteration": state.get("iteration", 0) + 1}
-    # 仅辩论模式注入 conflict 点火 gate→debate→judge 链路；其它模式不写该 key，
-    # 保持 central / pipeline 流的 state 与改造前逐字节一致。
+    # 辩论议题通过 conflict 进入 gate→debate→judge。
     if collab_mode == "debate":
         result["conflict"] = _build_debate_conflict(goal, profile)
     return result
@@ -94,6 +92,7 @@ async def _plan_with_llm(
     reflections: list[dict],
     llm,
     summary_layers: list[str] | None = None,
+    resource_recommendations: str = "",
 ) -> tuple[list[PlanItem], Optional[str]]:
     if llm is None:
         return [], None
@@ -105,6 +104,9 @@ async def _plan_with_llm(
         "只输出 JSON，格式为 {\"tasks\": [...]}。"
         "tasks 中每项必须包含 type、concept_ids、difficulty、style_hint、constraints。"
         "type 只能使用 doc、quiz、mindmap、code、reading、video。"
+        "learner_profile.confirmed_context 是用户确认的基础、偏好与时间约束，优先据此安排难度和任务，"
+        "并在约束中说明对应依据；其中0至4等级是自评，不得当成测验成绩。"
+        "resource_recommendations 是可选的真实目录及排序依据，不是原文证据，也不代表已保存或绑定。"
     )
     summary_ctx = get_context(summary_layers or [])
     if summary_ctx:
@@ -122,6 +124,7 @@ async def _plan_with_llm(
                     "learning_goal": goal,
                     "learner_profile": profile,
                     "reflections": reflections[:3],
+                    "resource_recommendations": resource_recommendations,
                 },
                 ensure_ascii=False,
             ),
@@ -188,10 +191,7 @@ def _fallback_plan(
     *,
     type_hints: list[str] | None = None,
 ) -> list[PlanItem]:
-    """无 LLM / LLM 失败时的规则规划：围绕目标产出一套多模态基础资源
-    （文档 + 导图 + 练习 + 代码 + 拓展阅读 + 视频脚本，覆盖全部 6 种资源类型）。
-    既保证离线可用与鲁棒降级，也让流水线协作与多模态卡片在无凭证环境下
-    仍可端到端体验，并满足「≥5 种资源」的 P0 硬指标（含多模态视频 / 动画）。"""
+    """模型不可用时按已有规则安排资源任务；规则规划不代表已生成或核验内容。"""
     hints = _resource_type_hints(type_hints)
     if hints:
         return [_hinted_item(None, type_hint, goal, profile) for type_hint in hints]

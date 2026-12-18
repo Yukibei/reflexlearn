@@ -10,6 +10,6 @@ cd_root
 
 {
   log_header "start_bigdata"
-  "$(docker_cmd)" compose --profile bigdata up -d
-  "$(docker_cmd)" compose --profile bigdata ps
+  dev_compose --profile bigdata up -d
+  dev_compose --profile bigdata ps
 } 2>&1 | tee -a "$LOG_DIR/start_bigdata.log"
