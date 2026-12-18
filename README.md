@@ -1,12 +1,17 @@
 # ReflexLearn
 
-**多智能体个性化学习平台** · [本地启动](#本地启动) · [系统架构](#系统架构) · [第三方声明](docs/third-party.md)
+[![CI](https://github.com/Yukibei/reflexlearn/actions/workflows/ci.yml/badge.svg)](https://github.com/Yukibei/reflexlearn/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)](pyproject.toml)
+[![Next.js](https://img.shields.io/badge/Next.js-15.4-black)](frontend/package.json)
+[![MIT](https://img.shields.io/badge/License-MIT-287D61)](LICENSE)
 
-从一个具体的学习目标出发，ReflexLearn 将学习画像、阶段任务、课程资料和错题复盘串在一起。学习者可以在同一条路径里查看下一步、向导师提问，并记录哪些知识点还需要练习。
+**ReflexLearn 是一款多智能体个性化学习平台。** 学习者设定目标、每周可用时间和知识基础，系统将目标拆成阶段任务，匹配资料，并把练习、错题和复盘记录关联到学习路径。
 
-![学习路径界面](frontend/public/landing/learning-path.png)
+[本地启动](#本地启动) · [系统架构](#系统架构) · [评测与复现](docs/评测与复现.md) · [参与贡献](CONTRIBUTING.md)
 
 ## 学习流程
+
+假设你每周有 10 小时，想用 Python 写一个文件统计工具。你可以从分支和循环开始，逐步练习集合、文件读写和异常处理。遇到编码错误时，可以在当前任务里请导师讲解，记录出错的输入，再用同一组文件验证修正结果。
 
 | 场景 | 操作 |
 | --- | --- |
@@ -55,6 +60,10 @@ bash scripts/stop_all.sh
 
 ## 系统架构
 
+- **任务编排** · LangGraph 组织规划、生成、检查与重规划。生成结果未通过检查时，系统保留反馈供下一轮调整。
+- **资料检索** · 关键词检索用于定位术语和函数名，向量检索用于匹配语义相关的资料。启用 Neo4j 后还可以利用概念间的先修关系。
+- **学习记录** · 目标、学习画像、阶段进度与错题由学习服务管理，前端通过同源 API 访问。
+
 ```mermaid
 flowchart LR
     UI["Next.js · React"] -->|/api| API["FastAPI"]
@@ -75,6 +84,10 @@ flowchart LR
 | [data/catalog](data/catalog/) | 课程来源、目录和核对记录 |
 | [deploy](deploy/) 与 [scripts](scripts/) | 环境配置、初始化和服务管理 |
 | [tests](tests/) | 后端与流程测试 |
+
+## 参与贡献
+
+欢迎提交可复现的检索案例、学习路径反馈或界面改进。提交前请阅读[贡献指南](CONTRIBUTING.md)。已有评测的样本、命令与适用范围见[评测与复现](docs/评测与复现.md)。
 
 ## 许可
 
