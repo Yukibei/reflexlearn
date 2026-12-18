@@ -7,6 +7,36 @@
 
 **ReflexLearn 是一款多智能体个性化学习平台。** 学习者设定目标、每周可用时间和知识基础，系统将目标拆成阶段任务，匹配资料，并把练习、错题和复盘记录关联到学习路径。
 
+## 产品预览
+
+点击首页截图观看产品视频。
+
+<p align="center">
+  <a href="assets/ReflexLearn-index.mp4">
+    <img src="assets/screenshots/ReflexLearn-index.png" alt="ReflexLearn 首页，展示学习工作台入口" width="100%">
+  </a>
+</p>
+
+| 学习路径 | 目标详情 |
+| --- | --- |
+| <img src="assets/screenshots/ReflexLearn-plan.png" alt="学习路径阶段与学习资料" width="100%"> | <img src="assets/screenshots/ReflexLearn-space.png" alt="目标详情与阶段进度" width="100%"> |
+
+| 学习空间 | 今日学习 |
+| --- | --- |
+| <img src="assets/screenshots/ReflexLearn-spaces.png" alt="学习空间列表" width="100%"> | <img src="assets/screenshots/ReflexLearn-today.png" alt="今日学习任务" width="100%"> |
+
+| 资源库 | 错题复盘 |
+| --- | --- |
+| <img src="assets/screenshots/ReflexLearn-resources.png" alt="学习资源列表" width="100%"> | <img src="assets/screenshots/ReflexLearn-mistakes.png" alt="错题复盘与错因分析" width="100%"> |
+
+| 学习画像 | 成长档案 |
+| --- | --- |
+| <img src="assets/screenshots/ReflexLearn-profile.png" alt="学习画像与学习偏好" width="100%"> | <img src="assets/screenshots/ReflexLearn-growth.png" alt="成长档案与学习记录" width="100%"> |
+
+| AI 导师 |
+| --- |
+| <img src="assets/screenshots/ReflexLearn-chat.png" alt="AI 导师对话界面" width="100%"> |
+
 [本地启动](#本地启动) · [系统架构](#系统架构) · [评测与复现](docs/评测与复现.md) · [参与贡献](CONTRIBUTING.md)
 
 ## 学习流程
