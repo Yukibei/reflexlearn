@@ -11,6 +11,7 @@ use_python_defaults
 
 {
   log_header "init_development"
+  "$(uv_cmd)" run --no-sync python scripts/init/management/bootstrap.py --check
   "$(uv_cmd)" run --no-sync python scripts/init/init_db.py
   "$(uv_cmd)" run --no-sync python scripts/init/init_qdrant.py
   "$(uv_cmd)" run --no-sync python scripts/init/management/bootstrap.py

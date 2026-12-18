@@ -126,7 +126,7 @@ def test_bigdata_images_use_configured_mirror_prefix():
     root = __import__("pathlib").Path(__file__).resolve().parents[2]
     import yaml
 
-    compose = yaml.safe_load((root / "docker-compose.yml").read_text(encoding="utf-8"))
+    compose = yaml.safe_load((root / "deploy/compose.development.yml").read_text(encoding="utf-8"))
     services = compose["services"]
 
     assert services["kafka"]["image"].startswith("${DOCKER_IMAGE_PREFIX")

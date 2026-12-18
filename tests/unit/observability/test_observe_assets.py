@@ -41,12 +41,12 @@ def test_grafana_provisioning_files_define_prometheus_dashboard():
 
 
 def test_docker_compose_mounts_grafana_provisioning():
-    compose = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
+    compose = yaml.safe_load((ROOT / "deploy/compose.development.yml").read_text(encoding="utf-8"))
     grafana = compose["services"]["grafana"]
     volumes = grafana.get("volumes", [])
 
-    assert "./deploy/grafana/provisioning:/etc/grafana/provisioning" in volumes
-    assert "./deploy/grafana/dashboards:/var/lib/grafana/dashboards" in volumes
+    assert "./grafana/provisioning:/etc/grafana/provisioning" in volumes
+    assert "./grafana/dashboards:/var/lib/grafana/dashboards" in volumes
 
 
 def test_observe_scripts_have_logging_contract_and_metrics_checks():

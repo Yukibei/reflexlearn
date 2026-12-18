@@ -1,170 +1,81 @@
 # ReflexLearn
 
-ReflexLearn 是一个面向“自进化学习资源生成”的多智能体系统原型。它围绕学习目标输入，完成学习画像构建、资源规划、检索增强生成、质量验收、反思重规划、辩论裁决、学习路径生成和前端交互展示。
+**多智能体个性化学习平台** · [本地启动](#本地启动) · [系统架构](#系统架构) · [第三方声明](docs/third-party.md)
 
-当前项目已具备可演示的端到端闭环，但仍处于原型到产品化之间的阶段：P0 最小安全底座已经落地，真正的生产级用户体系、对象级权限、内容审核网关、上传隔离区和部署流水线还需要继续补强。
+从一个具体的学习目标出发，ReflexLearn 将学习画像、阶段任务、课程资料和错题复盘串在一起。学习者可以在同一条路径里查看下一步、向导师提问，并记录哪些知识点还需要练习。
 
-LLM 可使用 DeepSeek、Qwen、Anthropic，或 OpenAI-compatible 中转站。中转站配置项为 `OPENAI_COMPAT_API_KEY`、`OPENAI_COMPAT_BASE_URL`、`OPENAI_COMPAT_MODEL`、`OPENAI_COMPAT_WIRE_API`；timicc 当前使用 `responses` 协议。
+![学习路径界面](frontend/public/landing/learning-path.png)
 
-## 核心能力
+## 学习流程
 
-- 多智能体编排：基于 LangGraph 串联 profile、recall、planner、generator、gate、critic、debate、judge、assemble、path_plan 等节点。
-- 多类型学习资源生成：支持文档、测验、思维导图、代码示例、相关阅读、视频脚本等资源任务。
-- RAG 与记忆：包含关键词检索、语义检索、图谱检索、融合排序、短期会话记忆和反思记忆的实现。
-- 质量闭环：生成结果经过 gate 质量验收；失败时进入 critic 归因和重规划，冲突时可进入 debate/judge。
-- 数据工程底座：支持文件解析、清洗、分块、向量写入、图谱构建、Kafka 事件和对象存储的分层实现。
-- 前端演示台：Next.js 15.4、React 19、Tailwind CSS v4，提供登录门禁、聊天流式输出、资源卡片、知识上传和视频任务入口。
-- P0 安全底座：后端演示登录、HMAC Bearer token、受保护 API、生产安全开关、CORS 白名单、上传大小/扩展名/MIME/魔数校验。
+| 场景 | 操作 |
+| --- | --- |
+| 确定方向 | 在「学习画像」自评知识基础，填写每周时间和资料偏好。 |
+| 制定计划 | 在「目标」查看阶段安排，进入「路径」逐项阅读任务。 |
+| 学习与提问 | 从「今日」继续学习，打开关联资料或向 AI 导师提问。 |
+| 复盘 | 在「错题」对照作答和参考答案，记录错因，在「成长」查看学习记录。 |
 
-## 技术栈
+## 本地启动
 
-- 后端：Python 3.11+、FastAPI、Pydantic v2、LangGraph、LiteLLM、Redis、Qdrant、PostgreSQL、Neo4j、Kafka。
-- 前端：Next.js 15.4、React 19、TypeScript、Tailwind CSS v4。
-- 工程化：uv、Docker Compose、统一 `scripts/*.sh` 启停脚本、`logs/` 文件日志、pytest 单元测试。
-
-## 快速启动
-
-所有运行、调试、测试操作都应通过 `scripts/` 下的脚本完成。
-
-1. 复制环境变量：
+准备 Bash、Git、Docker Compose v2、Python 3.11 或更高版本、uv、Node.js 22 和 npm。Windows 下使用 Git Bash。先启动 Docker，再在仓库根目录执行。
 
 ```bash
-cp .env.example .env
+bash scripts/setup.sh
 ```
 
-2. 启动核心中间件：
+首次安装请让脚本自动创建 `.env`。如果已手动复制示例，请先填好随机密钥和学习账号密码。开发初始化仅接受 `APP_ENV=development` 和不带查询参数的本机服务地址。
 
-```bash
-bash scripts/start_core.sh
-```
+首次安装会同步 Python 依赖，使用锁文件重装前端依赖，创建本地 `.env`，启动 PostgreSQL、Redis、Qdrant 并初始化数据库和课程目录。脚本会写入数据库，请使用独立的本地开发环境。已有 `.env` 会保留原凭据，请事先检查数据库地址和账号角色。初始化会更新开发环境的登录配置。
 
-3. 初始化数据库和知识库：
-
-```bash
-bash scripts/init_all.sh
-```
-
-4. 启动 API：
+分别在两个终端中启动服务。
 
 ```bash
 bash scripts/start_api.sh
 ```
 
-5. 启动前端：
-
 ```bash
 bash scripts/start_frontend.sh
 ```
 
-6. 打开前端：
+访问 [本地工作台](http://127.0.0.1:23002)。首次创建的学习账号和管理员账号分别读取本地 `.env` 的 `AUTH_DEMO_USERNAME`、`AUTH_DEMO_PASSWORD` 和 `ADMIN_USERNAME`、`ADMIN_PASSWORD`。已有数据库账号沿用原密码。请勿提交或分享 `.env`、`output/` 和 `logs/`。
 
-```text
-http://127.0.0.1:23002
-```
+使用 AI 导师前，在 `.env` 中配置模型供应商。使用兼容接口时填写 `OPENAI_COMPAT_BASE_URL`、`OPENAI_COMPAT_MODEL`、`OPENAI_COMPAT_API_KEY`，按服务商要求选择 `OPENAI_COMPAT_WIRE_API`，然后重启 API。请求可能产生费用。
 
-端口由 `.env` 的 `API_PORT` / `FRONTEND_PORT` 统一驱动（本机多项目共存，已整体迁到 2xxxx 段），
-脚本第一个位置参数可临时覆盖。前端一律走相对 `/api`，由 Next rewrites 代理到后端——
-不要改回绝对地址，否则 HttpOnly 会话 cookie 会因跨站而丢失。
+### 后续启动与停止
 
-默认演示账号来自 `.env.example`：
-
-```text
-用户名：admin
-密码：reflexlearn-admin
-```
-
-## 常用脚本
+日常启动先执行 `bash scripts/start_core.sh`，再启动 API 和前端。日志按服务写入 `logs/`。停止时依次执行以下脚本。
 
 ```bash
-bash scripts/start_core.sh
-bash scripts/start_graph.sh
-bash scripts/start_bigdata.sh
-bash scripts/start_full.sh
-bash scripts/start_api.sh
-bash scripts/start_frontend.sh
-bash scripts/check_api.sh
-bash scripts/check_api_security.sh
-bash scripts/check_api_integrations.sh
-bash scripts/check_bigdata.sh
-bash scripts/run_eval.sh --compare --tags ablation --max-cases 2 --timeout 12
-bash scripts/run_real_eval.sh --tags ablation,rag_required --strategies real_full,real_no_rag,single_agent_baseline --max-cases 1 --timeout 180
-bash scripts/run_real_eval.sh --strategies controlled_rag,controlled_reflexion,single_agent_baseline --max-cases 0 --timeout 25
-bash scripts/build_frontend.sh
-bash scripts/test_unit.sh
-bash scripts/stop_api.sh
 bash scripts/stop_frontend.sh
+bash scripts/stop_api.sh
 bash scripts/stop_all.sh
 ```
 
-`check_api.sh` 是安全冒烟入口；涉及 Qdrant/PostgreSQL 真写入的检查请单独运行 `check_api_integrations.sh`。
+如需知识图谱，执行 `bash scripts/start_graph.sh`，待 Neo4j 就绪后执行 `bash scripts/init_all.sh --graph` 导入概念关系。默认安装不导入模拟学习记录。
 
-## 目录说明
+## 系统架构
 
-```text
-src/reflexlearn/api/              FastAPI 应用、路由、鉴权依赖、上传校验
-src/reflexlearn/common/           配置、日志、数据库、认证、embedding 公共能力
-src/reflexlearn/orchestration/    LangGraph 多智能体编排和节点
-src/reflexlearn/skills/           各类学习资源生成技能
-src/reflexlearn/rag/              检索、融合、重排和 ACL 过滤
-src/reflexlearn/memory/           会话记忆、递归摘要、反思记忆
-src/reflexlearn/data_engineering/ 数据解析、清洗、分块、入库、图谱构建、Kafka
-src/reflexlearn/eval/             评测集、评测策略、报告生成
-frontend/                         Next.js 前端演示台
-scripts/                          统一运行、调试、测试脚本
-docs/                             正式设计文档
-discuss/                          计划、评审、阶段路线讨论文档
+```mermaid
+flowchart LR
+    UI["Next.js · React"] -->|/api| API["FastAPI"]
+    API --> Learn["学习服务"]
+    API --> Flow["LangGraph 多智能体编排"]
+    Flow --> Model["模型网关"]
+    Flow --> Search["知识检索"]
+    Search --> Q["Qdrant"]
+    Search -. 可选 .-> G["Neo4j"]
+    Learn --> DB["PostgreSQL"]
+    API --> Cache["Redis"]
 ```
 
-## 当前状态
+| 目录 | 职责 |
+| --- | --- |
+| [frontend](frontend/) | 学习工作台和管理界面 |
+| [src/reflexlearn](src/reflexlearn/) | API、学习服务、智能体编排与模型网关 |
+| [data/catalog](data/catalog/) | 课程来源、目录和核对记录 |
+| [deploy](deploy/) 与 [scripts](scripts/) | 环境配置、初始化和服务管理 |
+| [tests](tests/) | 后端与流程测试 |
 
-最近一次回报的验证结果：
+## 许可
 
-- `bash scripts/test_unit.sh`：366 passed, 2 warnings。
-- `bash scripts/build_frontend.sh`：通过。
-- `bash -n scripts/*.sh`：通过。
-- `bash scripts/check_api_security.sh`：通过。
-- `bash scripts/check_bigdata.sh`：通过，Kafka produce/consume + MinIO put/get/remove。
-- `bash scripts/check_observe.sh 8003`：通过，Prometheus `/metrics` 可抓取。
-- `bash scripts/check_api_integrations.sh 8003`：通过，知识上传真实写 Qdrant/PG，视频任务 degraded。
-- `bash scripts/check_llm.sh`：OpenAI-compatible timicc /responses 中转通过，返回合法 JSON。
-- `bash scripts/run_eval.sh --compare --tags ablation,rag_required --strategies controlled_rag,single_agent_baseline --max-cases 1 --timeout 45`：通过，`controlled_rag overall=0.4967`，`single_agent_baseline overall=0.1800`，当前 Judge 来源为 `LLM 或混合`。
-- `bash scripts/run_real_eval.sh --tags ablation,rag_required --strategies real_full,real_no_rag,single_agent_baseline --max-cases 1 --timeout 180`：通过，`real_full overall=0.6900`，`real_no_rag overall=0.5467`，`single_agent_baseline overall=0.2000`。
-
-## 已知限制
-
-- 当前登录是演示账号和 HMAC token，不是数据库用户体系。
-- 多轮会话已按用户/租户派生内部会话 key；仍需继续补审计、会话管理页和服务端会话撤销能力。
-- 上传已有基础 guard，但还没有隔离区、病毒扫描、内容审核、签名 URL、防盗链和对象级访问控制。
-- AI 输入输出还没有统一 Safety Gateway，不能把提示词限制视为安全边界。
-- 视频任务和知识资源仍需补对象归属校验、审计日志和更细粒度权限。
-- 真实 RAG 目前已有 1 条 case 小样本结论；仍需扩大样本、补人工抽检和真实 Reflexion 消融，不能把小样本当最终统计结论。
-- 前端仍是演示台形态，距离成熟产品的信息架构、导航、数据管理和异常恢复还有差距。
-
-## 文档入口
-
-- [项目蓝图与里程碑](docs/00-项目蓝图与里程碑.md)
-- [系统架构与数据流](docs/01-系统架构与数据流.md)
-- [Agent 编排层详细设计](docs/02-Agent编排层详细设计.md)
-- [记忆与 RAG 详细设计](docs/03-记忆与RAG详细设计.md)
-- [数据工程底座详细设计](docs/04-数据工程底座详细设计.md)
-- [LLM 网关与 MCP 工具详细设计](docs/05-LLM网关与MCP工具详细设计.md)
-- [评测与可观测详细设计](docs/06-评测与可观测详细设计.md)
-- [工程化与目录结构详细设计](docs/07-工程化与目录结构详细设计.md)
-- [评测报告与消融结果](docs/08-评测报告与消融结果.md)
-- [启动与发布说明](docs/09-启动与发布说明.md)
-- [开发进度与交接审查说明](docs/10-开发进度与交接审查说明.md)
-- [发展路线图](docs/11-发展路线图.md)
-- [阶段二任务派工书](docs/12-阶段二任务派工书.md)
-
-## GitHub 发布与后续更新
-
-仓库推送到 GitHub 后，后续升级按正常 Git 流程同步：
-
-```bash
-git pull
-git add <changed-files>
-git commit -m "更新说明"
-git push
-```
-
-如果后续接入 Vercel、Render、GitHub Actions 或服务器部署脚本，可以基于 GitHub main 分支配置自动构建和自动发布；当前仓库还没有配置生产 CI/CD，不能视为已经自动部署。
+原创代码采用 [MIT License](LICENSE)，版权归 ReflexLearn contributors 所有。第三方组件、品牌素材及站外内容的许可范围见[第三方声明](docs/third-party.md)。

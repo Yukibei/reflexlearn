@@ -63,8 +63,7 @@ uv_cmd() {
   fi
 
   local candidates=(
-    "/mnt/e/uv-i686-pc-windows-msvc/uv.exe"
-    "/c/Users/ASUS/.local/bin/uv.exe"
+    "$HOME/.local/bin/uv"
     "$HOME/.local/bin/uv.exe"
   )
   for path in "${candidates[@]}"; do

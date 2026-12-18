@@ -3,7 +3,9 @@
 import asyncio
 import re
 import secrets
+import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import asyncpg
 
@@ -27,11 +29,24 @@ async def main() -> None:
     settings = get_settings()
     if settings.app_env.lower() != "development":
         raise ValueError("此脚本仅用于本地开发环境，生产管理员使用 init_admin.py 初始化")
+    targets = (settings.neo4j_uri,) if sys.argv[1:] == ["--check-graph"] else (settings.database_url, settings.qdrant_url)
+    for target in targets:
+        endpoint = urlsplit(target)
+        if endpoint.hostname not in {"127.0.0.1", "localhost", "::1"} or endpoint.query:
+            raise ValueError("开发初始化仅允许不含查询参数的本机连接地址")
+    if sys.argv[1:] == ["--check-graph"]:
+        return
     if settings.admin_username == settings.auth_demo_username:
         raise ValueError("管理员与测试学习账号必须使用不同名称")
+    if len(settings.auth_secret_key) < 32 or not settings.auth_demo_password:
+        raise ValueError("请在 .env 设置至少 32 位的 AUTH_SECRET_KEY 和非空 AUTH_DEMO_PASSWORD")
     password = settings.admin_password or secrets.token_urlsafe(20)
     if len(password) < 12:
         raise ValueError("管理员密码至少12位")
+    if sys.argv[1:] == ["--check"]:
+        return
+    if sys.argv[1:]:
+        raise ValueError("未知初始化参数")
     conn = await asyncpg.connect(settings.database_url)
     created = False
     try:
@@ -49,12 +64,16 @@ async def main() -> None:
                     settings.admin_username, settings.auth_demo_tenant_id, hash_password(password),
                 )
                 created = True
-            await conn.execute(
+            student = await conn.fetchrow(
                 "INSERT INTO users(id,role,tenant_id,password_hash,password_alg,disabled) "
                 "VALUES($1,'student',$2,$3,'pbkdf2_sha256',FALSE) "
-                "ON CONFLICT(id) DO UPDATE SET role='student' WHERE users.tenant_id=EXCLUDED.tenant_id",
+                "ON CONFLICT(id) DO NOTHING RETURNING role,tenant_id",
                 settings.auth_demo_username, settings.auth_demo_tenant_id, hash_password(settings.auth_demo_password),
             )
+            if student is None:
+                student = await conn.fetchrow("SELECT role,tenant_id FROM users WHERE id=$1", settings.auth_demo_username)
+                if not student or student["role"] != "student" or student["tenant_id"] != settings.auth_demo_tenant_id:
+                    raise ValueError("学习账号名称已被占用，请更换 AUTH_DEMO_USERNAME")
         env_path = Path(".env")
         content = env_path.read_text(encoding="utf-8") if env_path.exists() else ""
         for key, value in (("AUTH_DEMO_ROLE", "student"), ("AUTH_ENABLED", "true"), ("ADMIN_USERNAME", settings.admin_username)):

@@ -12,7 +12,12 @@ use_python_defaults
 
 {
   log_header "init_all"
-  python_file "$SCRIPTS_ROOT/init/init_db.py"
-  python_file "$SCRIPTS_ROOT/init/init_qdrant.py"
-  python_file "$SCRIPTS_ROOT/jobs/data/ingest_graph.py"
+  case "${1:-}" in
+    "") bash "$SCRIPTS_ROOT/init/init_development.sh" ;;
+    --graph)
+      "$(uv_cmd)" run --no-sync python scripts/init/management/bootstrap.py --check-graph
+      "$(uv_cmd)" run --no-sync python scripts/jobs/data/ingest_graph.py
+      ;;
+    *) echo "用法: bash scripts/init_all.sh [--graph]" >&2; exit 2 ;;
+  esac
 } 2>&1 | tee -a "$LOG_DIR/init_all.log"

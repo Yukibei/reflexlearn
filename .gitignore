@@ -28,6 +28,15 @@ logs/
 output/
 
 # Local visual QA / browser artifacts
+/AGENTS.md
+/PROGRESS.md
+/progress.txt
+/A3-*.md
+/discuss/
+/docs/毕业设计/
+/docs/开发接续/
+/docs/[0-9][0-9]-*.md
+/docs/README.md
 /*.png
 /*.html
 frontend/*.tsbuildinfo

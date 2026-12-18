@@ -1,4 +1,12 @@
 .git
+AGENTS.md
+PROGRESS.md
+progress.txt
+discuss
+docs
+A3-*.md
+/*.html
+/*.png
 .venv
 **/.env
 **/.env.*
